@@ -314,6 +314,7 @@ public abstract class ItemEnergyWeapon extends Item {
             tooltip.add(Component.translatable("tooltip.mekaarsenal.weapon.loaded_none").withStyle(ChatFormatting.GRAY));
         }
         tooltip.add(Component.translatable("tooltip.mekaarsenal.weapon.swap_hint").withStyle(ChatFormatting.DARK_GRAY));
+        tooltip.add(Component.translatable("tooltip.mekaarsenal.weapon.aim_hint").withStyle(ChatFormatting.DARK_GRAY));
     }
 
     @Override

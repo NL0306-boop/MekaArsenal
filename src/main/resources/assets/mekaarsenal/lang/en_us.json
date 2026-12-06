@@ -102,5 +102,9 @@
   "tooltip.mekaarsenal.weapon.loaded": "Loaded: %s (%s mB)",
   "tooltip.mekaarsenal.weapon.loaded_none": "No cartridge loaded",
   "tooltip.mekaarsenal.weapon.swap_hint": "Sneak + Right-click to swap / remove the cartridge",
-  "hud.mekaarsenal.weapon.no_cartridge": "No cartridge"
+  "hud.mekaarsenal.weapon.no_cartridge": "No cartridge",
+  "keycategory.mekaarsenal": "MekaArsenal",
+  "key.mekaarsenal.aim": "Aim (hold, with weapon)",
+  "hud.mekaarsenal.weapon.scope": "OPTICAL LOCK",
+  "tooltip.mekaarsenal.weapon.aim_hint": "Hold Z to aim down sights"
 }

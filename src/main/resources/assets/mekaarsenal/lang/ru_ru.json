@@ -102,5 +102,9 @@
   "tooltip.mekaarsenal.weapon.loaded": "Заряжен: %s (%s мБ)",
   "tooltip.mekaarsenal.weapon.loaded_none": "Картридж не заряжен",
   "tooltip.mekaarsenal.weapon.swap_hint": "Shift + ПКМ — сменить или извлечь картридж",
-  "hud.mekaarsenal.weapon.no_cartridge": "Нет картриджа"
+  "hud.mekaarsenal.weapon.no_cartridge": "Нет картриджа",
+  "keycategory.mekaarsenal": "MekaArsenal",
+  "key.mekaarsenal.aim": "Прицеливание (удерживать, с оружием)",
+  "hud.mekaarsenal.weapon.scope": "ОПТИЧЕСКИЙ ЗАХВАТ",
+  "tooltip.mekaarsenal.weapon.aim_hint": "Удерживайте Z — прицеливание через оптику"
 }

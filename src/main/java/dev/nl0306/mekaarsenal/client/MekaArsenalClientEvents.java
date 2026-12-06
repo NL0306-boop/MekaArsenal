@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import dev.nl0306.mekaarsenal.MekaArsenal;
 import dev.nl0306.mekaarsenal.content.ModulePhotonCloak;
 import dev.nl0306.mekaarsenal.content.weapon.ItemEnergyWeapon;
+import dev.nl0306.mekaarsenal.content.weapon.RailgunItem;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalModules;
 import java.util.List;
 import mekanism.api.chemical.ChemicalStack;
@@ -28,6 +29,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.common.util.TriState;
+import net.neoforged.neoforge.client.event.ComputeFovModifierEvent;
 import net.neoforged.neoforge.client.event.RenderGuiEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.client.event.RenderLivingEvent;
@@ -45,6 +47,48 @@ public class MekaArsenalClientEvents {
               && ModulePhotonCloak.isCloaked(player)) {
             event.setCanceled(true);
         }
+    }
+
+    @SubscribeEvent
+    public static void onComputeFov(ComputeFovModifierEvent event) {
+        Player player = event.getPlayer();
+        if (!(findWeapon(player).getItem() instanceof ItemEnergyWeapon weapon)) {
+            return;
+        }
+        if (MekaArsenalClient.AIM_KEY.isDown() && !player.isUsingItem()) {
+            float zoom = weapon instanceof RailgunItem ? 0.35F : 0.65F;
+            event.setNewFovModifier(event.getNewFovModifier() * zoom);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onScopeOverlay(RenderGuiEvent.Post event) {
+        Minecraft mc = Minecraft.getInstance();
+        Player player = mc.player;
+        if (player == null || mc.options.hideGui || mc.screen != null || player.isUsingItem()) {
+            return;
+        }
+        if (!(player.getMainHandItem().getItem() instanceof RailgunItem) || !MekaArsenalClient.AIM_KEY.isDown()) {
+            return;
+        }
+        GuiGraphics gfx = event.getGuiGraphics();
+        int w = gfx.guiWidth();
+        int h = gfx.guiHeight();
+        int cx = w / 2;
+        int cy = h / 2;
+        int r = Math.min(w, h) / 5;
+        gfx.fill(0, 0, w, cy - r, 0xE6000000);
+        gfx.fill(0, cy + r, w, h, 0xE6000000);
+        gfx.fill(0, cy - r, cx - r, cy + r, 0xE6000000);
+        gfx.fill(cx + r, cy - r, w, cy + r, 0xE6000000);
+        gfx.fill(cx - r, cy - r, cx + r, cy - r + 1, 0xFF00E5FF);
+        gfx.fill(cx - r, cy + r - 1, cx + r, cy + r, 0xFF00E5FF);
+        gfx.fill(cx - r, cy - r, cx - r + 1, cy + r, 0xFF00E5FF);
+        gfx.fill(cx + r - 1, cy - r, cx + r, cy + r, 0xFF00E5FF);
+        gfx.fill(cx - r, cy, cx + r, cy + 1, 0x8000E5FF);
+        gfx.fill(cx, cy - r, cx + 1, cy + r, 0x8000E5FF);
+        gfx.drawString(mc.font, Component.translatable("hud.mekaarsenal.weapon.scope"), cx - mc.font.width(
+              Component.translatable("hud.mekaarsenal.weapon.scope")) / 2, cy + r + 4, 0xFF00E5FF);
     }
 
     @SubscribeEvent
