@@ -80,18 +80,21 @@ public class MekaArsenal {
             event.accept(MekaArsenalBlocks.RESONANCE_TURRET_ITEM.get());
             event.accept(MekaArsenalItems.RAILGUN.get());
             event.accept(MekaArsenalItems.PLASMA_RIFLE.get());
+            event.accept(MekaArsenalItems.GAUSS_SHOTGUN.get());
         } else if (event.getTabKey() == CreativeModeTabs.COMBAT) {
             event.accept(MekaArsenalBlocks.LASER_TURRET_ITEM.get());
             event.accept(MekaArsenalBlocks.CHEMICAL_TURRET_ITEM.get());
             event.accept(MekaArsenalBlocks.RESONANCE_TURRET_ITEM.get());
             event.accept(MekaArsenalItems.RAILGUN.get());
             event.accept(MekaArsenalItems.PLASMA_RIFLE.get());
+            event.accept(MekaArsenalItems.GAUSS_SHOTGUN.get());
         }
     }
 
     private void enqueueIMC(InterModEnqueueEvent event) {
         MekanismIMC.addModuleContainer((Holder<Item>) MekaArsenalItems.RAILGUN, GUN_MODULE_IMC_METHOD);
         MekanismIMC.addModuleContainer((Holder<Item>) MekaArsenalItems.PLASMA_RIFLE, GUN_MODULE_IMC_METHOD);
+        MekanismIMC.addModuleContainer((Holder<Item>) MekaArsenalItems.GAUSS_SHOTGUN, GUN_MODULE_IMC_METHOD);
         InterModComms.sendTo(MekanismAPI.MEKANISM_MODID, GUN_MODULE_IMC_METHOD, () -> MekaArsenalModules.ENERGY_CELL_UNIT);
         InterModComms.sendTo(MekanismAPI.MEKANISM_MODID, GUN_MODULE_IMC_METHOD, () -> MekaArsenalModules.AMPLIFIER_UNIT);
         InterModComms.sendTo(MekanismAPI.MEKANISM_MODID, GUN_MODULE_IMC_METHOD, () -> MekaArsenalModules.AMMO_INJECTOR);
@@ -121,6 +124,7 @@ public class MekaArsenal {
               stack.getItem() instanceof ItemEnergyWeapon weapon
                     ? (int) Math.min(Integer.MAX_VALUE, weapon.getCapacity(stack))
                     : 0);
-        event.registerItem(Capabilities.EnergyStorage.ITEM, weaponEnergy, MekaArsenalItems.RAILGUN.get(), MekaArsenalItems.PLASMA_RIFLE.get());
+        event.registerItem(Capabilities.EnergyStorage.ITEM, weaponEnergy, MekaArsenalItems.RAILGUN.get(),
+              MekaArsenalItems.PLASMA_RIFLE.get(), MekaArsenalItems.GAUSS_SHOTGUN.get());
     }
 }

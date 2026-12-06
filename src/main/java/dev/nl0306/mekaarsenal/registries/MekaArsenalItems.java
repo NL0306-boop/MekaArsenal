@@ -3,6 +3,7 @@ package dev.nl0306.mekaarsenal.registries;
 import dev.nl0306.mekaarsenal.MekaArsenal;
 import dev.nl0306.mekaarsenal.content.weapon.AmmoCanisterItem;
 import dev.nl0306.mekaarsenal.content.weapon.ChemicalCartridgeItem;
+import dev.nl0306.mekaarsenal.content.weapon.GaussShotgunItem;
 import dev.nl0306.mekaarsenal.content.weapon.PlasmaRifleItem;
 import dev.nl0306.mekaarsenal.content.weapon.RailgunItem;
 import mekanism.common.item.ItemModule;
@@ -78,4 +79,7 @@ public class MekaArsenalItems {
 
     public static final DeferredItem<PlasmaRifleItem> PLASMA_RIFLE = ITEMS.register("plasma_rifle",
           () -> new PlasmaRifleItem(new Item.Properties().stacksTo(1)));
+
+    public static final DeferredItem<GaussShotgunItem> GAUSS_SHOTGUN = ITEMS.register("gauss_shotgun",
+          () -> new GaussShotgunItem(new Item.Properties().stacksTo(1)));
 }

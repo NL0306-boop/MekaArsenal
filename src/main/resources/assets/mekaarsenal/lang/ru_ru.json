@@ -75,5 +75,10 @@
   "ammo.mekaarsenal.cryo": "Криозаморозка",
   "ammo.mekaarsenal.explosive": "Взрыв",
   "ammo.mekaarsenal.poison": "Отравление",
-  "ammo.mekaarsenal.acid": "Кислотная коррозия"
+  "ammo.mekaarsenal.acid": "Кислотная коррозия",
+  "item.mekaarsenal.gauss_shotgun": "Гаусс-дробовик",
+  "description.mekaarsenal.gauss_shotgun": "Пушка Гаусса, выпускающая 8 игнорирующих броню дробин веером. Разрушителен вблизи, питается FE; поддерживает модули на Станции модификаций и химические боеприпасы через Боевой инжектор.",
+  "death.attack.mekaarsenal.gauss": "%1$s был расстрелян залпом Гаусс-дробовика",
+  "death.attack.mekaarsenal.gauss.player": "%1$s был расстрелян залпом Гаусс-дробовика игрока %2$s",
+  "tooltip.mekaarsenal.railgun.charge": "Удерживайте ПКМ: заряженный мега-выстрел (до x%s урона, +%s целей)"
 }

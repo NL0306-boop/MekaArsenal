@@ -71,7 +71,7 @@ public class PlasmaRifleItem extends ItemEnergyWeapon {
 
     @Override
     protected void onHit(ServerLevel level, Player player, ItemStack stack, List<LivingEntity> targets, Vec3 end,
-          AmmoCanisterItem.Type ammo) {
+          AmmoCanisterItem.Type ammo, float damageMult) {
         level.sendParticles(ParticleTypes.LAVA, end.x, end.y, end.z, 4, 0.1, 0.1, 0.1, 0.0);
         if (targets.isEmpty()) {
             return;

@@ -150,6 +150,46 @@ public class MekaArsenalConfig {
           .comment("Maximum targets pierced by a single Railgun shot.")
           .defineInRange("railgun.maxTargets", 3, 1, 32);
 
+    public static final ModConfigSpec.IntValue RAILGUN_CHARGE_TICKS = BUILDER
+          .comment("Ticks of charging needed for the Railgun mega shot to reach full power.")
+          .defineInRange("railgun.chargeTicks", 40, 1, Integer.MAX_VALUE);
+
+    public static final ModConfigSpec.DoubleValue RAILGUN_CHARGE_MAX_MULTIPLIER = BUILDER
+          .comment("Damage/energy multiplier of a fully charged Railgun mega shot (also pierces extra targets).")
+          .defineInRange("railgun.chargeMaxMultiplier", 3.0, 1.0, 100.0);
+
+    public static final ModConfigSpec.IntValue RAILGUN_CHARGE_EXTRA_TARGETS = BUILDER
+          .comment("Extra targets pierced by a fully charged Railgun mega shot.")
+          .defineInRange("railgun.chargeExtraTargets", 9, 0, 64);
+
+    public static final ModConfigSpec.IntValue GAUSS_PELLETS = BUILDER
+          .comment("Pellets fired per Gauss Shotgun shot.")
+          .defineInRange("gauss.pellets", 8, 1, 32);
+
+    public static final ModConfigSpec.DoubleValue GAUSS_DAMAGE_PER_PELLET = BUILDER
+          .comment("Damage dealt by each Gauss Shotgun pellet (ignores armor).")
+          .defineInRange("gauss.damagePerPellet", 4.0, 0.0, 1000.0);
+
+    public static final ModConfigSpec.DoubleValue GAUSS_SPREAD = BUILDER
+          .comment("Random spread applied to each Gauss Shotgun pellet.")
+          .defineInRange("gauss.spread", 0.12, 0.0, 2.0);
+
+    public static final ModConfigSpec.DoubleValue GAUSS_RANGE = BUILDER
+          .comment("Maximum range of a Gauss Shotgun pellet.")
+          .defineInRange("gauss.range", 24.0, 4.0, 128.0);
+
+    public static final ModConfigSpec.LongValue GAUSS_ENERGY_PER_SHOT = BUILDER
+          .comment("Energy (FE) consumed per Gauss Shotgun shot.")
+          .defineInRange("gauss.energyPerShot", 12000L, 0L, Long.MAX_VALUE);
+
+    public static final ModConfigSpec.LongValue GAUSS_CAPACITY = BUILDER
+          .comment("Internal energy (FE) capacity of the Gauss Shotgun.")
+          .defineInRange("gauss.capacity", 1000000L, 0L, Long.MAX_VALUE);
+
+    public static final ModConfigSpec.IntValue GAUSS_COOLDOWN_TICKS = BUILDER
+          .comment("Cooldown (ticks) between Gauss Shotgun shots.")
+          .defineInRange("gauss.cooldownTicks", 25, 1, Integer.MAX_VALUE);
+
     public static final ModConfigSpec.DoubleValue PLASMA_RIFLE_DAMAGE = BUILDER
           .comment("Damage dealt by a Plasma Rifle shot.")
           .defineInRange("plasmaRifle.damage", 9.0, 0.0, 10000.0);

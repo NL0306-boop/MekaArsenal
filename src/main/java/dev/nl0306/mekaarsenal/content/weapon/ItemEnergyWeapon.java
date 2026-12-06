@@ -67,7 +67,7 @@ public abstract class ItemEnergyWeapon extends Item {
     protected abstract double getBeamStep();
 
     protected abstract void onHit(ServerLevel level, Player player, ItemStack stack, List<LivingEntity> targets, Vec3 end,
-          AmmoCanisterItem.Type ammo);
+          AmmoCanisterItem.Type ammo, float damageMult);
 
     public long getCapacity(ItemStack stack) {
         return getBaseCapacity() + (long) getInstalledUnits(stack, MekaArsenalModules.ENERGY_CELL_UNIT) * MekaArsenalConfig.CELL_UNIT_ENERGY.get();
@@ -91,24 +91,28 @@ public abstract class ItemEnergyWeapon extends Item {
         if (energy == null || energy.getEnergyStored() < cost) {
             return InteractionResultHolder.fail(stack);
         }
-        if (!level.isClientSide) {
-            Vec3 from = player.getEyePosition();
-            Vec3 direction = player.getViewVector(1.0F);
-            double range = getRange();
-            BlockHitResult blockHit = level.clip(new ClipContext(from, from.add(direction.scale(range)),
-                  ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, CollisionContext.empty()));
-            Vec3 end = blockHit.getType() == HitResult.Type.MISS ? from.add(direction.scale(range)) : blockHit.getLocation();
-            if (level instanceof ServerLevel serverLevel) {
-                AmmoCanisterItem.Type ammo = consumeAmmo(stack, player);
-                spawnBeam(serverLevel, from, end, getBeamParticle(), getBeamStep());
-                onHit(serverLevel, player, stack, collectTargets(serverLevel, player, from, end), end, ammo);
-                energy.extractEnergy((int) cost, false);
-                serverLevel.playSound(null, player.getX(), player.getY(), player.getZ(), getFireSound(),
-                      SoundSource.PLAYERS, 1.0F, getFirePitch());
-            }
+        if (level instanceof ServerLevel serverLevel) {
+            fire(serverLevel, player, stack, 1.0F, 0, 1.0F);
         }
         player.getCooldowns().addCooldown(this, getCooldownTicks());
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
+    }
+
+    protected void fire(ServerLevel level, Player player, ItemStack stack, float damageMult, int extraTargets, float costMult) {
+        Vec3 from = player.getEyePosition();
+        Vec3 direction = player.getViewVector(1.0F);
+        double range = getRange();
+        BlockHitResult blockHit = level.clip(new ClipContext(from, from.add(direction.scale(range)),
+              ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, CollisionContext.empty()));
+        Vec3 end = blockHit.getType() == HitResult.Type.MISS ? from.add(direction.scale(range)) : blockHit.getLocation();
+        AmmoCanisterItem.Type ammo = consumeAmmo(stack, player);
+        spawnBeam(level, from, end, getBeamParticle(), getBeamStep());
+        onHit(level, player, stack, collectTargets(level, player, from, end, extraTargets), end, ammo, damageMult);
+        IEnergyStorage energy = stack.getCapability(Capabilities.EnergyStorage.ITEM);
+        if (energy != null) {
+            energy.extractEnergy((int) Math.min(Integer.MAX_VALUE, getEnergyCost() * costMult), false);
+        }
+        level.playSound(null, player.getX(), player.getY(), player.getZ(), getFireSound(), SoundSource.PLAYERS, 1.0F, getFirePitch());
     }
 
     protected AmmoCanisterItem.Type consumeAmmo(ItemStack weapon, Player player) {
@@ -171,7 +175,7 @@ public abstract class ItemEnergyWeapon extends Item {
         }
     }
 
-    protected List<LivingEntity> collectTargets(ServerLevel level, Player shooter, Vec3 from, Vec3 end) {
+    protected List<LivingEntity> collectTargets(ServerLevel level, Player shooter, Vec3 from, Vec3 end, int extraTargets) {
         List<LivingEntity> targets = new ArrayList<>();
         for (LivingEntity entity : level.getEntitiesOfClass(LivingEntity.class, new AABB(from, end).inflate(1.0),
               e -> e != shooter && e.isAlive() && e.isPickable())) {
@@ -181,7 +185,7 @@ public abstract class ItemEnergyWeapon extends Item {
         }
         targets.sort(Comparator.comparingDouble(e -> e.getBoundingBox().clip(from, end)
               .map(v -> v.distanceToSqr(from)).orElse(Double.MAX_VALUE)));
-        int limit = getMaxTargets();
+        int limit = getMaxTargets() + extraTargets;
         return targets.size() > limit ? targets.subList(0, limit) : targets;
     }
 

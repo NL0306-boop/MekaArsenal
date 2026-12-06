@@ -75,5 +75,10 @@
   "ammo.mekaarsenal.cryo": "Cryo freeze",
   "ammo.mekaarsenal.explosive": "Explosion",
   "ammo.mekaarsenal.poison": "Poison",
-  "ammo.mekaarsenal.acid": "Acid corrosion"
+  "ammo.mekaarsenal.acid": "Acid corrosion",
+  "item.mekaarsenal.gauss_shotgun": "Gauss Shotgun",
+  "description.mekaarsenal.gauss_shotgun": "A coilgun shotgun that fires 8 armor-ignoring pellets in a spread. Devastating up close, powered by FE; supports weapon modules at a Modification Station and chemical ammo via the Ammo Injector.",
+  "death.attack.mekaarsenal.gauss": "%1$s was shredded by a Gauss Shotgun blast",
+  "death.attack.mekaarsenal.gauss.player": "%1$s was shredded by %2$s's Gauss Shotgun",
+  "tooltip.mekaarsenal.railgun.charge": "Hold right-click: charged mega shot (up to x%s damage, %s extra targets)"
 }
