@@ -8,6 +8,7 @@ import dev.nl0306.mekaarsenal.content.weapon.GaussShotgunItem;
 import dev.nl0306.mekaarsenal.content.weapon.ItemEnergyWeapon;
 import dev.nl0306.mekaarsenal.content.weapon.PlasmaRifleItem;
 import dev.nl0306.mekaarsenal.content.weapon.RailgunItem;
+import dev.nl0306.mekaarsenal.registries.MekaArsenalDataComponents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.RenderType;
@@ -24,11 +25,17 @@ import net.neoforged.neoforge.client.event.RenderHandEvent;
 @EventBusSubscriber(modid = MekaArsenal.MODID, value = Dist.CLIENT)
 public final class WeaponAnim {
 
+    private static final float RELOAD_TICKS = 50.0F;
+
     private static long shotTime = Long.MIN_VALUE;
     private static long equipTime = Long.MIN_VALUE;
+    private static long reloadTime = Long.MIN_VALUE;
     private static float ads;
     private static boolean wasOnCooldown;
     private static boolean hadWeapon;
+    private static int lastDoses = -1;
+    private static long lastChemAmount = -1L;
+    private static boolean lastHadAmmo;
     private static float swayYaw;
     private static float swayPitch;
     private static float lastYaw;
@@ -52,6 +59,7 @@ public final class WeaponAnim {
                 shotTime = mc.level.getGameTime();
             }
             wasOnCooldown = onCooldown;
+            detectReload(held, mc.level.getGameTime());
         }
         if (hasWeapon != hadWeapon) {
             equipTime = mc.level.getGameTime();
@@ -65,6 +73,21 @@ public final class WeaponAnim {
         swayPitch = Mth.clamp(swayPitch + lookPitch * 0.004F, -0.035F, 0.035F);
         swayYaw *= 0.82F;
         swayPitch *= 0.82F;
+    }
+
+    private static void detectReload(ItemStack held, long gameTime) {
+        int doses = held.getOrDefault(MekaArsenalDataComponents.DOSES.get(), 0);
+        long chemAmount = ItemEnergyWeapon.getLoadedChemical(held).getAmount();
+        boolean hasAmmo = doses > 0 || chemAmount > 0;
+        boolean grew = (lastDoses >= 0 && doses > lastDoses)
+              || (lastChemAmount >= 0 && chemAmount > lastChemAmount)
+              || (hasAmmo && !lastHadAmmo);
+        if (grew) {
+            reloadTime = gameTime;
+        }
+        lastDoses = doses;
+        lastChemAmount = chemAmount;
+        lastHadAmmo = hasAmmo;
     }
 
     @SubscribeEvent
@@ -81,38 +104,72 @@ public final class WeaponAnim {
         float partialTick = event.getPartialTick();
         long now = mc.level.getGameTime() + (long) Math.floor(partialTick);
 
-        boolean aiming = MekaArsenalClient.AIM_KEY.isDown() && !player.isSprinting();
+        float tRel = reloadTime == Long.MIN_VALUE ? 999.0F : now - reloadTime;
+        float rel = 0.0F;
+        if (tRel < RELOAD_TICKS) {
+            float x = tRel / RELOAD_TICKS;
+            float rise = Mth.clamp(x / 0.30F, 0.0F, 1.0F);
+            float fall = 1.0F - Mth.clamp((x - 0.76F) / 0.24F, 0.0F, 1.0F);
+            rel = Math.min(rise, fall);
+            rel = rel * rel * (3.0F - 2.0F * rel);
+        }
+        boolean reloading = rel > 0.01F;
+
+        boolean aiming = MekaArsenalClient.AIM_KEY.isDown() && !player.isSprinting() && !reloading;
         ads = Mth.lerp(0.24F, ads, aiming ? 1.0F : 0.0F);
 
         float tShot = shotTime == Long.MIN_VALUE ? 999.0F : now - shotTime;
-        float recoilStrength = recoilStrength(weapon);
-        float kick = tShot < 16.0F ? recoilStrength * (float) Math.exp(-tShot * 0.38F) : 0.0F;
+        float kick = recoil(tShot) * recoilStrength(weapon);
         float kickMul = 1.0F - 0.5F * ads;
 
         float tEquip = equipTime == Long.MIN_VALUE ? 999.0F : now - equipTime;
         float draw = 1.0F - Mth.clamp(tEquip / 7.0F, 0.0F, 1.0F);
         draw *= draw;
 
+        boolean sprinting = player.isSprinting() && !aiming && !reloading;
+        float sprint = sprinting ? 1.0F : 0.0F;
+
         float age = now + partialTick;
         float speed = (float) player.getDeltaMovement().horizontalDistance();
-        float walkAmp = Math.min(1.0F, speed * 5.0F) * (1.0F - 0.8F * ads);
+        float walkAmp = Math.min(1.0F, speed * 5.0F) * (1.0F - 0.8F * ads) * (1.0F - rel);
         float bobX = (Mth.sin(age * 0.55F) * 0.008F + Mth.cos(age * 0.34F) * 0.005F) * walkAmp;
         float bobY = (Mth.cos(age * 0.47F) * 0.008F) * walkAmp;
         float breathe = Mth.sin(age * 0.045F) * 0.0025F * (1.0F - ads);
 
-        float idleSway = 1.0F - 0.85F * ads;
+        float idleSway = (1.0F - 0.85F * ads) * (1.0F - rel);
         PoseStack pose = event.getPoseStack();
         pose.translate(
-              (swayYaw * 1.6F + bobX) * idleSway,
-              (swayPitch * 1.6F + bobY + breathe - kick * 0.015F * kickMul - draw * 0.45F),
-              kick * 0.17F * kickMul - draw * 0.2F);
-        pose.mulPose(Axis.XP.rotationDegrees(kick * 13.0F * kickMul - swayPitch * 24.0F * idleSway + draw * 30.0F));
-        pose.mulPose(Axis.ZP.rotationDegrees(swayYaw * 26.0F * idleSway + kick * 3.0F * kickMul));
-        pose.mulPose(Axis.YP.rotationDegrees(-swayYaw * 14.0F * idleSway));
+              (swayYaw * 1.6F + bobX) * idleSway + rel * 0.06F + sprint * 0.05F,
+              (swayPitch * 1.6F + bobY + breathe) * idleSway - kick * 0.004F * kickMul
+                    - draw * 0.45F - rel * 0.18F - sprint * 0.10F,
+              kick * 0.09F * kickMul - draw * 0.2F + rel * 0.10F + sprint * 0.06F);
+        pose.mulPose(Axis.XP.rotationDegrees(
+              kick * 8.0F * kickMul - swayPitch * 24.0F * idleSway + draw * 30.0F
+                    - rel * 46.0F + sprint * 22.0F));
+        pose.mulPose(Axis.ZP.rotationDegrees(
+              swayYaw * 26.0F * idleSway + kick * 2.0F * kickMul - rel * 24.0F + sprint * 14.0F));
+        pose.mulPose(Axis.YP.rotationDegrees(
+              -swayYaw * 14.0F * idleSway - rel * 30.0F + sprint * 18.0F));
         pose.translate(-0.26F * ads, 0.06F * ads, -0.20F * ads);
         pose.scale(1.0F + 0.12F * ads, 1.0F + 0.12F * ads, 1.0F + 0.12F * ads);
 
-        renderMuzzleFlash(event, pose, weapon, tShot);
+        if (!reloading) {
+            renderMuzzleFlash(event, pose, weapon, tShot);
+        }
+    }
+
+    private static float recoil(float tShot) {
+        float peak = 1.6F;
+        float duration = 5.5F;
+        if (tShot < 0.0F || tShot > duration) {
+            return 0.0F;
+        }
+        if (tShot < peak) {
+            float x = tShot / peak;
+            return x * x;
+        }
+        float x = (tShot - peak) / (duration - peak);
+        return 1.0F - x * (2.0F - x);
     }
 
     private static float recoilStrength(ItemEnergyWeapon weapon) {
