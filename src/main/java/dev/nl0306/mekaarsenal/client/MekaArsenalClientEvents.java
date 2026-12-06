@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import dev.nl0306.mekaarsenal.MekaArsenal;
 import dev.nl0306.mekaarsenal.content.ModulePhotonCloak;
 import dev.nl0306.mekaarsenal.content.weapon.ItemEnergyWeapon;
+import dev.nl0306.mekaarsenal.content.weapon.PlasmaRifleItem;
 import dev.nl0306.mekaarsenal.content.weapon.RailgunItem;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalModules;
 import java.util.List;
@@ -21,6 +22,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -56,7 +58,14 @@ public class MekaArsenalClientEvents {
             return;
         }
         if (MekaArsenalClient.AIM_KEY.isDown() && !player.isUsingItem()) {
-            float zoom = weapon instanceof RailgunItem ? 0.35F : 0.65F;
+            float zoom;
+            if (weapon instanceof RailgunItem) {
+                zoom = 0.35F;
+            } else if (weapon instanceof PlasmaRifleItem) {
+                zoom = 0.5F;
+            } else {
+                zoom = 0.7F;
+            }
             event.setNewFovModifier(event.getNewFovModifier() * zoom);
         }
     }
@@ -68,7 +77,19 @@ public class MekaArsenalClientEvents {
         if (player == null || mc.options.hideGui || mc.screen != null || player.isUsingItem()) {
             return;
         }
-        if (!(player.getMainHandItem().getItem() instanceof RailgunItem) || !MekaArsenalClient.AIM_KEY.isDown()) {
+        Item held = player.getMainHandItem().getItem();
+        int frame;
+        int divisor;
+        if (held instanceof RailgunItem) {
+            frame = 0xFFE8506A;
+            divisor = 5;
+        } else if (held instanceof PlasmaRifleItem) {
+            frame = 0xFF00E5FF;
+            divisor = 6;
+        } else {
+            return;
+        }
+        if (!MekaArsenalClient.AIM_KEY.isDown()) {
             return;
         }
         GuiGraphics gfx = event.getGuiGraphics();
@@ -76,19 +97,20 @@ public class MekaArsenalClientEvents {
         int h = gfx.guiHeight();
         int cx = w / 2;
         int cy = h / 2;
-        int r = Math.min(w, h) / 5;
+        int r = Math.min(w, h) / divisor;
         gfx.fill(0, 0, w, cy - r, 0xE6000000);
         gfx.fill(0, cy + r, w, h, 0xE6000000);
         gfx.fill(0, cy - r, cx - r, cy + r, 0xE6000000);
         gfx.fill(cx + r, cy - r, w, cy + r, 0xE6000000);
-        gfx.fill(cx - r, cy - r, cx + r, cy - r + 1, 0xFF00E5FF);
-        gfx.fill(cx - r, cy + r - 1, cx + r, cy + r, 0xFF00E5FF);
-        gfx.fill(cx - r, cy - r, cx - r + 1, cy + r, 0xFF00E5FF);
-        gfx.fill(cx + r - 1, cy - r, cx + r, cy + r, 0xFF00E5FF);
-        gfx.fill(cx - r, cy, cx + r, cy + 1, 0x8000E5FF);
-        gfx.fill(cx, cy - r, cx + 1, cy + r, 0x8000E5FF);
-        gfx.drawString(mc.font, Component.translatable("hud.mekaarsenal.weapon.scope"), cx - mc.font.width(
-              Component.translatable("hud.mekaarsenal.weapon.scope")) / 2, cy + r + 4, 0xFF00E5FF);
+        gfx.fill(cx - r, cy - r, cx + r, cy - r + 1, frame);
+        gfx.fill(cx - r, cy + r - 1, cx + r, cy + r, frame);
+        gfx.fill(cx - r, cy - r, cx - r + 1, cy + r, frame);
+        gfx.fill(cx + r - 1, cy - r, cx + r, cy + r, frame);
+        int grid = frame & 0x80FFFFFF;
+        gfx.fill(cx - r, cy, cx + r, cy + 1, grid);
+        gfx.fill(cx, cy - r, cx + 1, cy + r, grid);
+        Component label = Component.translatable("hud.mekaarsenal.weapon.scope");
+        gfx.drawString(mc.font, label, cx - mc.font.width(label) / 2, cy + r + 4, frame);
     }
 
     @SubscribeEvent

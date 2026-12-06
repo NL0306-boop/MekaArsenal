@@ -1,13 +1,21 @@
 package dev.nl0306.mekaarsenal.client;
 
 import dev.nl0306.mekaarsenal.MekaArsenal;
+import dev.nl0306.mekaarsenal.content.weapon.ItemEnergyWeapon;
+import dev.nl0306.mekaarsenal.registries.MekaArsenalBlockEntities;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalEntities;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalItems;
+import mekanism.api.chemical.ChemicalStack;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
+import net.minecraft.client.renderer.item.ItemProperties;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
@@ -20,9 +28,29 @@ public class MekaArsenalClient {
     public static final KeyMapping AIM_KEY = new KeyMapping("key.mekaarsenal.aim", KeyConflictContext.IN_GAME,
           InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_Z, "keycategory.mekaarsenal");
 
+    private static final ResourceLocation LOADED_PROPERTY = ResourceLocation.fromNamespaceAndPath(MekaArsenal.MODID, "loaded");
+
     @SubscribeEvent
     public static void onRegisterKeys(RegisterKeyMappingsEvent event) {
         event.register(AIM_KEY);
+    }
+
+    @SubscribeEvent
+    public static void onClientSetup(FMLClientSetupEvent event) {
+        event.enqueueWork(() -> {
+            registerLoadedProperty(MekaArsenalItems.RAILGUN.get());
+            registerLoadedProperty(MekaArsenalItems.PLASMA_RIFLE.get());
+            registerLoadedProperty(MekaArsenalItems.GAUSS_SHOTGUN.get());
+        });
+    }
+
+    private static void registerLoadedProperty(Item item) {
+        ItemProperties.register(item, LOADED_PROPERTY, (stack, level, entity, seed) -> isLoaded(stack) ? 1.0F : 0.0F);
+    }
+
+    private static boolean isLoaded(ItemStack stack) {
+        ChemicalStack loaded = ItemEnergyWeapon.getLoadedChemical(stack);
+        return !loaded.isEmpty() && loaded.getAmount() > 0;
     }
 
     @SubscribeEvent
@@ -33,11 +61,21 @@ public class MekaArsenalClient {
     @SubscribeEvent
     public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(MekaArsenalEntities.TURRET_DRONE.get(), TurretDroneRenderer::new);
+        event.registerBlockEntityRenderer(MekaArsenalBlockEntities.LASER_TURRET.get(), TurretHeadRenderer::new);
+        event.registerBlockEntityRenderer(MekaArsenalBlockEntities.CHEMICAL_TURRET.get(), TurretHeadRenderer::new);
+        event.registerBlockEntityRenderer(MekaArsenalBlockEntities.RESONANCE_TURRET.get(), TurretHeadRenderer::new);
     }
 
     @SubscribeEvent
     public static void onRegisterItemColors(RegisterColorHandlersEvent.Item event) {
-        event.register((stack, tintIndex) -> tintIndex == 1 ? WeaponCartridgeColor.getStripColor(stack) : 0xFFFFFFFF,
-              MekaArsenalItems.RAILGUN.get(), MekaArsenalItems.PLASMA_RIFLE.get(), MekaArsenalItems.GAUSS_SHOTGUN.get());
+        event.register((stack, tintIndex) -> {
+            if (tintIndex == 1) {
+                return WeaponCartridgeColor.getStripColor(stack);
+            }
+            if (tintIndex == 2) {
+                return WeaponCartridgeColor.getGasColor(stack);
+            }
+            return 0xFFFFFFFF;
+        }, MekaArsenalItems.RAILGUN.get(), MekaArsenalItems.PLASMA_RIFLE.get(), MekaArsenalItems.GAUSS_SHOTGUN.get());
     }
 }

@@ -26,4 +26,16 @@ public final class WeaponCartridgeColor {
         int b = (int) ((tint & 0xFF) * factor);
         return 0xFF000000 | (r << 16) | (g << 8) | b;
     }
+
+    public static int getGasColor(ItemStack stack) {
+        ChemicalStack loaded = stack.get(MekaArsenalDataComponents.CHEMICAL_CONTENT.get());
+        if (loaded == null || loaded.isEmpty() || loaded.getAmount() <= 0) {
+            return 0xFFFFFFFF;
+        }
+        int tint = loaded.getChemical().getTint();
+        if ((tint & 0xFFFFFF) == 0) {
+            tint = 0xB9C4CF;
+        }
+        return 0xFF000000 | tint;
+    }
 }
