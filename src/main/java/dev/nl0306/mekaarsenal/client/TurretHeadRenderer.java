@@ -5,6 +5,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import dev.nl0306.mekaarsenal.MekaArsenal;
 import dev.nl0306.mekaarsenal.content.turret.AbstractTurretBlockEntity;
 import dev.nl0306.mekaarsenal.content.turret.ChemicalTurretBlockEntity;
+import dev.nl0306.mekaarsenal.content.turret.FlakTurretBlockEntity;
 import dev.nl0306.mekaarsenal.content.turret.LaserTurretBlockEntity;
 import dev.nl0306.mekaarsenal.content.turret.ResonanceTurretBlockEntity;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -52,6 +53,9 @@ public class TurretHeadRenderer implements BlockEntityRenderer<AbstractTurretBlo
         }
         if (blockEntity instanceof ResonanceTurretBlockEntity) {
             return 0xFFC868FF;
+        }
+        if (blockEntity instanceof FlakTurretBlockEntity) {
+            return 0xFFFFB300;
         }
         return 0xFFFFFFFF;
     }

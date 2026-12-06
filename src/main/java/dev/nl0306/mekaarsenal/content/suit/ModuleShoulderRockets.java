@@ -2,8 +2,8 @@ package dev.nl0306.mekaarsenal.content.suit;
 
 import dev.nl0306.mekaarsenal.MekaArsenalConfig;
 import dev.nl0306.mekaarsenal.content.grenade.HomingRocketEntity;
-import dev.nl0306.mekaarsenal.registries.MekaArsenalDamageTypes;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalItems;
+import dev.nl0306.mekaarsenal.registries.MekaArsenalSounds;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -14,9 +14,9 @@ import mekanism.api.gear.IModule;
 import mekanism.api.gear.IModuleContainer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
@@ -33,6 +33,10 @@ public class ModuleShoulderRockets implements ICustomModule<ModuleShoulderRocket
         if (!(player.level() instanceof ServerLevel level)) {
             return;
         }
+        if (!SuitSetHelper.hasFullMekaSuit(player)) {
+            player.displayClientMessage(Component.translatable("msg.mekaarsenal.suit.need_full_set"), true);
+            return;
+        }
         long now = level.getGameTime();
         long readyAt = COOLDOWNS.getOrDefault(player.getUUID(), 0L);
         if (now < readyAt) {
@@ -45,33 +49,72 @@ public class ModuleShoulderRockets implements ICustomModule<ModuleShoulderRocket
             player.displayClientMessage(Component.translatable("msg.mekaarsenal.rockets.no_energy"), true);
             return;
         }
+        int salvoSize = MekaArsenalConfig.ROCKETS_PER_SALVO.get();
+        if (countRockets(player) < salvoSize) {
+            player.displayClientMessage(Component.translatable("msg.mekaarsenal.rockets.no_ammo"), true);
+            return;
+        }
         module.useEnergy(player, energy, cost, false);
+        consumeRockets(player, salvoSize);
         COOLDOWNS.put(player.getUUID(), now + MekaArsenalConfig.ROCKETS_COOLDOWN_TICKS.get());
         LivingEntity target = findTarget(player);
         ItemStack rocketItem = new ItemStack(MekaArsenalItems.SUIT_ROCKET.get());
+        float radius = MekaArsenalConfig.ROCKETS_EXPLOSION_RADIUS.get().floatValue();
         Vec3 base = player.getEyePosition();
         Vec3 up = player.getUpVector(1.0F);
         double yawRad = Math.toRadians(player.getYRot());
         Vec3 right = new Vec3(-Math.cos(yawRad), 0.0, -Math.sin(yawRad));
-        for (double side : new double[] {-0.45, 0.45}) {
+        double[] sides = shoulderSides(salvoSize);
+        for (double side : sides) {
             HomingRocketEntity rocket = new HomingRocketEntity(level, player, rocketItem, target);
             Vec3 shoulder = base.add(right.scale(side)).add(up.scale(0.35));
             rocket.setPos(shoulder.x, shoulder.y, shoulder.z);
-            Vec3 launch = player.getViewVector(1.0F).scale(0.8).add(up.scale(0.5)).normalize();
-            rocket.setDeltaMovement(launch);
-            rocket.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0F, 1.0F, 0.0F);
-            rocket.setDeltaMovement(launch);
+            Vec3 deployDir = up.add(right.scale(side * 0.4)).normalize();
+            rocket.configureExplosion(radius, true);
+            rocket.setDeployPhase(deployDir);
             level.addFreshEntity(rocket);
         }
-        level.playSound(null, player.blockPosition(), SoundEvents.FIREWORK_ROCKET_LAUNCH, SoundSource.PLAYERS, 1.0F, 0.9F);
+        level.playSound(null, player.blockPosition(), MekaArsenalSounds.ROCKET_LAUNCH.get(), SoundSource.PLAYERS, 1.0F, 1.0F);
         player.displayClientMessage(Component.translatable("msg.mekaarsenal.rockets.fired"), true);
+    }
+
+    private static double[] shoulderSides(int salvoSize) {
+        double[] sides = new double[salvoSize];
+        for (int i = 0; i < salvoSize; i++) {
+            double offset = i / 2.0 + 0.45;
+            sides[i] = i % 2 == 0 ? -offset : offset;
+        }
+        return sides;
+    }
+
+    public static int countRockets(Player player) {
+        int count = 0;
+        Inventory inventory = player.getInventory();
+        for (int i = 0; i < inventory.getContainerSize(); i++) {
+            ItemStack stack = inventory.getItem(i);
+            if (stack.is(MekaArsenalItems.SUIT_ROCKET.get())) {
+                count += stack.getCount();
+            }
+        }
+        return count;
+    }
+
+    private static void consumeRockets(Player player, int amount) {
+        Inventory inventory = player.getInventory();
+        for (int i = 0; i < inventory.getContainerSize() && amount > 0; i++) {
+            ItemStack stack = inventory.getItem(i);
+            if (stack.is(MekaArsenalItems.SUIT_ROCKET.get())) {
+                int taken = Math.min(amount, stack.getCount());
+                stack.shrink(taken);
+                amount -= taken;
+            }
+        }
     }
 
     private static LivingEntity findTarget(Player player) {
         ServerLevel level = (ServerLevel) player.level();
         Vec3 from = player.getEyePosition();
         Vec3 view = player.getViewVector(1.0F);
-        Vec3 to = from.add(view.scale(48.0));
         LivingEntity crosshair = null;
         double best = Double.MAX_VALUE;
         AABB search = player.getBoundingBox().expandTowards(view.scale(48.0)).inflate(4.0);
@@ -110,6 +153,6 @@ public class ModuleShoulderRockets implements ICustomModule<ModuleShoulderRocket
     @Override
     public void addHUDStrings(IModule<ModuleShoulderRockets> module, IModuleContainer moduleContainer, ItemStack stack,
           Player player, Consumer<Component> hudStringAdder) {
-        hudStringAdder.accept(Component.translatable("msg.mekaarsenal.rockets.hud"));
+        hudStringAdder.accept(Component.translatable("msg.mekaarsenal.rockets.hud", countRockets(player)));
     }
 }

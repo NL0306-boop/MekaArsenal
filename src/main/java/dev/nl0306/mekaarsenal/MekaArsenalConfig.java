@@ -307,6 +307,10 @@ public class MekaArsenalConfig {
           .comment("Cooldown (ticks) between Flak Turret bursts.")
           .defineInRange("flakTurret.cooldownTicks", 4, 1, Integer.MAX_VALUE);
 
+    public static final ModConfigSpec.DoubleValue FLAK_TURRET_ROCKET_EXPLOSION = BUILDER
+          .comment("Explosion radius of a Flak Turret rocket (no block damage).")
+          .defineInRange("flakTurret.rocketExplosion", 1.5, 0.0, 8.0);
+
     public static final ModConfigSpec.LongValue BLADES_ENERGY_PER_TICK = BUILDER
           .comment("Energy (FE) consumed per tick while Wrist Energy Blades are active.")
           .defineInRange("blades.energyPerTick", 40L, 0L, Long.MAX_VALUE);
@@ -322,6 +326,10 @@ public class MekaArsenalConfig {
     public static final ModConfigSpec.LongValue ROCKETS_ENERGY_PER_SHOT = BUILDER
           .comment("Energy (FE) consumed per Shoulder Rocket salvo.")
           .defineInRange("rockets.energyPerShot", 60000L, 0L, Long.MAX_VALUE);
+
+    public static final ModConfigSpec.IntValue ROCKETS_PER_SALVO = BUILDER
+          .comment("Guided rockets consumed from the player inventory per salvo.")
+          .defineInRange("rockets.perSalvo", 2, 1, 8);
 
     public static final ModConfigSpec.IntValue ROCKETS_COOLDOWN_TICKS = BUILDER
           .comment("Cooldown (ticks) between Shoulder Rocket salvos.")

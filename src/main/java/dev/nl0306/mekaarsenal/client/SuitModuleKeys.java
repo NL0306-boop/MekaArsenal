@@ -1,6 +1,7 @@
 package dev.nl0306.mekaarsenal.client;
 
 import dev.nl0306.mekaarsenal.MekaArsenal;
+import dev.nl0306.mekaarsenal.content.suit.SuitSetHelper;
 import dev.nl0306.mekaarsenal.network.MekaArsenalNetwork;
 import dev.nl0306.mekaarsenal.network.SuitBladesPayload;
 import dev.nl0306.mekaarsenal.network.SuitRocketsPayload;
@@ -57,10 +58,12 @@ public final class SuitModuleKeys {
             }
         }
         while (ROCKETS_KEY.consumeClick()) {
-            if (hasChestModule) {
-                MekaArsenalNetwork.sendToServer(SuitRocketsPayload.INSTANCE);
-            } else {
+            if (!hasChestModule) {
                 minecraft.player.displayClientMessage(Component.translatable("msg.mekaarsenal.suit.need_module"), true);
+            } else if (!SuitSetHelper.hasFullMekaSuit(minecraft.player)) {
+                minecraft.player.displayClientMessage(Component.translatable("msg.mekaarsenal.suit.need_full_set"), true);
+            } else {
+                MekaArsenalNetwork.sendToServer(SuitRocketsPayload.INSTANCE);
             }
         }
     }

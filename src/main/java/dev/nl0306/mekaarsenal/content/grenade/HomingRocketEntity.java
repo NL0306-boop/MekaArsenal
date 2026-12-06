@@ -17,18 +17,21 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
-import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
 public class HomingRocketEntity extends ThrowableItemProjectile {
+
+    public static final int DEPLOY_TICKS = 8;
 
     private static final double TURN_RATE = 0.12;
     private static final int MAX_LIFE = 120;
 
     private UUID targetUuid;
     private Vec3 flyDir = Vec3.ZERO;
+    private Vec3 deployDir = new Vec3(0.0, 1.0, 0.0);
+    private float explosionRadius = -1.0F;
+    private boolean breakBlocks = true;
 
     public HomingRocketEntity(EntityType<? extends HomingRocketEntity> type, Level level) {
         super(type, level);
@@ -42,6 +45,31 @@ public class HomingRocketEntity extends ThrowableItemProjectile {
         }
         flyDir = shooter.getViewVector(1.0F);
         setNoGravity(true);
+    }
+
+    public HomingRocketEntity(Level level, Vec3 pos, Vec3 deployDir, ItemStack item, LivingEntity target) {
+        super(MekaArsenalEntities.HOMING_ROCKET.get(), pos.x, pos.y, pos.z, level);
+        setItem(item);
+        this.deployDir = deployDir.normalize();
+        this.flyDir = this.deployDir;
+        if (target != null) {
+            targetUuid = target.getUUID();
+        }
+        setNoGravity(true);
+    }
+
+    public void setDeployPhase(Vec3 deployDirection) {
+        this.deployDir = deployDirection.normalize();
+        this.flyDir = this.deployDir;
+    }
+
+    public void configureExplosion(float radius, boolean breakBlocks) {
+        this.explosionRadius = radius;
+        this.breakBlocks = breakBlocks;
+    }
+
+    public boolean isDeploying() {
+        return tickCount < DEPLOY_TICKS;
     }
 
     @Override
@@ -58,34 +86,48 @@ public class HomingRocketEntity extends ThrowableItemProjectile {
 
     private void serverTick(ServerLevel level) {
         LivingEntity target = resolveTarget(level);
-        Vec3 desired = flyDir;
-        if (target != null && target.isAlive()) {
-            desired = target.getEyePosition().subtract(position());
-            if (desired.lengthSqr() < 1.0E-4) {
-                desired = flyDir;
-            } else {
-                desired = desired.normalize();
+        Vec3 moveDir;
+        double speed;
+        if (isDeploying()) {
+            moveDir = deployDir;
+            speed = 0.15 + 0.05 * tickCount;
+            level.sendParticles(ParticleTypes.SMOKE, getX(), getY(), getZ(), 2, 0.05, 0.05, 0.05, 0.005);
+            level.sendParticles(ParticleTypes.CLOUD, getX(), getY(), getZ(), 1, 0.02, 0.02, 0.02, 0.0);
+        } else {
+            Vec3 desired = flyDir;
+            if (target != null && target.isAlive()) {
+                desired = target.getEyePosition().subtract(position());
+                if (desired.lengthSqr() < 1.0E-4) {
+                    desired = flyDir;
+                } else {
+                    desired = desired.normalize();
+                }
+            }
+            flyDir = flyDir.normalize().scale(1.0 - TURN_RATE).add(desired.scale(TURN_RATE)).normalize();
+            int boost = tickCount - DEPLOY_TICKS;
+            speed = 0.8 + Math.min(1.2, boost * 0.035);
+            moveDir = flyDir;
+        }
+        setDeltaMovement(moveDir.scale(speed));
+        Vec3 next = position().add(getDeltaMovement());
+        if (!isDeploying()) {
+            if (pickBlock(level, position(), next).getType() == net.minecraft.world.phys.HitResult.Type.BLOCK) {
+                detonate(level);
+                return;
+            }
+            EntityHitResult entityHit = findEntityHit(level, position(), next);
+            if (entityHit != null && entityHit.getEntity() != getOwner()) {
+                detonate(level);
+                return;
             }
         }
-        flyDir = flyDir.normalize().scale(1.0 - TURN_RATE).add(desired.scale(TURN_RATE)).normalize();
-        double speed = 1.1 + Math.min(0.9, tickCount * 0.02);
-        setDeltaMovement(flyDir.scale(speed));
-        Vec3 next = position().add(getDeltaMovement());
-        HitResult hit = pickBlock(level, position(), next);
-        if (hit.getType() == HitResult.Type.BLOCK) {
-            detonate(level);
-            return;
-        }
-        EntityHitResult entityHit = findEntityHit(level, position(), next);
-        if (entityHit != null && entityHit.getEntity() != getOwner()) {
-            detonate(level);
-            return;
-        }
         setPos(next.x, next.y, next.z);
-        level.sendParticles(ParticleTypes.FLAME, getX(), getY(), getZ(), 2, 0.05, 0.05, 0.05, 0.0);
-        level.sendParticles(ParticleTypes.SMOKE, getX(), getY(), getZ(), 1, 0.05, 0.05, 0.05, 0.005);
-        if (tickCount % 5 == 0) {
-            level.playSound(null, blockPosition(), SoundEvents.FIREWORK_ROCKET_BLAST, SoundSource.PLAYERS, 0.35F, 1.6F);
+        if (!isDeploying()) {
+            level.sendParticles(ParticleTypes.FLAME, getX(), getY(), getZ(), 2, 0.05, 0.05, 0.05, 0.0);
+            level.sendParticles(ParticleTypes.SMOKE, getX(), getY(), getZ(), 1, 0.05, 0.05, 0.05, 0.005);
+            if (tickCount % 5 == 0) {
+                level.playSound(null, blockPosition(), SoundEvents.FIREWORK_ROCKET_BLAST, SoundSource.PLAYERS, 0.35F, 1.6F);
+            }
         }
     }
 
@@ -97,7 +139,7 @@ public class HomingRocketEntity extends ThrowableItemProjectile {
         return entity instanceof LivingEntity living && living.isAlive() ? living : null;
     }
 
-    private static HitResult pickBlock(ServerLevel level, Vec3 from, Vec3 to) {
+    private static net.minecraft.world.phys.HitResult pickBlock(ServerLevel level, Vec3 from, Vec3 to) {
         return level.clip(new net.minecraft.world.level.ClipContext(from, to,
               net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE,
               (net.minecraft.world.entity.Entity) null));
@@ -122,8 +164,12 @@ public class HomingRocketEntity extends ThrowableItemProjectile {
     }
 
     private void detonate(ServerLevel level) {
-        float radius = MekaArsenalConfig.ROCKETS_EXPLOSION_RADIUS.get().floatValue();
-        level.explode(this, getX(), getY(), getZ(), radius, Level.ExplosionInteraction.TNT);
+        float radius = explosionRadius >= 0.0F ? explosionRadius
+              : MekaArsenalConfig.ROCKETS_EXPLOSION_RADIUS.get().floatValue();
+        Level.ExplosionInteraction interaction = breakBlocks
+              ? Level.ExplosionInteraction.TNT
+              : Level.ExplosionInteraction.NONE;
+        level.explode(this, getX(), getY(), getZ(), radius, interaction);
         discard();
     }
 
@@ -138,6 +184,8 @@ public class HomingRocketEntity extends ThrowableItemProjectile {
         if (targetUuid != null) {
             tag.putUUID("target", targetUuid);
         }
+        tag.putFloat("explosionRadius", explosionRadius);
+        tag.putBoolean("breakBlocks", breakBlocks);
     }
 
     @Override
@@ -146,6 +194,8 @@ public class HomingRocketEntity extends ThrowableItemProjectile {
         if (tag.hasUUID("target")) {
             targetUuid = tag.getUUID("target");
         }
+        explosionRadius = tag.getFloat("explosionRadius");
+        breakBlocks = !tag.contains("breakBlocks") || tag.getBoolean("breakBlocks");
         setNoGravity(true);
     }
 

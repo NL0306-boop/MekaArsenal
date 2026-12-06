@@ -2,8 +2,10 @@ package dev.nl0306.mekaarsenal.content.turret;
 
 import dev.nl0306.mekaarsenal.MekaArsenalConfig;
 import dev.nl0306.mekaarsenal.content.drone.TurretDroneEntity;
+import dev.nl0306.mekaarsenal.content.grenade.HomingRocketEntity;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalBlockEntities;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalDamageTypes;
+import dev.nl0306.mekaarsenal.registries.MekaArsenalItems;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -16,6 +18,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -79,6 +82,10 @@ public class FlakTurretBlockEntity extends AbstractTurretBlockEntity {
     }
 
     private boolean isThreat(Entity entity) {
+        if (entity instanceof TurretDroneEntity drone && drone.getOwnerUUID() != null
+              && drone.getOwnerUUID().equals(getOwnerUUID())) {
+            return false;
+        }
         if (entity instanceof Projectile projectile) {
             return !(projectile.getOwner() instanceof TurretDroneEntity);
         }
@@ -95,15 +102,29 @@ public class FlakTurretBlockEntity extends AbstractTurretBlockEntity {
         if (target instanceof Projectile projectile) {
             projectile.discard();
         } else if (target instanceof LivingEntity living) {
-            living.hurt(source, damage);
-            living.setDeltaMovement(living.getDeltaMovement().multiply(0.3, 0.4, 0.3));
-            living.hurtMarked = true;
+            fireRocket(level, living);
+            return;
+        } else {
+            target.hurt(source, damage);
         }
         Vec3 hit = target.position().add(0, target.getBbHeight() * 0.5, 0);
         level.sendParticles(ParticleTypes.FLASH, hit.x, hit.y, hit.z, 1, 0.0, 0.0, 0.0, 0.0);
         level.sendParticles(ParticleTypes.EXPLOSION, hit.x, hit.y, hit.z, 2, 0.3, 0.3, 0.3, 0.0);
         level.sendParticles(ParticleTypes.CRIT, hit.x, hit.y, hit.z, 16, 0.5, 0.5, 0.5, 0.25);
         level.playSound(null, getBlockPos(), MekaArsenalSounds.FLAK_FIRE.get(), SoundSource.BLOCKS, 0.9F, 1.0F);
+    }
+
+    private void fireRocket(ServerLevel level, LivingEntity target) {
+        Vec3 muzzle = Vec3.atCenterOf(getBlockPos()).add(0.0, 0.9, 0.0);
+        Vec3 aim = target.getEyePosition().subtract(muzzle);
+        Vec3 launchDir = aim.lengthSqr() < 1.0E-4 ? new Vec3(0.0, 1.0, 0.0) : aim.normalize();
+        HomingRocketEntity rocket = new HomingRocketEntity(level, muzzle, launchDir,
+              new ItemStack(MekaArsenalItems.SUIT_ROCKET.get()), target);
+        rocket.configureExplosion(MekaArsenalConfig.FLAK_TURRET_ROCKET_EXPLOSION.get().floatValue(), false);
+        rocket.setDeployPhase(launchDir);
+        level.addFreshEntity(rocket);
+        level.playSound(null, getBlockPos(), MekaArsenalSounds.ROCKET_LAUNCH.get(), SoundSource.BLOCKS, 0.9F, 1.1F);
+        level.sendParticles(ParticleTypes.CLOUD, muzzle.x, muzzle.y, muzzle.z, 6, 0.15, 0.15, 0.15, 0.02);
     }
 
     @Override

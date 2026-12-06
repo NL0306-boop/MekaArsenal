@@ -2,18 +2,21 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "S": {
-      "tag": "c:ingots/steel"
+    "R": {
+      "item": "mekaarsenal:suit_rocket"
+    },
+    "C": {
+      "item": "mekanism:steel_casing"
     },
     "T": {
       "item": "mekanism:energy_tablet"
     },
-    "C": {
-      "item": "mekanism:steel_casing"
+    "S": {
+      "tag": "c:ingots/steel"
     }
   },
   "pattern": [
-    "SSS",
+    " R ",
     "TCT",
     "SSS"
   ],

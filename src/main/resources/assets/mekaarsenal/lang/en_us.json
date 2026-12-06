@@ -166,9 +166,9 @@
   "module.mekaarsenal.wrist_blades": "Wrist Blades",
   "module.mekaarsenal.shoulder_rockets": "Shoulder Rockets",
   "description.mekaarsenal.wrist_blades": "MekaSuit bodyarmor module: deploy energy blades from your wrists. Press V to toggle - each active tick and each counterattack strike drains energy and sharply boosts melee damage.",
-  "description.mekaarsenal.shoulder_rockets": "MekaSuit bodyarmor module: press G to launch a pair of guided micro-rockets from the shoulder pods. They home in on your crosshair target and detonate with a small block-breaking explosion.",
+  "description.mekaarsenal.shoulder_rockets": "MekaSuit bodyarmor module: press G to launch guided micro-rockets from the shoulder pods. Rockets are consumed from your inventory, require a full MekaSuit set and home in on your crosshair target with a small block-breaking explosion.",
   "description.mekaarsenal.grenade_launcher": "An energy-powered underbarrel-style grenade launcher. Loads smoke grenades from your inventory; with a Yellowcake canister loaded it fires a uranium round - a real explosion followed by a radioactive chemical cloud.",
-  "description.mekaarsenal.flak_turret": "Anti-air turret: shoots down anything that flies or anything that is a projectile - arrows, fireballs, rockets, even other mods' projectiles. Ground mobs are ignored unless they are airborne.",
+  "description.mekaarsenal.flak_turret": "Anti-air turret: zaps any projectile out of the sky and launches guided anti-air rockets at anything that flies - even other mods' entities. Rockets do not break blocks.",
   "tooltip.mekaarsenal.launcher.ammo": "Ammo: smoke grenades in inventory; yellowcake canister = uranium round",
   "tooltip.mekaarsenal.launcher.no_ammo": "No grenades or uranium canister loaded",
   "tooltip.mekaarsenal.grenade.small": "Throws a compact smoke cloud (8s)",
@@ -185,9 +185,11 @@
   "msg.mekaarsenal.rockets.fired": "Shoulder rockets away",
   "msg.mekaarsenal.rockets.cooldown": "Rocket pods reloading",
   "msg.mekaarsenal.rockets.no_energy": "Not enough energy for rockets",
-  "msg.mekaarsenal.rockets.hud": "[G] Shoulder rockets ready",
+  "msg.mekaarsenal.rockets.hud": "[G] Shoulder rockets: %s",
   "msg.mekaarsenal.launcher.no_ammo": "No grenades or uranium canister loaded",
   "subtitle.mekaarsenal.launcher_shot": "Grenade launcher fires",
   "subtitle.mekaarsenal.flak_fire": "Flak turret fires",
-  "subtitle.mekaarsenal.rocket_launch": "Rockets launch"
+  "subtitle.mekaarsenal.rocket_launch": "Rockets launch",
+  "msg.mekaarsenal.suit.need_full_set": "Full MekaSuit set is required for this action",
+  "msg.mekaarsenal.rockets.no_ammo": "No guided rockets in inventory"
 }

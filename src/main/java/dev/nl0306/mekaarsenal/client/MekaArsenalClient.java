@@ -94,10 +94,11 @@ public class MekaArsenalClient {
         event.registerEntityRenderer(MekaArsenalEntities.GRENADE.get(),
               context -> new net.minecraft.client.renderer.entity.ThrownItemRenderer<>(context, 1.5F, true));
         event.registerEntityRenderer(MekaArsenalEntities.HOMING_ROCKET.get(),
-              context -> new net.minecraft.client.renderer.entity.ThrownItemRenderer<>(context, 1.5F, true));
+              context -> new HomingRocketRenderer(context, true));
         event.registerBlockEntityRenderer(MekaArsenalBlockEntities.LASER_TURRET.get(), TurretHeadRenderer::new);
         event.registerBlockEntityRenderer(MekaArsenalBlockEntities.CHEMICAL_TURRET.get(), TurretHeadRenderer::new);
         event.registerBlockEntityRenderer(MekaArsenalBlockEntities.RESONANCE_TURRET.get(), TurretHeadRenderer::new);
+        event.registerBlockEntityRenderer(MekaArsenalBlockEntities.FLAK_TURRET.get(), TurretHeadRenderer::new);
     }
 
     @SubscribeEvent

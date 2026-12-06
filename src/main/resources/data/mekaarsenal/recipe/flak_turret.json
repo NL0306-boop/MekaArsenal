@@ -8,16 +8,16 @@
     "B": {
       "tag": "c:ingots/bronze"
     },
+    "A": {
+      "item": "mekanism:alloy_infused"
+    },
     "T": {
       "item": "mekanism:energy_tablet"
-    },
-    "S": {
-      "item": "mekanism:steel_casing"
     }
   },
   "pattern": [
     "IBI",
-    "TST",
+    "TAT",
     "IBI"
   ],
   "result": {

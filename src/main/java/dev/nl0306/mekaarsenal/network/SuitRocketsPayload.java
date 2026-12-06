@@ -1,6 +1,7 @@
 package dev.nl0306.mekaarsenal.network;
 
 import dev.nl0306.mekaarsenal.content.suit.ModuleShoulderRockets;
+import dev.nl0306.mekaarsenal.content.suit.SuitSetHelper;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalModules;
 import io.netty.buffer.ByteBuf;
 import mekanism.api.gear.IModule;
@@ -25,6 +26,10 @@ public record SuitRocketsPayload() implements CustomPacketPayload {
     }
 
     public static void handle(SuitRocketsPayload payload, ServerPlayer player) {
+        if (!SuitSetHelper.hasFullMekaSuit(player)) {
+            player.displayClientMessage(net.minecraft.network.chat.Component.translatable("msg.mekaarsenal.suit.need_full_set"), true);
+            return;
+        }
         ItemStack armor = player.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST);
         IModule<ModuleShoulderRockets> module = IModuleHelper.INSTANCE.getIfEnabled(armor, MekaArsenalModules.SHOULDER_ROCKETS);
         if (module != null) {

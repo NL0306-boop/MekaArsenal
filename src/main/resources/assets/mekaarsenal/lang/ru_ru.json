@@ -166,9 +166,9 @@
   "module.mekaarsenal.wrist_blades": "Энергетические клинки",
   "module.mekaarsenal.shoulder_rockets": "Плечевые ракеты",
   "description.mekaarsenal.wrist_blades": "Модуль нагрудника MekaSuit: разворачивает энергетические клинки из запястий. Клавиша V - включить/выключить. Каждый тик активности и каждая контратака тратят энергию и резко усиливают урон в ближнем бою.",
-  "description.mekaarsenal.shoulder_rockets": "Модуль нагрудника MekaSuit: клавиша G запускает пару управляемых микроракет из плечевых контейнеров. Ракеты наводятся на цель в прицеле и детонируют с небольшим разрушением блоков.",
+  "description.mekaarsenal.shoulder_rockets": "Модуль нагрудника MekaSuit: клавиша G запускает управляемые микроракеты из плечевых контейнеров. Ракеты расходуются из инвентаря, требуют полный комплект MekaSuit и наводятся на цель в прицеле с небольшим разрушением блоков.",
   "description.mekaarsenal.grenade_launcher": "Энергетический гранатомёт. Заряжается дымовыми гранатами из инвентаря; с загруженной капсулой жёлтого кека стреляет урановым снарядом - настоящий взрыв и следом радиоактивное химическое облако.",
-  "description.mekaarsenal.flak_turret": "Турель ПВО: сбивает всё, что летит, и любые снаряды - стрелы, файерболы, ракеты, даже снаряды других модов. Наземных мобов игнорирует, если они не в воздухе.",
+  "description.mekaarsenal.flak_turret": "Турель ПВО: сбивает любой снаряд в небе и запускает управляемые зенитные ракеты по всем летающим целям - даже сущностям других модов. Ракеты не разрушают блоки.",
   "tooltip.mekaarsenal.launcher.ammo": "Боеприпас: дымовые гранаты в инвентаре; капсула жёлтого кека = урановый снаряд",
   "tooltip.mekaarsenal.launcher.no_ammo": "Нет гранат или капсулы урана",
   "tooltip.mekaarsenal.grenade.small": "Небольшое дымовое облако (8 сек)",
@@ -185,9 +185,11 @@
   "msg.mekaarsenal.rockets.fired": "Плечевые ракеты запущены",
   "msg.mekaarsenal.rockets.cooldown": "Контейнеры ракет перезаряжаются",
   "msg.mekaarsenal.rockets.no_energy": "Недостаточно энергии для ракет",
-  "msg.mekaarsenal.rockets.hud": "[G] Плечевые ракеты готовы",
+  "msg.mekaarsenal.rockets.hud": "[G] Плечевые ракеты: %s",
   "msg.mekaarsenal.launcher.no_ammo": "Нет гранат или капсулы урана",
   "subtitle.mekaarsenal.launcher_shot": "Выстрел гранатомёта",
   "subtitle.mekaarsenal.flak_fire": "Выстрел зенитной турели",
-  "subtitle.mekaarsenal.rocket_launch": "Запуск ракет"
+  "subtitle.mekaarsenal.rocket_launch": "Запуск ракет",
+  "msg.mekaarsenal.suit.need_full_set": "Для этого действия требуется полный комплект MekaSuit",
+  "msg.mekaarsenal.rockets.no_ammo": "В инвентаре нет управляемых ракет"
 }
