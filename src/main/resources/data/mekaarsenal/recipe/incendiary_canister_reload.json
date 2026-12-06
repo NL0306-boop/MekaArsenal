@@ -1,0 +1,40 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "mekaarsenal:incendiary_canister"
+    },
+    {
+      "item": "mekanism:dust_sulfur"
+    },
+    {
+      "item": "mekanism:dust_sulfur"
+    },
+    {
+      "item": "mekanism:dust_sulfur"
+    },
+    {
+      "item": "mekanism:dust_sulfur"
+    },
+    {
+      "item": "mekanism:dust_sulfur"
+    },
+    {
+      "item": "mekanism:dust_sulfur"
+    },
+    {
+      "item": "mekanism:dust_sulfur"
+    },
+    {
+      "item": "mekanism:dust_sulfur"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekaarsenal:incendiary_canister",
+    "components": {
+      "mekaarsenal:doses": 8
+    }
+  }
+}

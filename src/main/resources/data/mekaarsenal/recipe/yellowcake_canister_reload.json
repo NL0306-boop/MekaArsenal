@@ -1,0 +1,40 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "mekaarsenal:yellowcake_canister"
+    },
+    {
+      "item": "mekanism:yellow_cake_uranium"
+    },
+    {
+      "item": "mekanism:yellow_cake_uranium"
+    },
+    {
+      "item": "mekanism:yellow_cake_uranium"
+    },
+    {
+      "item": "mekanism:yellow_cake_uranium"
+    },
+    {
+      "item": "mekanism:yellow_cake_uranium"
+    },
+    {
+      "item": "mekanism:yellow_cake_uranium"
+    },
+    {
+      "item": "mekanism:yellow_cake_uranium"
+    },
+    {
+      "item": "mekanism:yellow_cake_uranium"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekaarsenal:yellowcake_canister",
+    "components": {
+      "mekaarsenal:doses": 8
+    }
+  }
+}

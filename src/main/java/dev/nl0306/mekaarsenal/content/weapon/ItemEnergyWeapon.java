@@ -1,7 +1,6 @@
 package dev.nl0306.mekaarsenal.content.weapon;
 
 import dev.nl0306.mekaarsenal.MekaArsenalConfig;
-import dev.nl0306.mekaarsenal.content.ModulePoloniumInjector;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalDataComponents;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalModules;
 import java.util.ArrayList;
@@ -11,7 +10,7 @@ import mekanism.api.gear.ICustomModule;
 import mekanism.api.gear.IModule;
 import mekanism.api.gear.IModuleHelper;
 import mekanism.api.gear.ModuleData;
-import net.minecraft.ChatFormatting;
+import mekanism.common.lib.radiation.RadiationManager;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -19,6 +18,8 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -26,6 +27,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.ChatFormatting;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -64,7 +66,7 @@ public abstract class ItemEnergyWeapon extends Item {
     protected abstract double getBeamStep();
 
     protected abstract void onHit(ServerLevel level, Player player, ItemStack stack, List<LivingEntity> targets, Vec3 end,
-          boolean irradiating);
+          AmmoCanisterItem.Type ammo);
 
     public long getCapacity(ItemStack stack) {
         return getBaseCapacity() + (long) getInstalledUnits(stack, MekaArsenalModules.ENERGY_CELL_UNIT) * MekaArsenalConfig.CELL_UNIT_ENERGY.get();
@@ -96,9 +98,9 @@ public abstract class ItemEnergyWeapon extends Item {
                   ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, CollisionContext.empty()));
             Vec3 end = blockHit.getType() == HitResult.Type.MISS ? from.add(direction.scale(range)) : blockHit.getLocation();
             if (level instanceof ServerLevel serverLevel) {
-                boolean irradiating = tryConsumePolonium(stack, player);
+                AmmoCanisterItem.Type ammo = consumeAmmo(stack, player);
                 spawnBeam(serverLevel, from, end, getBeamParticle(), getBeamStep());
-                onHit(serverLevel, player, stack, collectTargets(serverLevel, player, from, end), end, irradiating);
+                onHit(serverLevel, player, stack, collectTargets(serverLevel, player, from, end), end, ammo);
                 energy.extractEnergy((int) cost, false);
                 serverLevel.playSound(null, player.getX(), player.getY(), player.getZ(), getFireSound(),
                       SoundSource.PLAYERS, 1.0F, getFirePitch());
@@ -108,20 +110,37 @@ public abstract class ItemEnergyWeapon extends Item {
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
     }
 
-    protected boolean tryConsumePolonium(ItemStack weapon, Player player) {
-        IModule<ModulePoloniumInjector> injector = IModuleHelper.INSTANCE.getIfEnabled(weapon, MekaArsenalModules.POLONIUM_INJECTOR);
+    protected AmmoCanisterItem.Type consumeAmmo(ItemStack weapon, Player player) {
+        IModule<?> injector = IModuleHelper.INSTANCE.getIfEnabled(weapon, MekaArsenalModules.AMMO_INJECTOR);
         if (injector == null) {
-            return false;
+            return null;
         }
         for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
             ItemStack candidate = player.getInventory().getItem(i);
-            int doses = PoloniumCanisterItem.getDoses(candidate);
-            if (doses > 0) {
-                candidate.set(MekaArsenalDataComponents.DOSES.get(), doses - 1);
-                return true;
+            if (candidate.getItem() instanceof AmmoCanisterItem canister && AmmoCanisterItem.getDoses(candidate) > 0) {
+                candidate.set(MekaArsenalDataComponents.DOSES.get(), AmmoCanisterItem.getDoses(candidate) - 1);
+                return canister.getType();
             }
         }
-        return false;
+        return null;
+    }
+
+    protected void applyAmmoEffect(ServerLevel level, AmmoCanisterItem.Type ammo, LivingEntity target) {
+        if (ammo == null) {
+            return;
+        }
+        switch (ammo) {
+            case POLONIUM -> RadiationManager.get().radiate(target, MekaArsenalConfig.AMMO_POLONIUM_DOSE.get());
+            case YELLOWCAKE -> RadiationManager.get().radiate(target, MekaArsenalConfig.AMMO_YELLOWCAKE_DOSE.get());
+            case INCENDIARY -> target.igniteForTicks(MekaArsenalConfig.AMMO_INCENDIARY_FIRE_TICKS.get());
+            case CRYO -> {
+                target.clearFire();
+                target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,
+                      MekaArsenalConfig.AMMO_CRYO_TICKS.get(), MekaArsenalConfig.AMMO_CRYO_AMPLIFIER.get()));
+            }
+            case EXPLOSIVE -> level.explode(null, target.getX(), target.getY(), target.getZ(),
+                  MekaArsenalConfig.AMMO_EXPLOSIVE_POWER.get().floatValue(), false, Level.ExplosionInteraction.NONE);
+        }
     }
 
     protected List<LivingEntity> collectTargets(ServerLevel level, Player shooter, Vec3 from, Vec3 end) {

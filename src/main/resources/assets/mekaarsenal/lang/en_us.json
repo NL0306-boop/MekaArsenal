@@ -39,9 +39,17 @@
   "description.mekaarsenal.chemical_turret": "Automatically shoots nearby monsters and poisons them. Does not shoot the owner or players trusted at their Security Desk.",
   "description.mekaarsenal.resonance_turret": "Deals a percentage of the target's max health as armor-ignoring damage. Does not shoot the owner or players trusted at their Security Desk.",
   "item.mekaarsenal.polonium_canister": "Polonium Canister",
-  "description.mekaarsenal.polonium_canister": "A sealed canister loaded with polonium pellets. Attach it to a Railgun or Plasma Rifle via a Polonium Injector module: every shot consumes one dose and irradiates everything it hits. Reload an empty canister with 8 polonium pellets.",
-  "tooltip.mekaarsenal.polonium_canister.doses": "Doses: %s / %s",
-  "tooltip.mekaarsenal.polonium_canister.empty": "Empty - reload with 8 polonium pellets",
-  "module.mekaarsenal.polonium_injector": "Polonium Injector",
-  "description.mekaarsenal.polonium_injector": "Weapon upgrade: lets the weapon draw from a Polonium Canister in your inventory. Each shot consumes one dose and irradiates the targets with real Mekanism radiation (hazmat and MekaSuit protect them). Install at a Modification Station."
+  "description.mekaarsenal.polonium_canister": "A sealed canister loaded with polonium pellets. Premium radioactive ammo: every shot consumed via an Ammo Injector irradiates the targets with real Mekanism radiation (hazmat and MekaSuit protect them). Reload with 8 polonium pellets.",
+  "module.mekaarsenal.ammo_injector": "Ammo Injector",
+  "description.mekaarsenal.ammo_injector": "Weapon upgrade: lets the weapon draw from any Ammo Canister in your inventory. Each shot consumes one dose and applies its effect to the targets. Install at a Modification Station.",
+  "tooltip.mekaarsenal.canister.doses": "Doses: %s / %s",
+  "tooltip.mekaarsenal.canister.empty": "Empty - refill with its material",
+  "item.mekaarsenal.yellowcake_canister": "Yellowcake Canister",
+  "description.mekaarsenal.yellowcake_canister": "A sealed canister loaded with yellowcake uranium - a cheap radioactive ammo. Attach it to a Railgun or Plasma Rifle via an Ammo Injector module: every shot consumes one dose and irradiates everything it hits. Reload with 8 yellowcake uranium.",
+  "item.mekaarsenal.incendiary_canister": "Incendiary Canister",
+  "description.mekaarsenal.incendiary_canister": "A sealed canister with a thermite-like incendiary compound (sulfur-based). Every shot consumes one dose and heavily ignites the targets. Reload with 8 sulfur dust.",
+  "item.mekaarsenal.cryo_canister": "Cryo Canister",
+  "description.mekaarsenal.cryo_canister": "A sealed canister with a cryogenic agent (liquid nitrogen analog). Every shot consumes one dose, chills the targets (strong slowdown) and extinguishes fire on them. Reload with 8 ice blocks.",
+  "item.mekaarsenal.explosive_canister": "Explosive Canister",
+  "description.mekaarsenal.explosive_canister": "A sealed canister with a high explosive (gunpowder-based). Every shot consumes one dose and detonates a small explosion at each hit target (blocks are never destroyed). Reload with 8 gunpowder."
 }

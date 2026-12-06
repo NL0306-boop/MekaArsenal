@@ -1,8 +1,8 @@
 package dev.nl0306.mekaarsenal.registries;
 
 import dev.nl0306.mekaarsenal.MekaArsenal;
+import dev.nl0306.mekaarsenal.content.weapon.AmmoCanisterItem;
 import dev.nl0306.mekaarsenal.content.weapon.PlasmaRifleItem;
-import dev.nl0306.mekaarsenal.content.weapon.PoloniumCanisterItem;
 import dev.nl0306.mekaarsenal.content.weapon.RailgunItem;
 import mekanism.common.item.ItemModule;
 import net.minecraft.world.item.Item;
@@ -37,12 +37,28 @@ public class MekaArsenalItems {
     public static final DeferredItem<ItemModule> MODULE_AMPLIFIER_UNIT = ITEMS.register("module_amplifier_unit",
           () -> new ItemModule(() -> MekaArsenalModules.AMPLIFIER_UNIT, new Item.Properties()));
 
-    public static final DeferredItem<ItemModule> MODULE_POLONIUM_INJECTOR = ITEMS.register("module_polonium_injector",
-          () -> new ItemModule(() -> MekaArsenalModules.POLONIUM_INJECTOR, new Item.Properties()));
+    public static final DeferredItem<ItemModule> MODULE_AMMO_INJECTOR = ITEMS.register("ammo_injector",
+          () -> new ItemModule(() -> MekaArsenalModules.AMMO_INJECTOR, new Item.Properties()));
 
-    public static final DeferredItem<PoloniumCanisterItem> POLONIUM_CANISTER = ITEMS.register("polonium_canister",
-          () -> new PoloniumCanisterItem(new Item.Properties().stacksTo(1)
-                .component(MekaArsenalDataComponents.DOSES.get(), PoloniumCanisterItem.MAX_DOSES)));
+    public static final DeferredItem<AmmoCanisterItem> POLONIUM_CANISTER = ITEMS.register("polonium_canister",
+          () -> new AmmoCanisterItem(AmmoCanisterItem.Type.POLONIUM, new Item.Properties().stacksTo(1)
+                .component(MekaArsenalDataComponents.DOSES.get(), AmmoCanisterItem.MAX_DOSES)));
+
+    public static final DeferredItem<AmmoCanisterItem> YELLOWCAKE_CANISTER = ITEMS.register("yellowcake_canister",
+          () -> new AmmoCanisterItem(AmmoCanisterItem.Type.YELLOWCAKE, new Item.Properties().stacksTo(1)
+                .component(MekaArsenalDataComponents.DOSES.get(), AmmoCanisterItem.MAX_DOSES)));
+
+    public static final DeferredItem<AmmoCanisterItem> INCENDIARY_CANISTER = ITEMS.register("incendiary_canister",
+          () -> new AmmoCanisterItem(AmmoCanisterItem.Type.INCENDIARY, new Item.Properties().stacksTo(1)
+                .component(MekaArsenalDataComponents.DOSES.get(), AmmoCanisterItem.MAX_DOSES)));
+
+    public static final DeferredItem<AmmoCanisterItem> CRYO_CANISTER = ITEMS.register("cryo_canister",
+          () -> new AmmoCanisterItem(AmmoCanisterItem.Type.CRYO, new Item.Properties().stacksTo(1)
+                .component(MekaArsenalDataComponents.DOSES.get(), AmmoCanisterItem.MAX_DOSES)));
+
+    public static final DeferredItem<AmmoCanisterItem> EXPLOSIVE_CANISTER = ITEMS.register("explosive_canister",
+          () -> new AmmoCanisterItem(AmmoCanisterItem.Type.EXPLOSIVE, new Item.Properties().stacksTo(1)
+                .component(MekaArsenalDataComponents.DOSES.get(), AmmoCanisterItem.MAX_DOSES)));
 
     public static final DeferredItem<RailgunItem> RAILGUN = ITEMS.register("railgun",
           () -> new RailgunItem(new Item.Properties().stacksTo(1)));

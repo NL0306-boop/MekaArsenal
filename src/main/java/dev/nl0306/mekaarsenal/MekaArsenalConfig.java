@@ -182,9 +182,29 @@ public class MekaArsenalConfig {
           .comment("Damage increase (fraction, 0.25 = +25%) per installed Attack Amplifier Unit.")
           .defineInRange("amplifierUnit.damagePercent", 0.25, 0.0, 10.0);
 
-    public static final ModConfigSpec.DoubleValue POLONIUM_RADIATION_DOSE = BUILDER
+    public static final ModConfigSpec.DoubleValue AMMO_POLONIUM_DOSE = BUILDER
           .comment("Radiation dose (Sv) applied to each target hit by a shot that consumed a Polonium Canister dose.")
-          .defineInRange("poloniumInjector.radiationDose", 0.05, 0.0, 1000.0);
+          .defineInRange("ammoInjector.poloniumDose", 0.05, 0.0, 1000.0);
+
+    public static final ModConfigSpec.DoubleValue AMMO_YELLOWCAKE_DOSE = BUILDER
+          .comment("Radiation dose (Sv) applied to each target hit by a shot that consumed a Yellowcake Canister dose.")
+          .defineInRange("ammoInjector.yellowcakeDose", 0.02, 0.0, 1000.0);
+
+    public static final ModConfigSpec.IntValue AMMO_INCENDIARY_FIRE_TICKS = BUILDER
+          .comment("Fire ticks applied to targets hit by a shot that consumed an Incendiary Canister dose.")
+          .defineInRange("ammoInjector.incendiaryFireTicks", 200, 0, Integer.MAX_VALUE);
+
+    public static final ModConfigSpec.IntValue AMMO_CRYO_TICKS = BUILDER
+          .comment("Duration (ticks) of the slowdown applied by a Cryo Canister dose.")
+          .defineInRange("ammoInjector.cryoTicks", 100, 0, Integer.MAX_VALUE);
+
+    public static final ModConfigSpec.IntValue AMMO_CRYO_AMPLIFIER = BUILDER
+          .comment("Amplifier of the slowdown applied by a Cryo Canister dose (0 = Slowness I).")
+          .defineInRange("ammoInjector.cryoAmplifier", 2, 0, 4);
+
+    public static final ModConfigSpec.DoubleValue AMMO_EXPLOSIVE_POWER = BUILDER
+          .comment("Explosion power of an Explosive Canister dose (blocks are never destroyed).")
+          .defineInRange("ammoInjector.explosivePower", 1.5, 0.0, 10.0);
 
     public static final ModConfigSpec SPEC = BUILDER.build();
 

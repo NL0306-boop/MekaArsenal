@@ -1,13 +1,13 @@
 package dev.nl0306.mekaarsenal.registries;
 
 import dev.nl0306.mekaarsenal.MekaArsenal;
+import dev.nl0306.mekaarsenal.content.ModuleAmmoInjector;
 import dev.nl0306.mekaarsenal.content.ModuleAmplifierUnit;
 import dev.nl0306.mekaarsenal.content.ModuleArcUnit;
 import dev.nl0306.mekaarsenal.content.ModuleAnchorUnit;
 import dev.nl0306.mekaarsenal.content.ModuleBarrierUnit;
 import dev.nl0306.mekaarsenal.content.ModuleEnergyCellUnit;
 import dev.nl0306.mekaarsenal.content.ModuleImpulseUnit;
-import dev.nl0306.mekaarsenal.content.ModulePoloniumInjector;
 import dev.nl0306.mekaarsenal.content.ModuleResonanceUnit;
 import mekanism.api.MekanismAPI;
 import mekanism.api.gear.ModuleData;
@@ -78,9 +78,9 @@ public class MekaArsenalModules {
                       .maxStackSize(4)
           ));
 
-    public static final DeferredHolder<ModuleData<?>, ModuleData<ModulePoloniumInjector>> POLONIUM_INJECTOR =
-          MODULES.register("polonium_injector", () -> new ModuleData<>(
-                ModuleDataBuilder.custom(ModulePoloniumInjector::new, (Holder<Item>) MekaArsenalItems.MODULE_POLONIUM_INJECTOR)
+    public static final DeferredHolder<ModuleData<?>, ModuleData<ModuleAmmoInjector>> AMMO_INJECTOR =
+          MODULES.register("ammo_injector", () -> new ModuleData<>(
+                ModuleDataBuilder.custom(ModuleAmmoInjector::new, (Holder<Item>) MekaArsenalItems.MODULE_AMMO_INJECTOR)
                       .maxStackSize(1)
           ));
 }

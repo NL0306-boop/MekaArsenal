@@ -65,8 +65,12 @@ public class MekaArsenal {
             event.accept(MekaArsenalItems.MODULE_ANCHOR_UNIT.get());
             event.accept(MekaArsenalItems.MODULE_ENERGY_CELL_UNIT.get());
             event.accept(MekaArsenalItems.MODULE_AMPLIFIER_UNIT.get());
-            event.accept(MekaArsenalItems.MODULE_POLONIUM_INJECTOR.get());
+            event.accept(MekaArsenalItems.MODULE_AMMO_INJECTOR.get());
             event.accept(MekaArsenalItems.POLONIUM_CANISTER.get());
+            event.accept(MekaArsenalItems.YELLOWCAKE_CANISTER.get());
+            event.accept(MekaArsenalItems.INCENDIARY_CANISTER.get());
+            event.accept(MekaArsenalItems.CRYO_CANISTER.get());
+            event.accept(MekaArsenalItems.EXPLOSIVE_CANISTER.get());
             event.accept(MekaArsenalBlocks.LASER_TURRET_ITEM.get());
             event.accept(MekaArsenalBlocks.CHEMICAL_TURRET_ITEM.get());
             event.accept(MekaArsenalBlocks.RESONANCE_TURRET_ITEM.get());
@@ -86,7 +90,7 @@ public class MekaArsenal {
         MekanismIMC.addModuleContainer((Holder<Item>) MekaArsenalItems.PLASMA_RIFLE, GUN_MODULE_IMC_METHOD);
         InterModComms.sendTo(MekanismAPI.MEKANISM_MODID, GUN_MODULE_IMC_METHOD, () -> MekaArsenalModules.ENERGY_CELL_UNIT);
         InterModComms.sendTo(MekanismAPI.MEKANISM_MODID, GUN_MODULE_IMC_METHOD, () -> MekaArsenalModules.AMPLIFIER_UNIT);
-        InterModComms.sendTo(MekanismAPI.MEKANISM_MODID, GUN_MODULE_IMC_METHOD, () -> MekaArsenalModules.POLONIUM_INJECTOR);
+        InterModComms.sendTo(MekanismAPI.MEKANISM_MODID, GUN_MODULE_IMC_METHOD, () -> MekaArsenalModules.AMMO_INJECTOR);
     }
 
     private void registerCapabilities(RegisterCapabilitiesEvent event) {

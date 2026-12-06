@@ -3,7 +3,6 @@ package dev.nl0306.mekaarsenal.content.weapon;
 import dev.nl0306.mekaarsenal.MekaArsenalConfig;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalDamageTypes;
 import java.util.List;
-import mekanism.common.lib.radiation.RadiationManager;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -72,14 +71,12 @@ public class RailgunItem extends ItemEnergyWeapon {
 
     @Override
     protected void onHit(ServerLevel level, Player player, ItemStack stack, List<LivingEntity> targets, Vec3 end,
-          boolean irradiating) {
+          AmmoCanisterItem.Type ammo) {
         level.sendParticles(ParticleTypes.END_ROD, end.x, end.y, end.z, 6, 0.1, 0.1, 0.1, 0.02);
         float damage = (float) (getDamage() * getDamageMultiplier(stack));
         for (LivingEntity target : targets) {
             target.hurt(player.damageSources().source(MekaArsenalDamageTypes.RAILGUN.getKey(), player), damage);
-            if (irradiating) {
-                RadiationManager.get().radiate(target, MekaArsenalConfig.POLONIUM_RADIATION_DOSE.get());
-            }
+            applyAmmoEffect(level, ammo, target);
         }
     }
 }
