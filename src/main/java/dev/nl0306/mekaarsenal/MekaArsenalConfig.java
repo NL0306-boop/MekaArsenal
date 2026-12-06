@@ -38,6 +38,26 @@ public class MekaArsenalConfig {
           .comment("Cooldown (ticks) between Resonance strikes per player.")
           .defineInRange("resonance.cooldownTicks", 60, 0, Integer.MAX_VALUE);
 
+    public static final ModConfigSpec.DoubleValue TURRET_RANGE = BUILDER
+          .comment("Target search range of the Laser Turret.")
+          .defineInRange("turret.range", 16.0, 2.0, 64.0);
+
+    public static final ModConfigSpec.DoubleValue TURRET_DAMAGE = BUILDER
+          .comment("Damage dealt by a Laser Turret shot.")
+          .defineInRange("turret.damage", 12.0, 0.0, 1000.0);
+
+    public static final ModConfigSpec.LongValue TURRET_ENERGY_PER_SHOT = BUILDER
+          .comment("Energy (FE) consumed per Laser Turret shot.")
+          .defineInRange("turret.energyPerShot", 5000L, 0L, Long.MAX_VALUE);
+
+    public static final ModConfigSpec.LongValue TURRET_CAPACITY = BUILDER
+          .comment("Internal energy (FE) capacity of the Laser Turret.")
+          .defineInRange("turret.capacity", 1000000L, 0L, Long.MAX_VALUE);
+
+    public static final ModConfigSpec.IntValue TURRET_COOLDOWN_TICKS = BUILDER
+          .comment("Cooldown (ticks) between Laser Turret shots.")
+          .defineInRange("turret.cooldownTicks", 20, 1, Integer.MAX_VALUE);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private MekaArsenalConfig() {
