@@ -28,5 +28,9 @@
   "death.attack.mekaarsenal.railgun": "%1$s был пронзён Рельсотроном",
   "death.attack.mekaarsenal.railgun.player": "%1$s был пронзён Рельсотроном игрока %2$s",
   "death.attack.mekaarsenal.plasma": "%1$s был испарён Плазменной винтовкой",
-  "death.attack.mekaarsenal.plasma.player": "%1$s был испарён Плазменной винтовкой игрока %2$s"
+  "death.attack.mekaarsenal.plasma.player": "%1$s был испарён Плазменной винтовкой игрока %2$s",
+  "module.mekaarsenal.energy_cell_unit": "Расширенная ячейка",
+  "description.mekaarsenal.energy_cell_unit": "Улучшение оружия: увеличивает запас энергии. Устанавливается на Станции модификаций; каждая дополнительная единица добавляет ещё больше ёмкости.",
+  "module.mekaarsenal.amplifier_unit": "Усилитель атаки",
+  "description.mekaarsenal.amplifier_unit": "Улучшение оружия: увеличивает урон. Устанавливается на Станции модификаций; каждая дополнительная единица добавляет ещё больше урона."
 }

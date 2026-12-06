@@ -28,5 +28,9 @@
   "death.attack.mekaarsenal.railgun": "%1$s was skewered by a Railgun",
   "death.attack.mekaarsenal.railgun.player": "%1$s was skewered by %2$s's Railgun",
   "death.attack.mekaarsenal.plasma": "%1$s was vaporized by a Plasma Rifle",
-  "death.attack.mekaarsenal.plasma.player": "%1$s was vaporized by %2$s's Plasma Rifle"
+  "death.attack.mekaarsenal.plasma.player": "%1$s was vaporized by %2$s's Plasma Rifle",
+  "module.mekaarsenal.energy_cell_unit": "Extended Cell Unit",
+  "description.mekaarsenal.energy_cell_unit": "Weapon upgrade: increases the weapon's energy capacity. Install at a Modification Station; each additional unit adds more capacity.",
+  "module.mekaarsenal.amplifier_unit": "Attack Amplifier Unit",
+  "description.mekaarsenal.amplifier_unit": "Weapon upgrade: increases the weapon's damage. Install at a Modification Station; each additional unit adds more damage."
 }

@@ -2,18 +2,25 @@ package dev.nl0306.mekaarsenal;
 
 import com.mojang.logging.LogUtils;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalBlockEntities;
+import dev.nl0306.mekaarsenal.content.weapon.ItemEnergyWeapon;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalDataComponents;
+import mekanism.api.MekanismAPI;
+import mekanism.api.MekanismIMC;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalBlocks;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalDamageTypes;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalItems;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalModules;
 import mekanism.api.security.IBlockSecurityUtils;
 import mekanism.common.registries.MekanismCreativeTabs;
+import net.minecraft.core.Holder;
 import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.InterModComms;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
+import net.neoforged.fml.event.lifecycle.InterModEnqueueEvent;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.ICapabilityProvider;
@@ -27,6 +34,7 @@ import org.slf4j.Logger;
 @Mod(MekaArsenal.MODID)
 public class MekaArsenal {
     public static final String MODID = "mekaarsenal";
+    private static final String GUN_MODULE_IMC_METHOD = MODID + ":add_gun_modules";
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public MekaArsenal(IEventBus modEventBus, ModContainer modContainer) {
@@ -40,6 +48,7 @@ public class MekaArsenal {
 
         modEventBus.addListener(this::addCreative);
         modEventBus.addListener(this::registerCapabilities);
+        modEventBus.addListener(this::enqueueIMC);
 
         NeoForge.EVENT_BUS.register(new MekaArsenalEvents());
 
@@ -54,6 +63,8 @@ public class MekaArsenal {
             event.accept(MekaArsenalItems.MODULE_RESONANCE_UNIT.get());
             event.accept(MekaArsenalItems.MODULE_ARC_UNIT.get());
             event.accept(MekaArsenalItems.MODULE_ANCHOR_UNIT.get());
+            event.accept(MekaArsenalItems.MODULE_ENERGY_CELL_UNIT.get());
+            event.accept(MekaArsenalItems.MODULE_AMPLIFIER_UNIT.get());
             event.accept(MekaArsenalBlocks.LASER_TURRET_ITEM.get());
             event.accept(MekaArsenalBlocks.CHEMICAL_TURRET_ITEM.get());
             event.accept(MekaArsenalBlocks.RESONANCE_TURRET_ITEM.get());
@@ -66,6 +77,13 @@ public class MekaArsenal {
             event.accept(MekaArsenalItems.RAILGUN.get());
             event.accept(MekaArsenalItems.PLASMA_RIFLE.get());
         }
+    }
+
+    private void enqueueIMC(InterModEnqueueEvent event) {
+        MekanismIMC.addModuleContainer((Holder<Item>) MekaArsenalItems.RAILGUN, GUN_MODULE_IMC_METHOD);
+        MekanismIMC.addModuleContainer((Holder<Item>) MekaArsenalItems.PLASMA_RIFLE, GUN_MODULE_IMC_METHOD);
+        InterModComms.sendTo(MekanismAPI.MEKANISM_MODID, GUN_MODULE_IMC_METHOD, () -> MekaArsenalModules.ENERGY_CELL_UNIT);
+        InterModComms.sendTo(MekanismAPI.MEKANISM_MODID, GUN_MODULE_IMC_METHOD, () -> MekaArsenalModules.AMPLIFIER_UNIT);
     }
 
     private void registerCapabilities(RegisterCapabilitiesEvent event) {
@@ -87,13 +105,11 @@ public class MekaArsenal {
               (be, side) -> be);
         event.registerBlockEntity(IBlockSecurityUtils.INSTANCE.ownerCapability(), MekaArsenalBlockEntities.RESONANCE_TURRET.get(),
               (be, side) -> be);
-        ICapabilityProvider<ItemStack, Void, IEnergyStorage> railgunEnergy =
-              (stack, side) -> new ComponentEnergyStorage(stack, MekaArsenalDataComponents.ENERGY.get(),
-                    (int) Math.min(Integer.MAX_VALUE, MekaArsenalConfig.RAILGUN_CAPACITY.get()));
-        ICapabilityProvider<ItemStack, Void, IEnergyStorage> plasmaRifleEnergy =
-              (stack, side) -> new ComponentEnergyStorage(stack, MekaArsenalDataComponents.ENERGY.get(),
-                    (int) Math.min(Integer.MAX_VALUE, MekaArsenalConfig.PLASMA_RIFLE_CAPACITY.get()));
-        event.registerItem(Capabilities.EnergyStorage.ITEM, railgunEnergy, MekaArsenalItems.RAILGUN.get());
-        event.registerItem(Capabilities.EnergyStorage.ITEM, plasmaRifleEnergy, MekaArsenalItems.PLASMA_RIFLE.get());
+        ICapabilityProvider<ItemStack, Void, IEnergyStorage> weaponEnergy = (stack, side) -> new ComponentEnergyStorage(stack,
+              MekaArsenalDataComponents.ENERGY.get(),
+              stack.getItem() instanceof ItemEnergyWeapon weapon
+                    ? (int) Math.min(Integer.MAX_VALUE, weapon.getCapacity(stack))
+                    : 0);
+        event.registerItem(Capabilities.EnergyStorage.ITEM, weaponEnergy, MekaArsenalItems.RAILGUN.get(), MekaArsenalItems.PLASMA_RIFLE.get());
     }
 }

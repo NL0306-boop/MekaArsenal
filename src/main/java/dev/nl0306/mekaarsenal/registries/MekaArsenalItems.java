@@ -30,6 +30,12 @@ public class MekaArsenalItems {
     public static final DeferredItem<ItemModule> MODULE_ANCHOR_UNIT = ITEMS.register("module_anchor_unit",
           () -> new ItemModule(() -> MekaArsenalModules.ANCHOR_UNIT, new Item.Properties()));
 
+    public static final DeferredItem<ItemModule> MODULE_ENERGY_CELL_UNIT = ITEMS.register("module_energy_cell_unit",
+          () -> new ItemModule(() -> MekaArsenalModules.ENERGY_CELL_UNIT, new Item.Properties()));
+
+    public static final DeferredItem<ItemModule> MODULE_AMPLIFIER_UNIT = ITEMS.register("module_amplifier_unit",
+          () -> new ItemModule(() -> MekaArsenalModules.AMPLIFIER_UNIT, new Item.Properties()));
+
     public static final DeferredItem<RailgunItem> RAILGUN = ITEMS.register("railgun",
           () -> new RailgunItem(new Item.Properties().stacksTo(1)));
 

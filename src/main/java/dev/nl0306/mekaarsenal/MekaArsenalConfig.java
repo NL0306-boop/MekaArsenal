@@ -174,6 +174,14 @@ public class MekaArsenalConfig {
           .comment("Fire ticks applied to targets hit by the Plasma Rifle.")
           .defineInRange("plasmaRifle.fireTicks", 60, 0, Integer.MAX_VALUE);
 
+    public static final ModConfigSpec.LongValue CELL_UNIT_ENERGY = BUILDER
+          .comment("Energy (FE) capacity added to a weapon per installed Extended Cell Unit.")
+          .defineInRange("cellUnit.energy", 2000000L, 0L, Long.MAX_VALUE);
+
+    public static final ModConfigSpec.DoubleValue AMPLIFIER_UNIT_DAMAGE_PERCENT = BUILDER
+          .comment("Damage increase (fraction, 0.25 = +25%) per installed Attack Amplifier Unit.")
+          .defineInRange("amplifierUnit.damagePercent", 0.25, 0.0, 10.0);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private MekaArsenalConfig() {

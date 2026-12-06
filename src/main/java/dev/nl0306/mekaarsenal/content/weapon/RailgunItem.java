@@ -20,6 +20,11 @@ public class RailgunItem extends ItemEnergyWeapon {
     }
 
     @Override
+    protected long getBaseCapacity() {
+        return MekaArsenalConfig.RAILGUN_CAPACITY.get();
+    }
+
+    @Override
     protected long getEnergyCost() {
         return MekaArsenalConfig.RAILGUN_ENERGY_PER_SHOT.get();
     }
@@ -65,9 +70,9 @@ public class RailgunItem extends ItemEnergyWeapon {
     }
 
     @Override
-    protected void onHit(ServerLevel level, Player player, List<LivingEntity> targets, Vec3 end) {
+    protected void onHit(ServerLevel level, Player player, ItemStack stack, List<LivingEntity> targets, Vec3 end) {
         level.sendParticles(ParticleTypes.END_ROD, end.x, end.y, end.z, 6, 0.1, 0.1, 0.1, 0.02);
-        float damage = (float) getDamage();
+        float damage = (float) (getDamage() * getDamageMultiplier(stack));
         for (LivingEntity target : targets) {
             target.hurt(player.damageSources().source(MekaArsenalDamageTypes.RAILGUN.getKey(), player), damage);
         }

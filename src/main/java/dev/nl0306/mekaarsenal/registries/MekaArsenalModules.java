@@ -1,9 +1,11 @@
 package dev.nl0306.mekaarsenal.registries;
 
 import dev.nl0306.mekaarsenal.MekaArsenal;
+import dev.nl0306.mekaarsenal.content.ModuleAmplifierUnit;
 import dev.nl0306.mekaarsenal.content.ModuleArcUnit;
 import dev.nl0306.mekaarsenal.content.ModuleAnchorUnit;
 import dev.nl0306.mekaarsenal.content.ModuleBarrierUnit;
+import dev.nl0306.mekaarsenal.content.ModuleEnergyCellUnit;
 import dev.nl0306.mekaarsenal.content.ModuleImpulseUnit;
 import dev.nl0306.mekaarsenal.content.ModuleResonanceUnit;
 import mekanism.api.MekanismAPI;
@@ -61,5 +63,17 @@ public class MekaArsenalModules {
                 ModuleDataBuilder.custom(ModuleAnchorUnit::new, (Holder<Item>) MekaArsenalItems.MODULE_ANCHOR_UNIT)
                       .maxStackSize(1)
                       .rendersHUD()
+          ));
+
+    public static final DeferredHolder<ModuleData<?>, ModuleData<ModuleEnergyCellUnit>> ENERGY_CELL_UNIT =
+          MODULES.register("energy_cell_unit", () -> new ModuleData<>(
+                ModuleDataBuilder.custom(ModuleEnergyCellUnit::new, (Holder<Item>) MekaArsenalItems.MODULE_ENERGY_CELL_UNIT)
+                      .maxStackSize(8)
+          ));
+
+    public static final DeferredHolder<ModuleData<?>, ModuleData<ModuleAmplifierUnit>> AMPLIFIER_UNIT =
+          MODULES.register("amplifier_unit", () -> new ModuleData<>(
+                ModuleDataBuilder.custom(ModuleAmplifierUnit::new, (Holder<Item>) MekaArsenalItems.MODULE_AMPLIFIER_UNIT)
+                      .maxStackSize(4)
           ));
 }

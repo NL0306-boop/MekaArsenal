@@ -1,8 +1,14 @@
 package dev.nl0306.mekaarsenal.content.weapon;
 
+import dev.nl0306.mekaarsenal.MekaArsenalConfig;
+import dev.nl0306.mekaarsenal.registries.MekaArsenalModules;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import mekanism.api.gear.ICustomModule;
+import mekanism.api.gear.IModule;
+import mekanism.api.gear.IModuleHelper;
+import mekanism.api.gear.ModuleData;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.network.chat.Component;
@@ -25,6 +31,7 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.energy.IEnergyStorage;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
 public abstract class ItemEnergyWeapon extends Item {
 
@@ -33,6 +40,8 @@ public abstract class ItemEnergyWeapon extends Item {
     protected ItemEnergyWeapon(Properties properties) {
         super(properties);
     }
+
+    protected abstract long getBaseCapacity();
 
     protected abstract long getEnergyCost();
 
@@ -52,7 +61,21 @@ public abstract class ItemEnergyWeapon extends Item {
 
     protected abstract double getBeamStep();
 
-    protected abstract void onHit(ServerLevel level, Player player, List<LivingEntity> targets, Vec3 end);
+    protected abstract void onHit(ServerLevel level, Player player, ItemStack stack, List<LivingEntity> targets, Vec3 end);
+
+    public long getCapacity(ItemStack stack) {
+        return getBaseCapacity() + (long) getInstalledUnits(stack, MekaArsenalModules.ENERGY_CELL_UNIT) * MekaArsenalConfig.CELL_UNIT_ENERGY.get();
+    }
+
+    protected double getDamageMultiplier(ItemStack stack) {
+        return 1.0 + getInstalledUnits(stack, MekaArsenalModules.AMPLIFIER_UNIT) * MekaArsenalConfig.AMPLIFIER_UNIT_DAMAGE_PERCENT.get();
+    }
+
+    protected static <MODULE extends ICustomModule<MODULE>> int getInstalledUnits(ItemStack stack,
+          DeferredHolder<ModuleData<?>, ModuleData<MODULE>> type) {
+        IModule<MODULE> module = IModuleHelper.INSTANCE.getModule(stack, type);
+        return module == null ? 0 : module.getInstalledCount();
+    }
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
@@ -71,7 +94,7 @@ public abstract class ItemEnergyWeapon extends Item {
             Vec3 end = blockHit.getType() == HitResult.Type.MISS ? from.add(direction.scale(range)) : blockHit.getLocation();
             if (level instanceof ServerLevel serverLevel) {
                 spawnBeam(serverLevel, from, end, getBeamParticle(), getBeamStep());
-                onHit(serverLevel, player, collectTargets(serverLevel, player, from, end), end);
+                onHit(serverLevel, player, stack, collectTargets(serverLevel, player, from, end), end);
                 energy.extractEnergy((int) cost, false);
                 serverLevel.playSound(null, player.getX(), player.getY(), player.getZ(), getFireSound(),
                       SoundSource.PLAYERS, 1.0F, getFirePitch());
