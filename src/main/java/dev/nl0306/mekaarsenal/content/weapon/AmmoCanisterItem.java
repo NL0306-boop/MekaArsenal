@@ -15,7 +15,9 @@ public class AmmoCanisterItem extends Item {
         YELLOWCAKE(ChatFormatting.YELLOW),
         INCENDIARY(ChatFormatting.GOLD),
         CRYO(ChatFormatting.AQUA),
-        EXPLOSIVE(ChatFormatting.RED);
+        EXPLOSIVE(ChatFormatting.RED),
+        POISON(ChatFormatting.DARK_GREEN),
+        ACID(ChatFormatting.LIGHT_PURPLE);
 
         public final ChatFormatting color;
 
@@ -72,6 +74,8 @@ public class AmmoCanisterItem extends Item {
             case INCENDIARY -> 0xFF8820;
             case CRYO -> 0x66D9FF;
             case EXPLOSIVE -> 0xFF4040;
+            case POISON -> 0x44AA44;
+            case ACID -> 0xC070E0;
         };
     }
 }

@@ -61,5 +61,19 @@
   "hud.module.mekaarsenal.photon_cloak.recharging": "Фотонный плащ: ПЕРЕЗАРЯДКА",
   "module.mekaarsenal.thermal_sight": "Тепловизор",
   "description.mekaarsenal.thermal_sight": "Модуль шлема: тепловая проекция подсвечивает игроков с Фотонным плащом красным контуром в радиусе 32 блоков. Противоядие от невидимости.",
-  "hud.module.mekaarsenal.thermal_sight.active": "Тепловизор: АКТИВЕН"
+  "hud.module.mekaarsenal.thermal_sight.active": "Тепловизор: АКТИВЕН",
+  "item.mekaarsenal.chemical_cartridge": "Химический картридж",
+  "description.mekaarsenal.chemical_cartridge": "Сменный магазин для энерго-оружия. Кликните ПКМ по химическому танку Mekanism (или любому блоку с химией), чтобы заправить его газом - эффект каждого выстрела зависит от газа: водород взрывает, кислород/этилен поджигают, хлор отравляет, серная кислота разъедает, радиоактивные газы облучают. Выстрел расходует 50 мБ через Боевой инжектор. Опустошите картридж и заправьте другим газом, чтобы сменить эффект.",
+  "tooltip.mekaarsenal.cartridge.empty": "Пустой - кликните ПКМ по химическому танку",
+  "tooltip.mekaarsenal.cartridge.full": "Картридж полон",
+  "tooltip.mekaarsenal.cartridge.mixed": "Нельзя смешивать разные газы - возьмите пустой картридж",
+  "tooltip.mekaarsenal.cartridge.filled": "Содержимое: %s (%s / %s мБ)",
+  "tooltip.mekaarsenal.cartridge.effect": "Эффект: %s",
+  "ammo.mekaarsenal.polonium": "Радиация (полоний)",
+  "ammo.mekaarsenal.yellowcake": "Радиация (жёлтый кек)",
+  "ammo.mekaarsenal.incendiary": "Зажигание",
+  "ammo.mekaarsenal.cryo": "Криозаморозка",
+  "ammo.mekaarsenal.explosive": "Взрыв",
+  "ammo.mekaarsenal.poison": "Отравление",
+  "ammo.mekaarsenal.acid": "Кислотная коррозия"
 }

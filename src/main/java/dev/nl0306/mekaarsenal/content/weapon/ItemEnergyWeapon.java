@@ -9,6 +9,7 @@ import java.util.List;
 import mekanism.api.gear.ICustomModule;
 import mekanism.api.gear.IModule;
 import mekanism.api.gear.IModuleHelper;
+import mekanism.api.chemical.ChemicalStack;
 import mekanism.api.gear.ModuleData;
 import mekanism.common.lib.radiation.RadiationManager;
 import net.minecraft.core.particles.ParticleOptions;
@@ -122,6 +123,26 @@ public abstract class ItemEnergyWeapon extends Item {
                 return canister.getType();
             }
         }
+        return consumeCartridgeAmmo(player);
+    }
+
+    protected static AmmoCanisterItem.Type consumeCartridgeAmmo(Player player) {
+        long perShot = MekaArsenalConfig.CARTRIDGE_MILLIBUCKETS_PER_SHOT.get();
+        for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
+            ItemStack candidate = player.getInventory().getItem(i);
+            if (!(candidate.getItem() instanceof ChemicalCartridgeItem)) {
+                continue;
+            }
+            ChemicalStack content = ChemicalCartridgeItem.getContent(candidate);
+            if (content.isEmpty() || content.getAmount() < perShot) {
+                continue;
+            }
+            AmmoCanisterItem.Type type = ChemicalAmmoMapping.effectOf(content);
+            long left = content.getAmount() - perShot;
+            candidate.set(MekaArsenalDataComponents.CHEMICAL_CONTENT.get(),
+                  left <= 0 ? ChemicalStack.EMPTY : content.copyWithAmount(left));
+            return type;
+        }
         return null;
     }
 
@@ -140,6 +161,13 @@ public abstract class ItemEnergyWeapon extends Item {
             }
             case EXPLOSIVE -> level.explode(null, target.getX(), target.getY(), target.getZ(),
                   MekaArsenalConfig.AMMO_EXPLOSIVE_POWER.get().floatValue(), false, Level.ExplosionInteraction.NONE);
+            case POISON -> target.addEffect(new MobEffectInstance(MobEffects.POISON,
+                  MekaArsenalConfig.AMMO_POISON_TICKS.get(), MekaArsenalConfig.AMMO_POISON_AMPLIFIER.get()));
+            case ACID -> {
+                target.hurt(level.damageSources().magic(), MekaArsenalConfig.AMMO_ACID_DAMAGE.get().floatValue());
+                target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,
+                      MekaArsenalConfig.AMMO_ACID_WEAKNESS_TICKS.get(), 0));
+            }
         }
     }
 

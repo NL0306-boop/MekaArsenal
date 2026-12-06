@@ -74,6 +74,7 @@ public class MekaArsenal {
             event.accept(MekaArsenalItems.INCENDIARY_CANISTER.get());
             event.accept(MekaArsenalItems.CRYO_CANISTER.get());
             event.accept(MekaArsenalItems.EXPLOSIVE_CANISTER.get());
+            event.accept(MekaArsenalItems.CHEMICAL_CARTRIDGE.get());
             event.accept(MekaArsenalBlocks.LASER_TURRET_ITEM.get());
             event.accept(MekaArsenalBlocks.CHEMICAL_TURRET_ITEM.get());
             event.accept(MekaArsenalBlocks.RESONANCE_TURRET_ITEM.get());

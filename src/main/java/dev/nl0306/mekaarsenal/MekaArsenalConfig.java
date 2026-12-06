@@ -214,6 +214,30 @@ public class MekaArsenalConfig {
           .comment("Ticks the Photon Cloak is disabled after taking damage from an attacker.")
           .defineInRange("cloak.lockoutTicks", 100, 0, Integer.MAX_VALUE);
 
+    public static final ModConfigSpec.IntValue AMMO_POISON_TICKS = BUILDER
+          .comment("Duration (ticks) of the poison applied by a Poison ammo dose.")
+          .defineInRange("ammoInjector.poisonTicks", 100, 0, Integer.MAX_VALUE);
+
+    public static final ModConfigSpec.IntValue AMMO_POISON_AMPLIFIER = BUILDER
+          .comment("Amplifier of the poison applied by a Poison ammo dose (0 = Poison I).")
+          .defineInRange("ammoInjector.poisonAmplifier", 1, 0, 4);
+
+    public static final ModConfigSpec.DoubleValue AMMO_ACID_DAMAGE = BUILDER
+          .comment("Bonus damage dealt by an Acid ammo dose.")
+          .defineInRange("ammoInjector.acidDamage", 4.0, 0.0, 1000.0);
+
+    public static final ModConfigSpec.IntValue AMMO_ACID_WEAKNESS_TICKS = BUILDER
+          .comment("Duration (ticks) of the weakness applied by an Acid ammo dose.")
+          .defineInRange("ammoInjector.acidWeaknessTicks", 100, 0, Integer.MAX_VALUE);
+
+    public static final ModConfigSpec.LongValue CARTRIDGE_CAPACITY = BUILDER
+          .comment("Chemical capacity (mB) of a Chemical Cartridge.")
+          .defineInRange("cartridge.capacity", 2000L, 100L, Long.MAX_VALUE);
+
+    public static final ModConfigSpec.LongValue CARTRIDGE_MILLIBUCKETS_PER_SHOT = BUILDER
+          .comment("Chemical (mB) consumed from a Chemical Cartridge per shot.")
+          .defineInRange("cartridge.millibucketsPerShot", 50L, 1L, Long.MAX_VALUE);
+
     public static final ModConfigSpec.DoubleValue AMMO_EXPLOSIVE_POWER = BUILDER
           .comment("Explosion power of an Explosive Canister dose (blocks are never destroyed).")
           .defineInRange("ammoInjector.explosivePower", 1.5, 0.0, 10.0);

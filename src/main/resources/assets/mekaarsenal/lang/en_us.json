@@ -61,5 +61,19 @@
   "hud.module.mekaarsenal.photon_cloak.recharging": "Photon Cloak: RECHARGING",
   "module.mekaarsenal.thermal_sight": "Thermal Sight",
   "description.mekaarsenal.thermal_sight": "Helmet module: thermal overlay highlights players using a Photon Cloak with a red outline within 32 blocks. The counter to invisibility.",
-  "hud.module.mekaarsenal.thermal_sight.active": "Thermal Sight: ACTIVE"
+  "hud.module.mekaarsenal.thermal_sight.active": "Thermal Sight: ACTIVE",
+  "item.mekaarsenal.chemical_cartridge": "Chemical Cartridge",
+  "description.mekaarsenal.chemical_cartridge": "A refillable magazine for energy weapons. Right-click a Mekanism chemical tank (or any chemical block) to fill it with gas - the effect of every shot depends on the gas: hydrogen explodes, oxygen/ethene ignite, chlorine poisons, sulfuric acid corrodes, radioactive gases irradiate. A shot consumes 50 mB through an Ammo Injector. Empty the cartridge and refill it with a different gas to change the effect.",
+  "tooltip.mekaarsenal.cartridge.empty": "Empty - right-click a chemical tank to fill",
+  "tooltip.mekaarsenal.cartridge.full": "Cartridge is full",
+  "tooltip.mekaarsenal.cartridge.mixed": "Cannot mix different gases - use an empty cartridge",
+  "tooltip.mekaarsenal.cartridge.filled": "Contents: %s (%s / %s mB)",
+  "tooltip.mekaarsenal.cartridge.effect": "Effect: %s",
+  "ammo.mekaarsenal.polonium": "Radiation (polonium)",
+  "ammo.mekaarsenal.yellowcake": "Radiation (yellowcake)",
+  "ammo.mekaarsenal.incendiary": "Incendiary",
+  "ammo.mekaarsenal.cryo": "Cryo freeze",
+  "ammo.mekaarsenal.explosive": "Explosion",
+  "ammo.mekaarsenal.poison": "Poison",
+  "ammo.mekaarsenal.acid": "Acid corrosion"
 }

@@ -35,6 +35,7 @@ public class MekaArsenalJeiPlugin implements IModPlugin {
         registration.addIngredientInfo(MekaArsenalItems.INCENDIARY_CANISTER.get(), Component.translatable("description.mekaarsenal.incendiary_canister"));
         registration.addIngredientInfo(MekaArsenalItems.CRYO_CANISTER.get(), Component.translatable("description.mekaarsenal.cryo_canister"));
         registration.addIngredientInfo(MekaArsenalItems.EXPLOSIVE_CANISTER.get(), Component.translatable("description.mekaarsenal.explosive_canister"));
+        registration.addIngredientInfo(MekaArsenalItems.CHEMICAL_CARTRIDGE.get(), Component.translatable("description.mekaarsenal.chemical_cartridge"));
         registration.addIngredientInfo(MekaArsenalItems.RAILGUN.get(), Component.translatable("description.mekaarsenal.railgun"));
         registration.addIngredientInfo(MekaArsenalItems.PLASMA_RIFLE.get(), Component.translatable("description.mekaarsenal.plasma_rifle"));
         registration.addIngredientInfo(MekaArsenalBlocks.LASER_TURRET_ITEM.get(), Component.translatable("description.mekaarsenal.laser_turret"));

@@ -2,6 +2,7 @@ package dev.nl0306.mekaarsenal.registries;
 
 import dev.nl0306.mekaarsenal.MekaArsenal;
 import dev.nl0306.mekaarsenal.content.weapon.AmmoCanisterItem;
+import dev.nl0306.mekaarsenal.content.weapon.ChemicalCartridgeItem;
 import dev.nl0306.mekaarsenal.content.weapon.PlasmaRifleItem;
 import dev.nl0306.mekaarsenal.content.weapon.RailgunItem;
 import mekanism.common.item.ItemModule;
@@ -68,6 +69,9 @@ public class MekaArsenalItems {
     public static final DeferredItem<AmmoCanisterItem> EXPLOSIVE_CANISTER = ITEMS.register("explosive_canister",
           () -> new AmmoCanisterItem(AmmoCanisterItem.Type.EXPLOSIVE, new Item.Properties().stacksTo(1)
                 .component(MekaArsenalDataComponents.DOSES.get(), AmmoCanisterItem.MAX_DOSES)));
+
+    public static final DeferredItem<ChemicalCartridgeItem> CHEMICAL_CARTRIDGE = ITEMS.register("chemical_cartridge",
+          () -> new ChemicalCartridgeItem(new Item.Properties().stacksTo(1)));
 
     public static final DeferredItem<RailgunItem> RAILGUN = ITEMS.register("railgun",
           () -> new RailgunItem(new Item.Properties().stacksTo(1)));
