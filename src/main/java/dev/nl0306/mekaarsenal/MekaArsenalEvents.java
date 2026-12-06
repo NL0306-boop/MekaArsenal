@@ -8,7 +8,6 @@ import dev.nl0306.mekaarsenal.registries.MekaArsenalDamageTypes;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalModules;
 import mekanism.api.gear.IModule;
 import mekanism.api.gear.IModuleHelper;
-import mekanism.common.item.gear.ItemMekaTool;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -31,9 +30,6 @@ public class MekaArsenalEvents {
             return;
         }
         ItemStack held = player.getMainHandItem();
-        if (!(held.getItem() instanceof ItemMekaTool)) {
-            return;
-        }
         IModule<ModuleResonanceUnit> module = IModuleHelper.INSTANCE.getIfEnabled(held, MekaArsenalModules.RESONANCE_UNIT);
         if (module == null) {
             return;
