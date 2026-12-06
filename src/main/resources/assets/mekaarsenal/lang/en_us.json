@@ -51,5 +51,15 @@
   "item.mekaarsenal.cryo_canister": "Cryo Canister",
   "description.mekaarsenal.cryo_canister": "A sealed canister with a cryogenic agent (liquid nitrogen analog). Every shot consumes one dose, chills the targets (strong slowdown) and extinguishes fire on them. Reload with 8 ice blocks.",
   "item.mekaarsenal.explosive_canister": "Explosive Canister",
-  "description.mekaarsenal.explosive_canister": "A sealed canister with a high explosive (gunpowder-based). Every shot consumes one dose and detonates a small explosion at each hit target (blocks are never destroyed). Reload with 8 gunpowder."
+  "description.mekaarsenal.explosive_canister": "A sealed canister with a high explosive (gunpowder-based). Every shot consumes one dose and detonates a small explosion at each hit target (blocks are never destroyed). Reload with 8 gunpowder.",
+  "module.mekaarsenal.kinetic_accumulator": "Kinetic Accumulator",
+  "description.mekaarsenal.kinetic_accumulator": "Armor module: converts part of the kinetic energy of incoming hits into FE, charging every piece of energy armor you wear. Up to 4 units stack.",
+  "hud.module.mekaarsenal.kinetic_accumulator": "Kinetic: +%s FE per damage taken",
+  "module.mekaarsenal.photon_cloak": "Photon Cloak",
+  "description.mekaarsenal.photon_cloak": "Armor module: bends light around you, making you effectively invisible to players. Drains energy constantly and temporarily shuts down when you are hit. Elite turrets with thermal sensors and Thermal Sight can still detect you.",
+  "hud.module.mekaarsenal.photon_cloak.active": "Photon Cloak: ACTIVE",
+  "hud.module.mekaarsenal.photon_cloak.recharging": "Photon Cloak: RECHARGING",
+  "module.mekaarsenal.thermal_sight": "Thermal Sight",
+  "description.mekaarsenal.thermal_sight": "Helmet module: thermal overlay highlights players using a Photon Cloak with a red outline within 32 blocks. The counter to invisibility.",
+  "hud.module.mekaarsenal.thermal_sight.active": "Thermal Sight: ACTIVE"
 }

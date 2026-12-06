@@ -8,7 +8,10 @@ import dev.nl0306.mekaarsenal.content.ModuleAnchorUnit;
 import dev.nl0306.mekaarsenal.content.ModuleBarrierUnit;
 import dev.nl0306.mekaarsenal.content.ModuleEnergyCellUnit;
 import dev.nl0306.mekaarsenal.content.ModuleImpulseUnit;
+import dev.nl0306.mekaarsenal.content.ModuleKineticAccumulator;
+import dev.nl0306.mekaarsenal.content.ModulePhotonCloak;
 import dev.nl0306.mekaarsenal.content.ModuleResonanceUnit;
+import dev.nl0306.mekaarsenal.content.ModuleThermalSight;
 import mekanism.api.MekanismAPI;
 import mekanism.api.gear.ModuleData;
 import mekanism.api.gear.ModuleData.ModuleDataBuilder;
@@ -76,6 +79,26 @@ public class MekaArsenalModules {
           MODULES.register("amplifier_unit", () -> new ModuleData<>(
                 ModuleDataBuilder.custom(ModuleAmplifierUnit::new, (Holder<Item>) MekaArsenalItems.MODULE_AMPLIFIER_UNIT)
                       .maxStackSize(4)
+          ));
+
+    public static final DeferredHolder<ModuleData<?>, ModuleData<ModuleKineticAccumulator>> KINETIC_ACCUMULATOR =
+          MODULES.register("kinetic_accumulator", () -> new ModuleData<>(
+                ModuleDataBuilder.custom(ModuleKineticAccumulator::new, (Holder<Item>) MekaArsenalItems.MODULE_KINETIC_ACCUMULATOR)
+                      .maxStackSize(4)
+          ));
+
+    public static final DeferredHolder<ModuleData<?>, ModuleData<ModulePhotonCloak>> PHOTON_CLOAK =
+          MODULES.register("photon_cloak", () -> new ModuleData<>(
+                ModuleDataBuilder.custom(ModulePhotonCloak::new, (Holder<Item>) MekaArsenalItems.MODULE_PHOTON_CLOAK)
+                      .maxStackSize(1)
+                      .rendersHUD()
+          ));
+
+    public static final DeferredHolder<ModuleData<?>, ModuleData<ModuleThermalSight>> THERMAL_SIGHT =
+          MODULES.register("thermal_sight", () -> new ModuleData<>(
+                ModuleDataBuilder.custom(ModuleThermalSight::new, (Holder<Item>) MekaArsenalItems.MODULE_THERMAL_SIGHT)
+                      .maxStackSize(1)
+                      .rendersHUD()
           ));
 
     public static final DeferredHolder<ModuleData<?>, ModuleData<ModuleAmmoInjector>> AMMO_INJECTOR =

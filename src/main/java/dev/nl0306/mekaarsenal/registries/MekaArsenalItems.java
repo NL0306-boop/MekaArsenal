@@ -37,6 +37,15 @@ public class MekaArsenalItems {
     public static final DeferredItem<ItemModule> MODULE_AMPLIFIER_UNIT = ITEMS.register("module_amplifier_unit",
           () -> new ItemModule(() -> MekaArsenalModules.AMPLIFIER_UNIT, new Item.Properties()));
 
+    public static final DeferredItem<ItemModule> MODULE_KINETIC_ACCUMULATOR = ITEMS.register("module_kinetic_accumulator",
+          () -> new ItemModule(() -> MekaArsenalModules.KINETIC_ACCUMULATOR, new Item.Properties()));
+
+    public static final DeferredItem<ItemModule> MODULE_PHOTON_CLOAK = ITEMS.register("module_photon_cloak",
+          () -> new ItemModule(() -> MekaArsenalModules.PHOTON_CLOAK, new Item.Properties()));
+
+    public static final DeferredItem<ItemModule> MODULE_THERMAL_SIGHT = ITEMS.register("module_thermal_sight",
+          () -> new ItemModule(() -> MekaArsenalModules.THERMAL_SIGHT, new Item.Properties()));
+
     public static final DeferredItem<ItemModule> MODULE_AMMO_INJECTOR = ITEMS.register("ammo_injector",
           () -> new ItemModule(() -> MekaArsenalModules.AMMO_INJECTOR, new Item.Properties()));
 

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": { "tag": "c:alloys/advanced" },
+    "H": { "item": "mekanism:hdpe_sheet" },
+    "G": { "tag": "c:glasses" },
+    "P": { "item": "mekanism:module_base" }
+  },
+  "pattern": [
+    "AHA",
+    "GPG",
+    "AAA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekaarsenal:module_photon_cloak"
+  }
+}

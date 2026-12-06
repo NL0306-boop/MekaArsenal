@@ -66,6 +66,9 @@ public class MekaArsenal {
             event.accept(MekaArsenalItems.MODULE_ENERGY_CELL_UNIT.get());
             event.accept(MekaArsenalItems.MODULE_AMPLIFIER_UNIT.get());
             event.accept(MekaArsenalItems.MODULE_AMMO_INJECTOR.get());
+            event.accept(MekaArsenalItems.MODULE_KINETIC_ACCUMULATOR.get());
+            event.accept(MekaArsenalItems.MODULE_PHOTON_CLOAK.get());
+            event.accept(MekaArsenalItems.MODULE_THERMAL_SIGHT.get());
             event.accept(MekaArsenalItems.POLONIUM_CANISTER.get());
             event.accept(MekaArsenalItems.YELLOWCAKE_CANISTER.get());
             event.accept(MekaArsenalItems.INCENDIARY_CANISTER.get());

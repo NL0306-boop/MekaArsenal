@@ -202,6 +202,18 @@ public class MekaArsenalConfig {
           .comment("Amplifier of the slowdown applied by a Cryo Canister dose (0 = Slowness I).")
           .defineInRange("ammoInjector.cryoAmplifier", 2, 0, 4);
 
+    public static final ModConfigSpec.DoubleValue KINETIC_ENERGY_PER_DAMAGE = BUILDER
+          .comment("Energy (FE) generated per point of damage taken by a player wearing a Kinetic Accumulator.")
+          .defineInRange("kinetic.energyPerDamage", 50.0, 0.0, 10000.0);
+
+    public static final ModConfigSpec.LongValue CLOAK_ENERGY_PER_TICK = BUILDER
+          .comment("Energy (FE) consumed per tick while the Photon Cloak is active.")
+          .defineInRange("cloak.energyPerTick", 100L, 0L, Long.MAX_VALUE);
+
+    public static final ModConfigSpec.IntValue CLOAK_LOCKOUT_TICKS = BUILDER
+          .comment("Ticks the Photon Cloak is disabled after taking damage from an attacker.")
+          .defineInRange("cloak.lockoutTicks", 100, 0, Integer.MAX_VALUE);
+
     public static final ModConfigSpec.DoubleValue AMMO_EXPLOSIVE_POWER = BUILDER
           .comment("Explosion power of an Explosive Canister dose (blocks are never destroyed).")
           .defineInRange("ammoInjector.explosivePower", 1.5, 0.0, 10.0);

@@ -1,0 +1,96 @@
+package dev.nl0306.mekaarsenal.client;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import dev.nl0306.mekaarsenal.MekaArsenal;
+import dev.nl0306.mekaarsenal.content.ModulePhotonCloak;
+import dev.nl0306.mekaarsenal.registries.MekaArsenalModules;
+import java.util.List;
+import mekanism.api.gear.IModule;
+import mekanism.api.gear.IModuleHelper;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.LevelRenderer;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.common.util.TriState;
+import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import net.neoforged.neoforge.client.event.RenderLivingEvent;
+import net.neoforged.neoforge.client.event.RenderNameTagEvent;
+
+@EventBusSubscriber(modid = MekaArsenal.MODID, value = Dist.CLIENT)
+public class MekaArsenalClientEvents {
+
+    private static final double THERMAL_RANGE = 32.0;
+
+    @SubscribeEvent
+    public static void onRenderLiving(RenderLivingEvent.Pre event) {
+        if (event.getEntity() instanceof Player player && player != Minecraft.getInstance().player
+              && ModulePhotonCloak.isCloaked(player)) {
+            event.setCanceled(true);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onRenderName(RenderNameTagEvent event) {
+        if (event.getEntity() instanceof Player player && player != Minecraft.getInstance().player
+              && ModulePhotonCloak.isCloaked(player)) {
+            event.setCanRender(TriState.FALSE);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onRenderLevel(RenderLevelStageEvent event) {
+        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_TRIPWIRE_BLOCKS) {
+            return;
+        }
+        Minecraft mc = Minecraft.getInstance();
+        Player viewer = mc.player;
+        if (viewer == null || !hasThermalSight(viewer)) {
+            return;
+        }
+        List<? extends Player> players = mc.level.players();
+        if (players.isEmpty()) {
+            return;
+        }
+        Vec3 camera = event.getCamera().getPosition();
+        PoseStack poseStack = event.getPoseStack();
+        MultiBufferSource.BufferSource buffer = mc.renderBuffers().bufferSource();
+        for (Player target : players) {
+            if (target == viewer || !target.isAlive() || !ModulePhotonCloak.isCloaked(target)) {
+                continue;
+            }
+            if (target.distanceToSqr(viewer) > THERMAL_RANGE * THERMAL_RANGE) {
+                continue;
+            }
+            poseStack.pushPose();
+            poseStack.translate(-camera.x, -camera.y, -camera.z);
+            AABB box = target.getBoundingBox();
+            LevelRenderer.renderLineBox(poseStack, buffer.getBuffer(RenderType.lines()), box, 1.0F, 0.2F, 0.1F, 0.85F);
+            poseStack.popPose();
+        }
+        buffer.endBatch(RenderType.lines());
+    }
+
+    private static boolean hasThermalSight(Player viewer) {
+        ItemStack stack = findEnabledStack(viewer);
+        return !stack.isEmpty() && IModuleHelper.INSTANCE.getIfEnabled(stack, MekaArsenalModules.THERMAL_SIGHT) != null;
+    }
+
+    private static ItemStack findEnabledStack(Player viewer) {
+        for (EquipmentSlot slot : EquipmentSlot.values()) {
+            ItemStack stack = viewer.getItemBySlot(slot);
+            if (!stack.isEmpty() && IModuleHelper.INSTANCE.getIfEnabled(stack, MekaArsenalModules.THERMAL_SIGHT) != null) {
+                return stack;
+            }
+        }
+        return ItemStack.EMPTY;
+    }
+}
