@@ -32,5 +32,10 @@
   "module.mekaarsenal.energy_cell_unit": "Extended Cell Unit",
   "description.mekaarsenal.energy_cell_unit": "Weapon upgrade: increases the weapon's energy capacity. Install at a Modification Station; each additional unit adds more capacity.",
   "module.mekaarsenal.amplifier_unit": "Attack Amplifier Unit",
-  "description.mekaarsenal.amplifier_unit": "Weapon upgrade: increases the weapon's damage. Install at a Modification Station; each additional unit adds more damage."
+  "description.mekaarsenal.amplifier_unit": "Weapon upgrade: increases the weapon's damage. Install at a Modification Station; each additional unit adds more damage.",
+  "description.mekaarsenal.railgun": "A heavy hitscan railgun. Pierces up to 3 targets and ignores armor. Powered by FE; can be upgraded with modules at a Modification Station.",
+  "description.mekaarsenal.plasma_rifle": "A rapid-fire plasma weapon that sets targets on fire. Powered by FE; can be upgraded with modules at a Modification Station.",
+  "description.mekaarsenal.laser_turret": "Automatically shoots nearby monsters using energy from an FE network. Does not shoot the owner or players trusted at their Security Desk.",
+  "description.mekaarsenal.chemical_turret": "Automatically shoots nearby monsters and poisons them. Does not shoot the owner or players trusted at their Security Desk.",
+  "description.mekaarsenal.resonance_turret": "Deals a percentage of the target's max health as armor-ignoring damage. Does not shoot the owner or players trusted at their Security Desk."
 }

@@ -1,0 +1,35 @@
+package dev.nl0306.mekaarsenal.compat.jei;
+
+import dev.nl0306.mekaarsenal.MekaArsenal;
+import dev.nl0306.mekaarsenal.registries.MekaArsenalBlocks;
+import dev.nl0306.mekaarsenal.registries.MekaArsenalItems;
+import mezz.jei.api.IModPlugin;
+import mezz.jei.api.JeiPlugin;
+import mezz.jei.api.registration.IRecipeRegistration;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+
+@JeiPlugin
+public class MekaArsenalJeiPlugin implements IModPlugin {
+
+    @Override
+    public ResourceLocation getPluginUid() {
+        return ResourceLocation.fromNamespaceAndPath(MekaArsenal.MODID, "jei");
+    }
+
+    @Override
+    public void registerRecipes(IRecipeRegistration registration) {
+        registration.addIngredientInfo(MekaArsenalItems.MODULE_BARRIER_UNIT.get(), Component.translatable("description.mekaarsenal.barrier_unit"));
+        registration.addIngredientInfo(MekaArsenalItems.MODULE_IMPULSE_UNIT.get(), Component.translatable("description.mekaarsenal.impulse_unit"));
+        registration.addIngredientInfo(MekaArsenalItems.MODULE_RESONANCE_UNIT.get(), Component.translatable("description.mekaarsenal.resonance_unit"));
+        registration.addIngredientInfo(MekaArsenalItems.MODULE_ARC_UNIT.get(), Component.translatable("description.mekaarsenal.arc_unit"));
+        registration.addIngredientInfo(MekaArsenalItems.MODULE_ANCHOR_UNIT.get(), Component.translatable("description.mekaarsenal.anchor_unit"));
+        registration.addIngredientInfo(MekaArsenalItems.MODULE_ENERGY_CELL_UNIT.get(), Component.translatable("description.mekaarsenal.energy_cell_unit"));
+        registration.addIngredientInfo(MekaArsenalItems.MODULE_AMPLIFIER_UNIT.get(), Component.translatable("description.mekaarsenal.amplifier_unit"));
+        registration.addIngredientInfo(MekaArsenalItems.RAILGUN.get(), Component.translatable("description.mekaarsenal.railgun"));
+        registration.addIngredientInfo(MekaArsenalItems.PLASMA_RIFLE.get(), Component.translatable("description.mekaarsenal.plasma_rifle"));
+        registration.addIngredientInfo(MekaArsenalBlocks.LASER_TURRET_ITEM.get(), Component.translatable("description.mekaarsenal.laser_turret"));
+        registration.addIngredientInfo(MekaArsenalBlocks.CHEMICAL_TURRET_ITEM.get(), Component.translatable("description.mekaarsenal.chemical_turret"));
+        registration.addIngredientInfo(MekaArsenalBlocks.RESONANCE_TURRET_ITEM.get(), Component.translatable("description.mekaarsenal.resonance_turret"));
+    }
+}
