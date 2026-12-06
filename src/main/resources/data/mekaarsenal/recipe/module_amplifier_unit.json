@@ -6,7 +6,7 @@
       "tag": "c:storage_blocks/redstone"
     },
     "G": {
-      "item": "mekanism:refined_glowstone"
+      "item": "mekanism:ingot_refined_glowstone"
     },
     "B": {
       "item": "mekanism:module_base"

@@ -2,10 +2,10 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "A": { "tag": "c:alloys/atomic" },
+    "A": { "item": "mekanism:alloy_atomic" },
     "S": { "tag": "c:ingots/steel" },
     "C": { "item": "mekanism:steel_casing" },
-    "G": { "item": "mekanism:refined_glowstone" },
+    "G": { "item": "mekanism:ingot_refined_glowstone" },
     "R": { "tag": "c:storage_blocks/redstone" }
   },
   "pattern": [

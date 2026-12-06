@@ -6,6 +6,8 @@ import dev.nl0306.mekaarsenal.content.ModulePhotonCloak;
 import dev.nl0306.mekaarsenal.content.fx.ArsenalFx;
 import java.util.UUID;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.util.Mth;
 import net.minecraft.world.inventory.ContainerData;
 import mekanism.api.security.ISecurityObject;
 import mekanism.api.security.ISecurityUtils;
@@ -34,11 +36,21 @@ import org.jetbrains.annotations.Nullable;
 
 public abstract class AbstractTurretBlockEntity extends BlockEntity implements ISecurityObject {
 
+    private static final float TURN_SPEED = (float) Math.toRadians(11.0);
+    private static final float AIM_TOLERANCE = (float) Math.toRadians(6.0);
+    private static final float SYNC_EPSILON = (float) Math.toRadians(0.4);
+
     private final EnergyStorage energyStorage;
     private int cooldown;
     private TurretTier tier = TurretTier.BASIC;
     @Nullable
     private UUID ownerUUID;
+    private float headYaw;
+    private float headPitch;
+    private float prevHeadYaw;
+    private float prevHeadPitch;
+    private boolean hasTarget;
+    private boolean prevSyncedHasTarget;
 
     protected AbstractTurretBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
@@ -177,16 +189,50 @@ public abstract class AbstractTurretBlockEntity extends BlockEntity implements I
         }
         if (cooldown > 0) {
             cooldown--;
-            return;
         }
         long cost = Math.round(getEnergyCost() * tier.energyMultiplier);
-        if (energyStorage.getEnergyStored() < cost) {
-            return;
-        }
-        double range = getRange() + tier.rangeBonus;
+        boolean powered = energyStorage.getEnergyStored() >= cost;
         BlockPos pos = getBlockPos();
         Vec3 center = Vec3.atCenterOf(pos);
         Vec3 muzzle = center.add(0.0, 0.55, 0.0);
+        LivingEntity target = powered ? findTarget(level, center, muzzle, pos) : null;
+        if (target == null) {
+            if (hasTarget) {
+                hasTarget = false;
+                syncClient();
+            }
+            return;
+        }
+        Vec3 aim = target.getEyePosition().subtract(muzzle);
+        double horizontal = Math.sqrt(aim.x * aim.x + aim.z * aim.z);
+        float desiredYaw = (float) Math.atan2(-aim.x, -aim.z);
+        float desiredPitch = (float) Math.atan2(aim.y, horizontal);
+        headYaw = approachAngle(headYaw, desiredYaw);
+        headPitch = approachAngle(headPitch, desiredPitch);
+        hasTarget = true;
+        boolean aligned = Math.abs(Mth.wrapDegrees((float) Math.toDegrees(desiredYaw - headYaw))) < (float) Math.toDegrees(AIM_TOLERANCE)
+              && Math.abs((float) Math.toDegrees(desiredPitch - headPitch)) < (float) Math.toDegrees(AIM_TOLERANCE);
+        boolean moved = Math.abs(Mth.wrapDegrees((float) Math.toDegrees(desiredYaw - headYaw))) > (float) Math.toDegrees(SYNC_EPSILON)
+              || Math.abs((float) Math.toDegrees(desiredPitch - headPitch)) > (float) Math.toDegrees(SYNC_EPSILON)
+              || hasTarget != prevSyncedHasTarget;
+        if (moved) {
+            syncClient();
+        }
+        if (aligned && cooldown <= 0) {
+            energyStorage.extractEnergy((int) cost, false);
+            attack((ServerLevel) level, target);
+            int beamColor = getBeamColor();
+            Vec3 aimDir = aim.lengthSqr() < 1.0E-4 ? new Vec3(0.0, 1.0, 0.0) : aim.normalize();
+            ArsenalFx.muzzleFlash((ServerLevel) level, muzzle, aimDir, beamColor);
+            ArsenalFx.beam((ServerLevel) level, muzzle, target.getEyePosition(), beamColor, 0.3);
+            ArsenalFx.impact((ServerLevel) level, target.getEyePosition(), aimDir, beamColor);
+            cooldown = (int) Math.max(1L, Math.round(getCooldownTicks() * tier.cooldownMultiplier));
+        }
+    }
+
+    @Nullable
+    private LivingEntity findTarget(Level level, Vec3 center, Vec3 muzzle, BlockPos pos) {
+        double range = getRange() + tier.rangeBonus;
         AABB box = new AABB(pos).inflate(range);
         LivingEntity target = null;
         double bestDist = Double.MAX_VALUE;
@@ -199,24 +245,53 @@ public abstract class AbstractTurretBlockEntity extends BlockEntity implements I
                 target = entity;
             }
         }
-        if (target == null) {
-            return;
-        }
-        energyStorage.extractEnergy((int) cost, false);
-        attack((ServerLevel) level, target);
-        int beamColor = getBeamColor();
-        Vec3 aim = target.getEyePosition().subtract(muzzle);
-        Vec3 aimDir = aim.lengthSqr() < 1.0E-4 ? new Vec3(0.0, 1.0, 0.0) : aim.normalize();
-        ArsenalFx.muzzleFlash((ServerLevel) level, muzzle, aimDir, beamColor);
-        ArsenalFx.beam((ServerLevel) level, muzzle, target.getEyePosition(), beamColor, 0.3);
-        ArsenalFx.impact((ServerLevel) level, target.getEyePosition(), aimDir, beamColor);
-        cooldown = (int) Math.max(1L, Math.round(getCooldownTicks() * tier.cooldownMultiplier));
+        return target;
+    }
+
+    private static float approachAngle(float current, float desired) {
+        float diff = Mth.wrapDegrees((float) Math.toDegrees(desired - current));
+        float step = Mth.clamp(diff, -(float) Math.toDegrees(TURN_SPEED), (float) Math.toDegrees(TURN_SPEED));
+        return current + step * ((float) Math.PI / 180F);
+    }
+
+    private void syncClient() {
         setChanged();
+        Level level = this.level;
+        if (level instanceof ServerLevel serverLevel) {
+            prevSyncedHasTarget = hasTarget;
+            serverLevel.sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(), 2);
+        }
+    }
+
+    public float getHeadYaw(float partialTick) {
+        return Mth.lerp(partialTick, prevHeadYaw, headYaw);
+    }
+
+    public float getHeadPitch(float partialTick) {
+        return Mth.lerp(partialTick, prevHeadPitch, headPitch);
+    }
+
+    public boolean hasTarget() {
+        return hasTarget;
     }
 
     private static boolean hasLineOfSight(Level level, Vec3 from, Vec3 to, BlockPos self) {
         BlockHitResult hit = level.clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, CollisionContext.empty()));
         return hit.getType() == HitResult.Type.MISS || hit.getBlockPos().equals(self);
+    }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        CompoundTag tag = super.getUpdateTag(registries);
+        tag.putFloat("head_yaw", headYaw);
+        tag.putFloat("head_pitch", headPitch);
+        tag.putBoolean("has_target", hasTarget);
+        return tag;
+    }
+
+    @Override
+    public ClientboundBlockEntityDataPacket getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
     }
 
     @Override
@@ -239,5 +314,12 @@ public abstract class AbstractTurretBlockEntity extends BlockEntity implements I
         cooldown = tag.getInt("cooldown");
         tier = TurretTier.byName(tag.getString("tier"));
         ownerUUID = tag.hasUUID("owner") ? tag.getUUID("owner") : null;
+        if (tag.contains("head_yaw")) {
+            prevHeadYaw = headYaw;
+            prevHeadPitch = headPitch;
+            headYaw = tag.getFloat("head_yaw");
+            headPitch = tag.getFloat("head_pitch");
+            hasTarget = tag.getBoolean("has_target");
+        }
     }
 }

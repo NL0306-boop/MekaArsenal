@@ -51,6 +51,18 @@ public class MekaArsenalEvents {
     }
 
     @SubscribeEvent
+    public void onRightClickItem(PlayerInteractEvent.RightClickItem event) {
+        ItemStack held = event.getItemStack();
+        if (!(held.getItem() instanceof mekanism.common.item.ItemModule)) {
+            return;
+        }
+        if (event.getLevel().isClientSide) {
+            return;
+        }
+        dev.nl0306.mekaarsenal.content.ModuleInstaller.tryInstall(event.getEntity(), held);
+    }
+
+    @SubscribeEvent
     public void onLivingDamage(LivingDamageEvent.Post event) {
         DamageSource source = event.getSource();
         if (source.is(MekaArsenalDamageTypes.RESONANCE.getKey())) {

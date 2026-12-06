@@ -2,9 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "A": { "tag": "c:alloys/atomic" },
+    "A": { "item": "mekanism:alloy_atomic" },
     "B": { "item": "mekanism:hdpe_sheet" },
-    "T": { "item": "mekanism:atomic_energy_tablet" },
+    "T": { "item": "mekanism:energy_tablet" },
     "P": { "item": "mekanism:pellet_polonium" }
   },
   "pattern": [

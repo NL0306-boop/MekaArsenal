@@ -3,7 +3,7 @@
   "category": "misc",
   "key": {
     "A": {
-      "tag": "c:alloys/atomic"
+      "item": "mekanism:alloy_atomic"
     },
     "B": {
       "item": "mekanism:hdpe_sheet"

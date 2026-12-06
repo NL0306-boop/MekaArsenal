@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "A": { "tag": "c:alloys/atomic" },
+    "A": { "item": "mekanism:alloy_atomic" },
     "C": { "item": "mekanism:steel_casing" },
     "S": { "tag": "c:ingots/steel" },
     "R": { "tag": "c:storage_blocks/redstone" },

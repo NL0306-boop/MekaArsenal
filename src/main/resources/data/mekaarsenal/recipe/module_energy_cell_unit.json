@@ -3,7 +3,7 @@
   "category": "misc",
   "key": {
     "T": {
-      "item": "mekanism:advanced_energy_tablet"
+      "item": "mekanism:energy_tablet"
     },
     "O": {
       "tag": "c:ingots/osmium"

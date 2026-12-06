@@ -3,7 +3,7 @@
   "category": "equipment",
   "key": {
     "A": {
-      "tag": "c:alloys/atomic"
+      "item": "mekanism:alloy_atomic"
     },
     "S": {
       "tag": "c:ingots/steel"
@@ -12,7 +12,7 @@
       "item": "mekanism:steel_casing"
     },
     "T": {
-      "item": "mekanism:atomic_energy_tablet"
+      "item": "mekanism:energy_tablet"
     },
     "R": {
       "tag": "c:storage_blocks/redstone"

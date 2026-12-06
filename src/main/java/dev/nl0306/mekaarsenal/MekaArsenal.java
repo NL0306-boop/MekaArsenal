@@ -7,6 +7,7 @@ import dev.nl0306.mekaarsenal.registries.MekaArsenalDataComponents;
 import mekanism.api.MekanismAPI;
 import mekanism.api.MekanismIMC;
 import mekanism.api.gear.ModuleData;
+import dev.nl0306.mekaarsenal.content.ArmorModuleSupport;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalBlocks;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalDamageTypes;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalEntities;
@@ -19,7 +20,6 @@ import mekanism.common.registries.MekanismCreativeTabs;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.CreativeModeTabs;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.InterModComms;
@@ -40,7 +40,6 @@ import org.slf4j.Logger;
 @Mod(MekaArsenal.MODID)
 public class MekaArsenal {
     public static final String MODID = "mekaarsenal";
-    private static final String GUN_MODULE_IMC_METHOD = MODID + ":add_gun_modules";
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public MekaArsenal(IEventBus modEventBus, ModContainer modContainer) {
@@ -105,41 +104,25 @@ public class MekaArsenal {
     }
 
     private void enqueueIMC(InterModEnqueueEvent event) {
-        MekanismIMC.addModuleContainer((Holder<Item>) MekaArsenalItems.RAILGUN, GUN_MODULE_IMC_METHOD);
-        MekanismIMC.addModuleContainer((Holder<Item>) MekaArsenalItems.PLASMA_RIFLE, GUN_MODULE_IMC_METHOD);
-        MekanismIMC.addModuleContainer((Holder<Item>) MekaArsenalItems.GAUSS_SHOTGUN, GUN_MODULE_IMC_METHOD);
-        InterModComms.sendTo(MekanismAPI.MEKANISM_MODID, GUN_MODULE_IMC_METHOD, () -> MekaArsenalModules.ENERGY_CELL_UNIT);
-        InterModComms.sendTo(MekanismAPI.MEKANISM_MODID, GUN_MODULE_IMC_METHOD, () -> MekaArsenalModules.AMPLIFIER_UNIT);
-        InterModComms.sendTo(MekanismAPI.MEKANISM_MODID, GUN_MODULE_IMC_METHOD, () -> MekaArsenalModules.AMMO_INJECTOR);
-        registerVanillaArmorContainers();
-    }
-
-    private void registerVanillaArmorContainers() {
-        Item[] helmets = {Items.LEATHER_HELMET, Items.CHAINMAIL_HELMET, Items.IRON_HELMET, Items.GOLDEN_HELMET,
-              Items.DIAMOND_HELMET, Items.NETHERITE_HELMET, Items.TURTLE_HELMET};
-        Item[] chestplates = {Items.LEATHER_CHESTPLATE, Items.CHAINMAIL_CHESTPLATE, Items.IRON_CHESTPLATE, Items.GOLDEN_CHESTPLATE,
-              Items.DIAMOND_CHESTPLATE, Items.NETHERITE_CHESTPLATE};
-        Item[] leggings = {Items.LEATHER_LEGGINGS, Items.CHAINMAIL_LEGGINGS, Items.IRON_LEGGINGS, Items.GOLDEN_LEGGINGS,
-              Items.DIAMOND_LEGGINGS, Items.NETHERITE_LEGGINGS};
-        Item[] boots = {Items.LEATHER_BOOTS, Items.CHAINMAIL_BOOTS, Items.IRON_BOOTS, Items.GOLDEN_BOOTS,
-              Items.DIAMOND_BOOTS, Items.NETHERITE_BOOTS};
-        registerArmorContainer(helmets, MekaArsenalModules.THERMAL_SIGHT);
-        registerArmorContainer(chestplates, MekaArsenalModules.BARRIER_UNIT, MekaArsenalModules.PHOTON_CLOAK,
-              MekaArsenalModules.IMPULSE_UNIT, MekaArsenalModules.ARC_UNIT, MekaArsenalModules.RESONANCE_UNIT,
-              MekaArsenalModules.ENERGY_CELL_UNIT);
-        registerArmorContainer(leggings, MekaArsenalModules.ENERGY_CELL_UNIT, MekaArsenalModules.ANCHOR_UNIT);
-        registerArmorContainer(boots, MekaArsenalModules.KINETIC_ACCUMULATOR, MekaArsenalModules.ANCHOR_UNIT,
-              MekaArsenalModules.ENERGY_CELL_UNIT);
-    }
-
-    private void registerArmorContainer(Item[] pieces, Holder<? extends ModuleData<?>>... modules) {
-        for (Item piece : pieces) {
-            String method = MODID + ":add_modules_" + BuiltInRegistries.ITEM.getKey(piece).getPath();
-            MekanismIMC.addModuleContainer(BuiltInRegistries.ITEM.wrapAsHolder(piece), method);
-            for (Holder<? extends ModuleData<?>> module : modules) {
+        registerGunModuleContainer(MekaArsenalItems.RAILGUN);
+        registerGunModuleContainer(MekaArsenalItems.PLASMA_RIFLE);
+        registerGunModuleContainer(MekaArsenalItems.GAUSS_SHOTGUN);
+        for (java.util.Map.Entry<Item, java.util.Set<Holder<? extends ModuleData<?>>>> entry
+              : ArmorModuleSupport.table().entrySet()) {
+            String method = MODID + ":add_modules_" + BuiltInRegistries.ITEM.getKey(entry.getKey()).getPath();
+            MekanismIMC.addModuleContainer(BuiltInRegistries.ITEM.wrapAsHolder(entry.getKey()), method);
+            for (Holder<? extends ModuleData<?>> module : entry.getValue()) {
                 InterModComms.sendTo(MekanismAPI.MEKANISM_MODID, method, () -> module);
             }
         }
+    }
+
+    private void registerGunModuleContainer(net.neoforged.neoforge.registries.DeferredItem<? extends Item> weapon) {
+        String method = MODID + ":add_gun_modules_" + weapon.getId().getPath();
+        MekanismIMC.addModuleContainer(BuiltInRegistries.ITEM.wrapAsHolder(weapon.get()), method);
+        InterModComms.sendTo(MekanismAPI.MEKANISM_MODID, method, () -> MekaArsenalModules.ENERGY_CELL_UNIT);
+        InterModComms.sendTo(MekanismAPI.MEKANISM_MODID, method, () -> MekaArsenalModules.AMPLIFIER_UNIT);
+        InterModComms.sendTo(MekanismAPI.MEKANISM_MODID, method, () -> MekaArsenalModules.AMMO_INJECTOR);
     }
 
     private void registerCapabilities(RegisterCapabilitiesEvent event) {

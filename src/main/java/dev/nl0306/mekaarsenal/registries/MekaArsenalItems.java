@@ -73,7 +73,7 @@ public class MekaArsenalItems {
                 .component(MekaArsenalDataComponents.DOSES.get(), AmmoCanisterItem.MAX_DOSES)));
 
     public static final DeferredItem<ChemicalCartridgeItem> CHEMICAL_CARTRIDGE = ITEMS.register("chemical_cartridge",
-          () -> new ChemicalCartridgeItem(new Item.Properties().stacksTo(1)));
+          () -> new ChemicalCartridgeItem(new Item.Properties().stacksTo(16)));
 
     public static final DeferredItem<RailgunItem> RAILGUN = ITEMS.register("railgun",
           () -> new RailgunItem(new Item.Properties().stacksTo(1)));

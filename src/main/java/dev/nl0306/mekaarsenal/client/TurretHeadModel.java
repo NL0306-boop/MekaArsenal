@@ -49,9 +49,14 @@ public class TurretHeadModel {
         return LayerDefinition.create(mesh, 32, 32);
     }
 
-    public void setupAnim(float ageInTicks) {
-        yaw.yRot = Mth.sin(ageInTicks * 0.05F) * 1.5F;
-        yaw.xRot = Mth.sin(ageInTicks * 0.021F) * 0.14F;
+    public void setupAnim(float headYaw, float headPitch) {
+        yaw.yRot = headYaw;
+        yaw.xRot = headPitch;
+    }
+
+    public void setupIdleScan(float ageInTicks) {
+        yaw.yRot = Mth.sin(ageInTicks * 0.025F) * 0.9F;
+        yaw.xRot = Mth.sin(ageInTicks * 0.013F) * 0.12F - 0.05F;
     }
 
     public void render(PoseStack poseStack, VertexConsumer buffer, int packedLight, int packedOverlay, int accentColor) {

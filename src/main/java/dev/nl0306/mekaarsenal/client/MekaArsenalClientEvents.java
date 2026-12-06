@@ -3,6 +3,7 @@ package dev.nl0306.mekaarsenal.client;
 import com.mojang.blaze3d.vertex.PoseStack;
 import dev.nl0306.mekaarsenal.MekaArsenal;
 import dev.nl0306.mekaarsenal.content.ModulePhotonCloak;
+import dev.nl0306.mekaarsenal.content.weapon.AmmoCanisterItem;
 import dev.nl0306.mekaarsenal.content.weapon.ItemEnergyWeapon;
 import dev.nl0306.mekaarsenal.content.weapon.GaussShotgunItem;
 import dev.nl0306.mekaarsenal.content.weapon.PlasmaRifleItem;
@@ -104,10 +105,16 @@ public class MekaArsenalClientEvents {
         int r = Math.min(w, h) / divisor;
 
         int outer = r + 2;
-        int step = Math.max(2, r / 40);
-        for (int y = -outer; y <= outer; y += step) {
-            int span = (int) Math.sqrt((double) outer * outer - (double) y * y);
-            gfx.fill(cx - span, cy + y, cx + span, cy + y + step, 0xE9000000);
+        for (int y = 0; y < h; y++) {
+            int dy = y - cy;
+            int ady = Math.abs(dy);
+            if (ady > outer) {
+                gfx.fill(0, y, w, y + 1, 0xE9000000);
+                continue;
+            }
+            int span = (int) Math.ceil(Math.sqrt((double) outer * outer - (double) dy * dy));
+            gfx.fill(0, y, Math.max(0, cx - span), y + 1, 0xE9000000);
+            gfx.fill(Math.min(w, cx + span), y, w, y + 1, 0xE9000000);
         }
 
         int dim = (frame & 0x00FFFFFF) | 0x8C000000;
@@ -131,7 +138,6 @@ public class MekaArsenalClientEvents {
             gfx.fill(cx - 1, cy - i - 1, cx + 1, cy - i + 1, dim);
         }
         gfx.fill(cx - 1, cy - 1, cx + 1, cy + 1, bright);
-        gfx.fill(cx - gap, cy - gap, cx + gap, cy + gap, 0x18000000);
 
         int boxY = cy + r - 12;
         gfx.fill(cx - 48, boxY, cx + 48, boxY + 11, 0x59000000);
@@ -175,6 +181,13 @@ public class MekaArsenalClientEvents {
         if (event.getEntity() instanceof Player player && player != Minecraft.getInstance().player
               && ModulePhotonCloak.isCloaked(player)) {
             event.setCanRender(TriState.FALSE);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onRenderBeams(RenderLevelStageEvent event) {
+        if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_PARTICLES) {
+            BeamRenderer.render(event);
         }
     }
 
@@ -250,7 +263,14 @@ public class MekaArsenalClientEvents {
             gfx.drawString(mc.font, loaded.getTextComponent().copy()
                   .append(String.format(" %,d mB", loaded.getAmount())), x + 9, y + 14, 0xFFFFFF);
         } else {
-            gfx.drawString(mc.font, Component.translatable("hud.mekaarsenal.weapon.no_cartridge"), x, y + 14, 0xFF8A8F98);
+            AmmoCanisterItem.Type loadedType = AmmoCanisterItem.getLoadedType(weapon);
+            if (loadedType != null) {
+                gfx.drawString(mc.font, Component.translatable("hud.mekaarsenal.weapon.doses",
+                      Component.translatable("ammo.mekaarsenal." + loadedType.name().toLowerCase()),
+                      AmmoCanisterItem.getLoadedDoses(weapon)), x, y + 14, 0xFFFFFF);
+            } else {
+                gfx.drawString(mc.font, Component.translatable("hud.mekaarsenal.weapon.no_cartridge"), x, y + 14, 0xFF8A8F98);
+            }
         }
     }
 

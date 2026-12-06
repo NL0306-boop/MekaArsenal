@@ -137,10 +137,6 @@ public abstract class ItemEnergyWeapon extends Item {
     }
 
     protected AmmoCanisterItem.Type consumeAmmo(ItemStack weapon, Player player) {
-        IModule<?> injector = IModuleHelper.INSTANCE.getIfEnabled(weapon, MekaArsenalModules.AMMO_INJECTOR);
-        if (injector == null) {
-            return null;
-        }
         long perShot = MekaArsenalConfig.CARTRIDGE_MILLIBUCKETS_PER_SHOT.get();
         ChemicalStack loaded = getLoadedChemical(weapon);
         if (!loaded.isEmpty() && loaded.getAmount() >= perShot) {
@@ -152,6 +148,21 @@ public abstract class ItemEnergyWeapon extends Item {
                 weapon.set(MekaArsenalDataComponents.CHEMICAL_CONTENT.get(), loaded.copyWithAmount(left));
             }
             return type;
+        }
+        AmmoCanisterItem.Type loadedType = AmmoCanisterItem.getLoadedType(weapon);
+        if (loadedType != null) {
+            int doses = AmmoCanisterItem.getLoadedDoses(weapon);
+            if (doses > 1) {
+                weapon.set(MekaArsenalDataComponents.DOSES.get(), doses - 1);
+            } else {
+                weapon.remove(MekaArsenalDataComponents.AMMO_TYPE.get());
+                weapon.remove(MekaArsenalDataComponents.DOSES.get());
+            }
+            return loadedType;
+        }
+        IModule<?> injector = IModuleHelper.INSTANCE.getIfEnabled(weapon, MekaArsenalModules.AMMO_INJECTOR);
+        if (injector == null) {
+            return null;
         }
         for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
             ItemStack candidate = player.getInventory().getItem(i);
@@ -322,6 +333,12 @@ public abstract class ItemEnergyWeapon extends Item {
                   String.format("%,d", loaded.getAmount())).withStyle(ChemicalAmmoMapping.effectOf(loaded).color));
         } else {
             tooltip.add(Component.translatable("tooltip.mekaarsenal.weapon.loaded_none").withStyle(ChatFormatting.GRAY));
+        }
+        AmmoCanisterItem.Type loadedType = AmmoCanisterItem.getLoadedType(stack);
+        if (loadedType != null) {
+            tooltip.add(Component.translatable("tooltip.mekaarsenal.weapon.loaded_doses",
+                  Component.translatable("ammo.mekaarsenal." + loadedType.name().toLowerCase()),
+                  AmmoCanisterItem.getLoadedDoses(stack)).withStyle(loadedType.color));
         }
         tooltip.add(Component.translatable("tooltip.mekaarsenal.weapon.swap_hint").withStyle(ChatFormatting.DARK_GRAY));
         tooltip.add(Component.translatable("tooltip.mekaarsenal.weapon.aim_hint").withStyle(ChatFormatting.DARK_GRAY));

@@ -3,10 +3,10 @@
   "category": "misc",
   "key": {
     "A": {
-      "tag": "c:alloys/atomic"
+      "item": "mekanism:alloy_atomic"
     },
     "T": {
-      "item": "mekanism:elite_energy_tablet"
+      "item": "mekanism:energy_tablet"
     },
     "S": {
       "item": "mekanism:steel_casing"

@@ -26,9 +26,13 @@ public class TurretHeadRenderer implements BlockEntityRenderer<AbstractTurretBlo
     public void render(AbstractTurretBlockEntity blockEntity, float partialTick, PoseStack poseStack,
           MultiBufferSource buffer, int packedLight, int packedOverlay) {
         float age = (blockEntity.getLevel() != null ? blockEntity.getLevel().getGameTime() : 0L) + partialTick;
+        if (blockEntity.hasTarget()) {
+            model.setupAnim(blockEntity.getHeadYaw(partialTick), blockEntity.getHeadPitch(partialTick));
+        } else {
+            model.setupIdleScan(age);
+        }
         poseStack.pushPose();
         poseStack.translate(0.5D, 0.75D, 0.5D);
-        model.setupAnim(age);
         VertexConsumer vertexConsumer = buffer.getBuffer(RenderType.entityCutoutNoCull(TEXTURE));
         model.render(poseStack, vertexConsumer, packedLight, packedOverlay, accentColor(blockEntity));
         poseStack.popPose();

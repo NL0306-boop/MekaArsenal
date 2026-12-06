@@ -3,7 +3,7 @@
   "category": "misc",
   "key": {
     "A": {
-      "tag": "c:alloys/infused"
+      "item": "mekanism:alloy_infused"
     },
     "B": {
       "item": "mekanism:hdpe_sheet"

@@ -1,5 +1,6 @@
 package dev.nl0306.mekaarsenal.content.fx;
 
+import dev.nl0306.mekaarsenal.network.MekaArsenalNetwork;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -36,6 +37,7 @@ public final class ArsenalFx {
         if (length < 0.1) {
             return;
         }
+        MekaArsenalNetwork.sendBeam(level, from, to, color);
         Vec3 dir = delta.scale(1.0 / length);
         int steps = (int) Math.ceil(length / step);
         int glowEvery = Math.max(3, (int) Math.round(1.4 / step));
