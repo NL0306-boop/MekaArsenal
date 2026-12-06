@@ -12,6 +12,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
 
 public class TurretHeadRenderer implements BlockEntityRenderer<AbstractTurretBlockEntity> {
 
@@ -31,6 +32,10 @@ public class TurretHeadRenderer implements BlockEntityRenderer<AbstractTurretBlo
         } else {
             model.setupIdleScan(age);
         }
+        long now = blockEntity.getLevel() != null ? blockEntity.getLevel().getGameTime() : 0L;
+        float sinceShot = now - blockEntity.getLastFireGameTime() + partialTick;
+        float recoil = sinceShot < 10.0F ? (float) Math.exp(-sinceShot * 0.5F) : 0.0F;
+        model.setupRecoil(recoil);
         poseStack.pushPose();
         poseStack.translate(0.5D, 0.75D, 0.5D);
         VertexConsumer vertexConsumer = buffer.getBuffer(RenderType.entityCutoutNoCull(TEXTURE));

@@ -75,6 +75,10 @@ public abstract class ItemEnergyWeapon extends Item {
     protected abstract void onHit(ServerLevel level, Player player, ItemStack stack, List<LivingEntity> targets, Vec3 end,
           AmmoCanisterItem.Type ammo, float damageMult);
 
+    public int getMuzzleColor() {
+        return getBeamColor();
+    }
+
     public long getCapacity(ItemStack stack) {
         return getBaseCapacity() + (long) getInstalledUnits(stack, MekaArsenalModules.ENERGY_CELL_UNIT) * MekaArsenalConfig.CELL_UNIT_ENERGY.get();
     }

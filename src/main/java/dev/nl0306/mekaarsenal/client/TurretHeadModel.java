@@ -13,9 +13,13 @@ import net.minecraft.util.Mth;
 public class TurretHeadModel {
 
     private final ModelPart yaw;
+    private final ModelPart metal;
+    private final ModelPart barrels;
 
     public TurretHeadModel() {
         this.yaw = createLayer().bakeRoot().getChild("yaw");
+        this.metal = this.yaw.getChild("metal");
+        this.barrels = this.metal.getChild("barrels");
     }
 
     public static LayerDefinition createLayer() {
@@ -29,10 +33,11 @@ public class TurretHeadModel {
         metal.addOrReplaceChild("top", CubeListBuilder.create()
               .texOffs(0, 12)
               .addBox(-2.5F, 2.0F, -2.5F, 5.0F, 1.0F, 5.0F), PartPose.ZERO);
-        metal.addOrReplaceChild("barrel_left", CubeListBuilder.create()
+        PartDefinition barrels = metal.addOrReplaceChild("barrels", CubeListBuilder.create(), PartPose.ZERO);
+        barrels.addOrReplaceChild("barrel_left", CubeListBuilder.create()
               .texOffs(0, 18)
               .addBox(0.5F, -1.0F, -9.0F, 1.4F, 1.4F, 5.2F), PartPose.ZERO);
-        metal.addOrReplaceChild("barrel_right", CubeListBuilder.create()
+        barrels.addOrReplaceChild("barrel_right", CubeListBuilder.create()
               .texOffs(14, 18)
               .addBox(-1.9F, -1.0F, -9.0F, 1.4F, 1.4F, 5.2F), PartPose.ZERO);
         metal.addOrReplaceChild("drum", CubeListBuilder.create()
@@ -57,11 +62,18 @@ public class TurretHeadModel {
     public void setupIdleScan(float ageInTicks) {
         yaw.yRot = Mth.sin(ageInTicks * 0.025F) * 0.9F;
         yaw.xRot = Mth.sin(ageInTicks * 0.013F) * 0.12F - 0.05F;
+        metal.z = 0.0F;
+        barrels.z = 0.0F;
+    }
+
+    public void setupRecoil(float kick) {
+        metal.z = -kick * 0.45F;
+        barrels.z = -kick * 1.0F;
     }
 
     public void render(PoseStack poseStack, VertexConsumer buffer, int packedLight, int packedOverlay, int accentColor) {
-        yaw.getChild("metal").render(poseStack, buffer, packedLight, packedOverlay, 0xFFFFFFFF);
-        yaw.getChild("eye").render(poseStack, buffer, packedLight, packedOverlay, 0xFFFFFFFF);
+        metal.render(poseStack, buffer, packedLight, packedOverlay, 0xFFFFFFFF);
+        yaw.getChild("eye").render(poseStack, buffer, 0xF000F0, packedOverlay, 0xFFFFFFFF);
         yaw.getChild("accent").render(poseStack, buffer, packedLight, packedOverlay, accentColor);
     }
 }

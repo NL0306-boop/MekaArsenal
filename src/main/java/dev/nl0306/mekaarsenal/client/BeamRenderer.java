@@ -56,7 +56,7 @@ public final class BeamRenderer {
         for (ActiveBeam beam : BEAMS) {
             float age = (level.getGameTime() - beam.createdAt()) + partialTick;
             float life = Mth.clamp(1.0F - age / TTL_TICKS, 0.0F, 1.0F);
-            drawBeam(poseStack, buffer, beam.from(), beam.to(), beam.color(), life);
+            drawBeam(poseStack, buffer, beam.from(), beam.to(), beam.color(), life, age);
         }
         poseStack.popPose();
         mc.renderBuffers().bufferSource().endBatch(RenderType.lightning());
@@ -77,7 +77,8 @@ public final class BeamRenderer {
         return level == null ? 0L : level.getGameTime();
     }
 
-    private static void drawBeam(PoseStack poseStack, VertexConsumer buffer, Vec3 from, Vec3 to, int color, float life) {
+    private static void drawBeam(PoseStack poseStack, VertexConsumer buffer, Vec3 from, Vec3 to, int color,
+          float life, float age) {
         Vec3 delta = to.subtract(from);
         double length = delta.length();
         if (length < 0.05 || life <= 0.0F) {
@@ -91,14 +92,50 @@ public final class BeamRenderer {
         float r = ((color >> 16) & 0xFF) / 255.0F;
         float g = ((color >> 8) & 0xFF) / 255.0F;
         float b = (color & 0xFF) / 255.0F;
+        float pulse = 1.0F + 0.16F * Mth.sin(age * 2.6F);
         float glowAlpha = 0.42F * life;
-        float coreAlpha = 0.95F * life;
+        float coreAlpha = 0.95F * life * (0.86F + 0.14F * Mth.sin(age * 8.0F));
         float coreR = Math.min(1.0F, r * 0.35F + 0.65F);
         float coreG = Math.min(1.0F, g * 0.35F + 0.65F);
         float coreB = Math.min(1.0F, b * 0.35F + 0.65F);
 
-        drawPrism(poseStack, buffer, from, dir, u, v, length, GLOW_RADIUS, r, g, b, glowAlpha);
+        drawPrism(poseStack, buffer, from, dir, u, v, length, GLOW_RADIUS * pulse, r, g, b, glowAlpha);
         drawPrism(poseStack, buffer, from, dir, u, v, length, CORE_RADIUS, coreR, coreG, coreB, coreAlpha);
+        drawFlare(poseStack, buffer, from, dir, u, v, color, life, age);
+        drawFlare(poseStack, buffer, to, dir.scale(-1.0), u, v, color, life, age);
+    }
+
+    private static void drawFlare(PoseStack poseStack, VertexConsumer buffer, Vec3 pos, Vec3 dir, Vec3 u, Vec3 v,
+          int color, float life, float age) {
+        float r = ((color >> 16) & 0xFF) / 255.0F;
+        float g = ((color >> 8) & 0xFF) / 255.0F;
+        float b = (color & 0xFF) / 255.0F;
+        float size = (0.16F + 0.3F * (1.0F - life)) * (0.85F + 0.15F * Mth.sin(age * 6.0F));
+        float hotAlpha = 0.75F * life;
+        float tintAlpha = 0.4F * life;
+        drawBillboardCross(poseStack, buffer, pos, u, v, size * 0.55F, 1.0F, 1.0F, 1.0F, hotAlpha);
+        drawBillboardCross(poseStack, buffer, pos, u, v, size, r, g, b, tintAlpha);
+        drawBillboardCross(poseStack, buffer, pos, u, dir, size * 0.7F, r, g, b, tintAlpha * 0.8F);
+    }
+
+    private static void drawBillboardCross(PoseStack poseStack, VertexConsumer buffer, Vec3 pos, Vec3 u, Vec3 v,
+          float size, float r, float g, float b, float alpha) {
+        if (alpha <= 0.0F) {
+            return;
+        }
+        Vec3 eu = u.scale(size);
+        Vec3 ev = v.scale(size);
+        quad(poseStack, buffer, pos, eu, ev, r, g, b, alpha);
+        quad(poseStack, buffer, pos, eu.scale(-1.0), ev, r, g, b, alpha);
+    }
+
+    private static void quad(PoseStack poseStack, VertexConsumer buffer, Vec3 center, Vec3 eu, Vec3 ev,
+          float r, float g, float b, float alpha) {
+        PoseStack.Pose pose = poseStack.last();
+        vertex(buffer, pose, center.subtract(eu).subtract(ev), r, g, b, alpha);
+        vertex(buffer, pose, center.add(eu).subtract(ev), r, g, b, alpha);
+        vertex(buffer, pose, center.add(eu).add(ev), r, g, b, alpha);
+        vertex(buffer, pose, center.subtract(eu).add(ev), r, g, b, alpha);
     }
 
     private static void drawPrism(PoseStack poseStack, VertexConsumer buffer, Vec3 from, Vec3 dir, Vec3 u, Vec3 v,

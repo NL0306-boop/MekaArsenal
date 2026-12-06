@@ -19,6 +19,7 @@ public class TurretDroneModel extends EntityModel<TurretDroneEntity> {
           ResourceLocation.fromNamespaceAndPath(MekaArsenal.MODID, "turret_drone"), "main");
 
     private final ModelPart root;
+    private final ModelPart gun;
     private final ModelPart rotorFL;
     private final ModelPart rotorFR;
     private final ModelPart rotorBL;
@@ -26,6 +27,7 @@ public class TurretDroneModel extends EntityModel<TurretDroneEntity> {
 
     public TurretDroneModel(ModelPart root) {
         this.root = root.getChild("body_root");
+        this.gun = this.root.getChild("gun");
         this.rotorFL = this.root.getChild("arm_fl").getChild("rotor_fl");
         this.rotorFR = this.root.getChild("arm_fr").getChild("rotor_fr");
         this.rotorBL = this.root.getChild("arm_bl").getChild("rotor_bl");
@@ -56,15 +58,16 @@ public class TurretDroneModel extends EntityModel<TurretDroneEntity> {
         bodyRoot.addOrReplaceChild("sensor_eye", CubeListBuilder.create()
               .texOffs(22, 18)
               .addBox(-1.5F, -1.0F, -5.6F, 3.0F, 2.0F, 1.0F), PartPose.ZERO);
-        bodyRoot.addOrReplaceChild("gun_mount", CubeListBuilder.create()
+        PartDefinition gun = bodyRoot.addOrReplaceChild("gun", CubeListBuilder.create(), PartPose.offset(0.0F, 3.0F, -1.0F));
+        gun.addOrReplaceChild("gun_mount", CubeListBuilder.create()
               .texOffs(40, 0)
-              .addBox(-1.5F, -1.0F, -1.5F, 3.0F, 2.0F, 3.5F), PartPose.offset(0.0F, 3.0F, -1.0F));
-        bodyRoot.addOrReplaceChild("gun_barrel", CubeListBuilder.create()
+              .addBox(-1.5F, -1.0F, -1.5F, 3.0F, 2.0F, 3.5F), PartPose.ZERO);
+        gun.addOrReplaceChild("gun_barrel", CubeListBuilder.create()
               .texOffs(54, 0)
-              .addBox(-0.75F, -0.75F, -4.0F, 1.5F, 1.5F, 3.0F), PartPose.offset(0.0F, 3.0F, -1.0F));
-        bodyRoot.addOrReplaceChild("gun_muzzle", CubeListBuilder.create()
+              .addBox(-0.75F, -0.75F, -4.0F, 1.5F, 1.5F, 3.0F), PartPose.ZERO);
+        gun.addOrReplaceChild("gun_muzzle", CubeListBuilder.create()
               .texOffs(54, 5)
-              .addBox(-0.5F, -0.5F, -4.6F, 1.0F, 1.0F, 0.6F), PartPose.offset(0.0F, 3.0F, -1.0F));
+              .addBox(-0.5F, -0.5F, -4.6F, 1.0F, 1.0F, 0.6F), PartPose.ZERO);
 
         PartDefinition armFL = bodyRoot.addOrReplaceChild("arm_fl", CubeListBuilder.create()
               .texOffs(30, 0)
@@ -117,6 +120,12 @@ public class TurretDroneModel extends EntityModel<TurretDroneEntity> {
         rotorFR.yRot = -spin;
         rotorBL.yRot = -spin;
         rotorBR.yRot = spin;
+        float sinceShot = entity.level().getGameTime() - entity.getShotGameTime()
+              + (ageInTicks - Mth.floor(ageInTicks));
+        float kick = sinceShot < 10.0F ? (float) Math.exp(-sinceShot * 0.55F) : 0.0F;
+        gun.z = -1.0F - kick * 1.0F;
+        gun.xRot = -kick * 0.14F;
+        gun.y = 3.0F + kick * 0.2F;
     }
 
     @Override

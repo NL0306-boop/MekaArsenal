@@ -51,6 +51,7 @@ public abstract class AbstractTurretBlockEntity extends BlockEntity implements I
     private float prevHeadPitch;
     private boolean hasTarget;
     private boolean prevSyncedHasTarget;
+    private long lastFireGameTime = Long.MIN_VALUE / 2;
 
     protected AbstractTurretBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
@@ -227,6 +228,8 @@ public abstract class AbstractTurretBlockEntity extends BlockEntity implements I
             ArsenalFx.beam((ServerLevel) level, muzzle, target.getEyePosition(), beamColor, 0.3);
             ArsenalFx.impact((ServerLevel) level, target.getEyePosition(), aimDir, beamColor);
             cooldown = (int) Math.max(1L, Math.round(getCooldownTicks() * tier.cooldownMultiplier));
+            lastFireGameTime = level.getGameTime();
+            syncClient();
         }
     }
 
@@ -275,6 +278,10 @@ public abstract class AbstractTurretBlockEntity extends BlockEntity implements I
         return hasTarget;
     }
 
+    public long getLastFireGameTime() {
+        return lastFireGameTime;
+    }
+
     private static boolean hasLineOfSight(Level level, Vec3 from, Vec3 to, BlockPos self) {
         BlockHitResult hit = level.clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, CollisionContext.empty()));
         return hit.getType() == HitResult.Type.MISS || hit.getBlockPos().equals(self);
@@ -286,6 +293,7 @@ public abstract class AbstractTurretBlockEntity extends BlockEntity implements I
         tag.putFloat("head_yaw", headYaw);
         tag.putFloat("head_pitch", headPitch);
         tag.putBoolean("has_target", hasTarget);
+        tag.putLong("fire_time", lastFireGameTime);
         return tag;
     }
 
@@ -320,6 +328,9 @@ public abstract class AbstractTurretBlockEntity extends BlockEntity implements I
             headYaw = tag.getFloat("head_yaw");
             headPitch = tag.getFloat("head_pitch");
             hasTarget = tag.getBoolean("has_target");
+        }
+        if (tag.contains("fire_time")) {
+            lastFireGameTime = tag.getLong("fire_time");
         }
     }
 }

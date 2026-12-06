@@ -5,6 +5,9 @@ import dev.nl0306.mekaarsenal.registries.MekaArsenalDataComponents;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalItems;
 import dev.nl0306.mekaarsenal.content.fx.ArsenalFx;
 import java.util.UUID;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.IntTag;
@@ -45,12 +48,26 @@ public class TurretDroneEntity extends PathfinderMob {
     @Nullable
     private Vec3 orbitPoint;
 
+    private static final EntityDataAccessor<Integer> DATA_SHOT_TIME =
+          SynchedEntityData.defineId(TurretDroneEntity.class, EntityDataSerializers.INT);
+
     public TurretDroneEntity(EntityType<? extends TurretDroneEntity> type, Level level) {
         super(type, level);
         this.moveControl = new FlyingMoveControl(this, 20, true);
         this.setNoGravity(true);
         this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(MekaArsenalConfig.DRONE_HEALTH.get());
         this.setHealth(this.getMaxHealth());
+        this.entityData.set(DATA_SHOT_TIME, -10000);
+    }
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(DATA_SHOT_TIME, -10000);
+    }
+
+    public int getShotGameTime() {
+        return this.entityData.get(DATA_SHOT_TIME);
     }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -127,6 +144,7 @@ public class TurretDroneEntity extends PathfinderMob {
         target.hurt(source, MekaArsenalConfig.DRONE_DAMAGE.get().floatValue());
         energyStorage.extractEnergy((int) cost, false);
         cooldown = MekaArsenalConfig.DRONE_COOLDOWN_TICKS.get();
+        this.entityData.set(DATA_SHOT_TIME, (int) level().getGameTime());
         if (level() instanceof ServerLevel serverLevel) {
             Vec3 yaw = Vec3.directionFromRotation(0.0F, getYRot());
             Vec3 from = position().add(0.0, 0.02, 0.0).add(yaw.scale(0.42));
