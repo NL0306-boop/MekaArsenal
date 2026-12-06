@@ -2,5 +2,16 @@
   "module.mekaarsenal.barrier_unit": "Barrier Unit",
   "description.mekaarsenal.barrier_unit": "Adds a personal energy barrier that absorbs a portion of all incoming damage, even damage that bypasses armor. Each additional unit increases the absorbed fraction.",
   "hud.module.mekaarsenal.barrier_unit": "Barrier: +%s%% damage absorption",
+  "module.mekaarsenal.impulse_unit": "Impulse Unit",
+  "description.mekaarsenal.impulse_unit": "Activating the module emits an impulse wave that pushes or pulls nearby entities. Shift-change the module mode to switch between Push and Pull.",
+  "hud.module.mekaarsenal.impulse_unit": "Impulse: %s",
+  "module.mekaarsenal.impulse.mode_name": "Impulse mode",
+  "module.mekaarsenal.mode.push": "Push",
+  "module.mekaarsenal.mode.pull": "Pull",
+  "module.mekaarsenal.resonance_unit": "Absolute Resonance Unit",
+  "description.mekaarsenal.resonance_unit": "A Meka-Tool upgrade that shatters the target with an armor-ignoring resonance wave on each hit. Extremely expensive: the energy cost scales with the target's max health.",
+  "block.mekaarsenal.laser_turret": "Laser Turret",
+  "death.attack.mekaarsenal.resonance": "%1$s was torn apart by an absolute resonance strike",
+  "death.attack.mekaarsenal.resonance.player": "%1$s was torn apart by an absolute resonance strike while fighting %2$s",
   "itemGroup.mekaarsenal": "MekaArsenal"
 }

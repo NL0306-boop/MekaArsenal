@@ -15,4 +15,10 @@ public class MekaArsenalItems {
 
     public static final DeferredItem<ItemModule> MODULE_BARRIER_UNIT = ITEMS.register("module_barrier_unit",
           () -> new ItemModule(() -> MekaArsenalModules.BARRIER_UNIT, new Item.Properties()));
+
+    public static final DeferredItem<ItemModule> MODULE_IMPULSE_UNIT = ITEMS.register("module_impulse_unit",
+          () -> new ItemModule(() -> MekaArsenalModules.IMPULSE_UNIT, new Item.Properties()));
+
+    public static final DeferredItem<ItemModule> MODULE_RESONANCE_UNIT = ITEMS.register("module_resonance_unit",
+          () -> new ItemModule(() -> MekaArsenalModules.RESONANCE_UNIT, new Item.Properties()));
 }

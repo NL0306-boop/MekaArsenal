@@ -1,0 +1,19 @@
+package dev.nl0306.mekaarsenal.registries;
+
+import dev.nl0306.mekaarsenal.MekaArsenal;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.damagesource.DamageScaling;
+import net.minecraft.world.damagesource.DamageType;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+public class MekaArsenalDamageTypes {
+
+    private MekaArsenalDamageTypes() {
+    }
+
+    public static final DeferredRegister<DamageType> DAMAGE_TYPES = DeferredRegister.create(Registries.DAMAGE_TYPE, MekaArsenal.MODID);
+
+    public static final DeferredHolder<DamageType, DamageType> RESONANCE = DAMAGE_TYPES.register("resonance",
+          () -> new DamageType("mekaarsenal.resonance", DamageScaling.NEVER, 0.0F));
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "tag": "c:alloys/atomic"
+    },
+    "B": {
+      "item": "mekanism:hdpe_sheet"
+    },
+    "P": {
+      "item": "mekanism:module_base"
+    }
+  },
+  "pattern": [
+    "ABA",
+    "APA",
+    "AAA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekaarsenal:module_resonance_unit"
+  }
+}

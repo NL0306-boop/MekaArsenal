@@ -2,5 +2,16 @@
   "module.mekaarsenal.barrier_unit": "Модуль барьера",
   "description.mekaarsenal.barrier_unit": "Личный энергетический барьер, поглощающий часть входящего урона — включая урон, игнорирующий броню. Каждый дополнительный модуль усиливает поглощение.",
   "hud.module.mekaarsenal.barrier_unit": "Барьер: +%s%% поглощения урона",
+  "module.mekaarsenal.impulse_unit": "Импульсный модуль",
+  "description.mekaarsenal.impulse_unit": "При активации испускает импульсную волну, которая отбрасывает или притягивает существ рядом. Переключите режим модуля, чтобы выбрать: отталкивание или притягивание.",
+  "hud.module.mekaarsenal.impulse_unit": "Импульс: %s",
+  "module.mekaarsenal.impulse.mode_name": "Режим импульса",
+  "module.mekaarsenal.mode.push": "Отталкивание",
+  "module.mekaarsenal.mode.pull": "Притягивание",
+  "module.mekaarsenal.resonance_unit": "Модуль абсолютного резонанса",
+  "description.mekaarsenal.resonance_unit": "Улучшение Мека-инструмента: каждый удар обрушивает на цель резонансную волну, игнорирующую броню. Крайне дорог — стоимость энергии растёт вместе с максимальным здоровьем цели.",
+  "block.mekaarsenal.laser_turret": "Лазерная турель",
+  "death.attack.mekaarsenal.resonance": "%1$s разорван ударом абсолютного резонанса",
+  "death.attack.mekaarsenal.resonance.player": "%1$s разорван ударом абсолютного резонанса в бою с %2$s",
   "itemGroup.mekaarsenal": "MekaArsenal"
 }

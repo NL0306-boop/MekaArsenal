@@ -2,13 +2,16 @@ package dev.nl0306.mekaarsenal.registries;
 
 import dev.nl0306.mekaarsenal.MekaArsenal;
 import dev.nl0306.mekaarsenal.content.ModuleBarrierUnit;
+import dev.nl0306.mekaarsenal.content.ModuleImpulseUnit;
+import dev.nl0306.mekaarsenal.content.ModuleResonanceUnit;
 import mekanism.api.MekanismAPI;
 import mekanism.api.gear.ModuleData;
 import mekanism.api.gear.ModuleData.ModuleDataBuilder;
+import mekanism.api.gear.config.ModuleEnumConfig;
+import net.minecraft.core.Holder;
 import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
-import net.minecraft.core.Holder;
 
 public class MekaArsenalModules {
 
@@ -21,6 +24,26 @@ public class MekaArsenalModules {
           MODULES.register("barrier_unit", () -> new ModuleData<>(
                 ModuleDataBuilder.custom(ModuleBarrierUnit::new, (Holder<Item>) MekaArsenalItems.MODULE_BARRIER_UNIT)
                       .maxStackSize(4)
+                      .rendersHUD()
+          ));
+
+    public static final DeferredHolder<ModuleData<?>, ModuleData<ModuleImpulseUnit>> IMPULSE_UNIT =
+          MODULES.register("impulse_unit", () -> new ModuleData<>(
+                ModuleDataBuilder.custom(ModuleImpulseUnit::new, (Holder<Item>) MekaArsenalItems.MODULE_IMPULSE_UNIT)
+                      .maxStackSize(1)
+                      .handlesModeChange()
+                      .rendersHUD()
+                      .addConfig(
+                            ModuleEnumConfig.create(ModuleImpulseUnit.IMPULSE_MODE, ModuleImpulseUnit.Mode.PUSH),
+                            ModuleEnumConfig.codec(ModuleImpulseUnit.Mode.CODEC),
+                            ModuleEnumConfig.streamCodec(ModuleImpulseUnit.Mode.STREAM_CODEC)
+                      )
+          ));
+
+    public static final DeferredHolder<ModuleData<?>, ModuleData<ModuleResonanceUnit>> RESONANCE_UNIT =
+          MODULES.register("resonance_unit", () -> new ModuleData<>(
+                ModuleDataBuilder.custom(ModuleResonanceUnit::new, (Holder<Item>) MekaArsenalItems.MODULE_RESONANCE_UNIT)
+                      .maxStackSize(1)
                       .rendersHUD()
           ));
 }
