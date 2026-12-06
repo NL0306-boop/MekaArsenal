@@ -1,0 +1,6 @@
+{
+  "module.mekaarsenal.barrier_unit": "Barrier Unit",
+  "description.mekaarsenal.barrier_unit": "Adds a personal energy barrier that absorbs a portion of all incoming damage, even damage that bypasses armor. Each additional unit increases the absorbed fraction.",
+  "hud.module.mekaarsenal.barrier_unit": "Barrier: +%s%% damage absorption",
+  "itemGroup.mekaarsenal": "MekaArsenal"
+}

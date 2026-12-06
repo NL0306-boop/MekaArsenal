@@ -1,0 +1,18 @@
+package dev.nl0306.mekaarsenal.registries;
+
+import dev.nl0306.mekaarsenal.MekaArsenal;
+import mekanism.common.item.ItemModule;
+import net.minecraft.world.item.Item;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+public class MekaArsenalItems {
+
+    private MekaArsenalItems() {
+    }
+
+    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MekaArsenal.MODID);
+
+    public static final DeferredItem<ItemModule> MODULE_BARRIER_UNIT = ITEMS.register("module_barrier_unit",
+          () -> new ItemModule(() -> MekaArsenalModules.BARRIER_UNIT, new Item.Properties()));
+}

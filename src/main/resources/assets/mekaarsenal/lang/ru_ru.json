@@ -1,0 +1,6 @@
+{
+  "module.mekaarsenal.barrier_unit": "Модуль барьера",
+  "description.mekaarsenal.barrier_unit": "Личный энергетический барьер, поглощающий часть входящего урона — включая урон, игнорирующий броню. Каждый дополнительный модуль усиливает поглощение.",
+  "hud.module.mekaarsenal.barrier_unit": "Барьер: +%s%% поглощения урона",
+  "itemGroup.mekaarsenal": "MekaArsenal"
+}
