@@ -58,10 +58,13 @@ public class TurretDroneModel extends EntityModel<TurretDroneEntity> {
               .addBox(-1.5F, -1.0F, -5.6F, 3.0F, 2.0F, 1.0F), PartPose.ZERO);
         bodyRoot.addOrReplaceChild("gun_mount", CubeListBuilder.create()
               .texOffs(40, 0)
-              .addBox(-1.0F, -1.0F, -1.5F, 2.0F, 2.0F, 3.0F), PartPose.offset(0.0F, 3.2F, -1.5F));
+              .addBox(-1.5F, -1.0F, -1.5F, 3.0F, 2.0F, 3.5F), PartPose.offset(0.0F, 3.0F, -1.0F));
         bodyRoot.addOrReplaceChild("gun_barrel", CubeListBuilder.create()
-              .texOffs(40, 6)
-              .addBox(-0.5F, -0.5F, -3.5F, 1.0F, 1.0F, 2.5F), PartPose.offset(0.0F, 3.2F, -1.5F));
+              .texOffs(54, 0)
+              .addBox(-0.75F, -0.75F, -4.0F, 1.5F, 1.5F, 3.0F), PartPose.offset(0.0F, 3.0F, -1.0F));
+        bodyRoot.addOrReplaceChild("gun_muzzle", CubeListBuilder.create()
+              .texOffs(54, 5)
+              .addBox(-0.5F, -0.5F, -4.6F, 1.0F, 1.0F, 0.6F), PartPose.offset(0.0F, 3.0F, -1.0F));
 
         PartDefinition armFL = bodyRoot.addOrReplaceChild("arm_fl", CubeListBuilder.create()
               .texOffs(30, 0)

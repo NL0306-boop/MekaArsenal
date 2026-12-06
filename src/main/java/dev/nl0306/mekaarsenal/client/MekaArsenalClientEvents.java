@@ -110,46 +110,41 @@ public class MekaArsenalClientEvents {
             gfx.fill(cx - span, cy + y, cx + span, cy + y + step, 0xE9000000);
         }
 
-        int dim = (frame & 0x00FFFFFF) | 0x70000000;
+        int dim = (frame & 0x00FFFFFF) | 0x8C000000;
         int bright = (frame & 0x00FFFFFF) | 0xE6000000;
-        drawRing(gfx, cx, cy, r, dim);
-        drawRing(gfx, cx, cy, r - 2, dim);
-        for (int a = 0; a < 360; a += 30) {
-            int tx = cx + (int) (Math.cos(Math.toRadians(a)) * (r - 2));
-            int ty = cy + (int) (Math.sin(Math.toRadians(a)) * (r - 2));
-            gfx.fill(tx - 1, ty - 1, tx + 1, ty + 1, bright);
-        }
 
-        float sweep = (System.currentTimeMillis() % 1800L) / 1800.0F * (float) (Math.PI * 2);
-        int sweepColor = (frame & 0x00FFFFFF) | 0xB0000000;
-        for (int i = 4; i < r; i += 3) {
-            int sx = cx + (int) (Math.cos(sweep) * i);
-            int sy = cy + (int) (Math.sin(sweep) * i);
-            gfx.fill(sx, sy, sx + 2, sy + 2, sweepColor);
-        }
+        drawRing(gfx, cx, cy, r + 2, 0x90000000);
+        drawRing(gfx, cx, cy, r - 1, dim);
 
-        int tick = 5;
-        gfx.fill(cx - tick, cy - 1, cx - 2, cy + 1, bright);
-        gfx.fill(cx + 3, cy - 1, cx + tick, cy + 1, bright);
-        gfx.fill(cx - 1, cy - tick, cx + 1, cy - 2, bright);
-        gfx.fill(cx - 1, cy + 3, cx + 1, cy + tick, bright);
+        int gap = Math.max(4, r / 7);
+        for (int i = gap; i <= r - 3; i++) {
+            gfx.fill(cx + i, cy, cx + i + 1, cy + 1, dim);
+            gfx.fill(cx - i - 1, cy, cx - i, cy + 1, dim);
+            gfx.fill(cx, cy + i, cx + 1, cy + i + 1, dim);
+            gfx.fill(cx, cy - i - 1, cx + 1, cy - i, dim);
+        }
+        int dotStep = Math.max(gap + 2, r / 4);
+        for (int i = dotStep; i <= r - 4; i += dotStep) {
+            gfx.fill(cx + i - 1, cy - 1, cx + i + 1, cy + 1, dim);
+            gfx.fill(cx - i - 1, cy - 1, cx - i + 1, cy + 1, dim);
+            gfx.fill(cx - 1, cy + i - 1, cx + 1, cy + i + 1, dim);
+            gfx.fill(cx - 1, cy - i - 1, cx + 1, cy - i + 1, dim);
+        }
         gfx.fill(cx - 1, cy - 1, cx + 1, cy + 1, bright);
+        gfx.fill(cx - gap, cy - gap, cx + gap, cy + gap, 0x18000000);
 
-        int boxY = cy + r - 14;
-        gfx.fill(cx - 52, boxY, cx + 52, boxY + 12, 0x66000000);
+        int boxY = cy + r - 12;
+        gfx.fill(cx - 48, boxY, cx + 48, boxY + 11, 0x59000000);
         net.minecraft.world.item.ItemStack weapon = player.getMainHandItem();
         IEnergyStorage energy = weapon.getCapability(Capabilities.EnergyStorage.ITEM);
         String energyText = energy != null ? String.format("%,d FE", energy.getEnergyStored()) : "--";
         Component left = Component.literal(energyText);
-        gfx.drawString(mc.font, left, cx - 48, boxY + 3, 0xFF00E5FF, false);
+        gfx.drawString(mc.font, left, cx - 45, boxY + 2, 0xFF00E5FF, false);
         ChemicalStack loaded = ItemEnergyWeapon.getLoadedChemical(weapon);
         if (!loaded.isEmpty() && loaded.getAmount() > 0) {
             String chem = String.format("%,d mB", loaded.getAmount());
-            gfx.drawString(mc.font, chem, cx + 52 - mc.font.width(chem), boxY + 3, 0xFF000000 | loaded.getChemical().getTint(), false);
+            gfx.drawString(mc.font, chem, cx + 45 - mc.font.width(chem), boxY + 2, 0xFF000000 | loaded.getChemical().getTint(), false);
         }
-
-        Component label = Component.translatable("hud.mekaarsenal.weapon.scope");
-        gfx.drawString(mc.font, label, cx - mc.font.width(label) / 2, cy + r + 6, dim);
     }
 
     private static void drawRing(GuiGraphics gfx, int cx, int cy, int radius, int color) {

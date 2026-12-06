@@ -127,16 +127,21 @@ public class TurretDroneEntity extends PathfinderMob {
         energyStorage.extractEnergy((int) cost, false);
         cooldown = MekaArsenalConfig.DRONE_COOLDOWN_TICKS.get();
         if (level() instanceof ServerLevel serverLevel) {
-            Vec3 from = position().add(0, 0.2, 0);
+            Vec3 yaw = Vec3.directionFromRotation(0.0F, getYRot());
+            Vec3 from = position().add(0.0, 0.02, 0.0).add(yaw.scale(0.42));
             Vec3 to = target.position().add(0, target.getBbHeight() * 0.6, 0);
+            serverLevel.sendParticles(ParticleTypes.CRIT, from.x, from.y, from.z, 3, 0.05, 0.05, 0.05, 0.03);
             Vec3 delta = to.subtract(from);
-            int steps = (int) Math.ceil(delta.length() / 0.7);
+            double length = delta.length();
+            int steps = (int) Math.ceil(length / 0.4);
             for (int i = 0; i <= steps; i++) {
-                Vec3 point = from.add(delta.scale(i / (double) steps));
+                Vec3 point = from.add(delta.scale(Math.min(i * 0.4, length)));
                 serverLevel.sendParticles(ParticleTypes.ELECTRIC_SPARK, point.x, point.y, point.z, 1, 0.02, 0.02, 0.02, 0.0);
             }
-            serverLevel.sendParticles(ParticleTypes.CRIT, to.x, to.y, to.z, 4, 0.15, 0.15, 0.15, 0.05);
-            serverLevel.playSound(null, blockPosition(), SoundEvents.GUARDIAN_ATTACK, SoundSource.NEUTRAL, 0.5F, 1.8F);
+            serverLevel.sendParticles(ParticleTypes.CRIT, to.x, to.y, to.z, 5, 0.15, 0.15, 0.15, 0.05);
+            serverLevel.sendParticles(ParticleTypes.GLOW, to.x, to.y, to.z, 2, 0.1, 0.1, 0.1, 0.0);
+            serverLevel.playSound(null, blockPosition(), SoundEvents.GUARDIAN_ATTACK, SoundSource.NEUTRAL, 0.9F, 1.9F);
+            serverLevel.playSound(null, blockPosition(), SoundEvents.DISPENSER_LAUNCH, SoundSource.NEUTRAL, 0.4F, 1.6F);
         }
     }
 

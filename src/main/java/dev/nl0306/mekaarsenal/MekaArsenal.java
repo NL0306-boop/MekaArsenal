@@ -6,6 +6,7 @@ import dev.nl0306.mekaarsenal.content.weapon.ItemEnergyWeapon;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalDataComponents;
 import mekanism.api.MekanismAPI;
 import mekanism.api.MekanismIMC;
+import mekanism.api.gear.ModuleData;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalBlocks;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalDamageTypes;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalEntities;
@@ -16,7 +17,9 @@ import dev.nl0306.mekaarsenal.registries.MekaArsenalModules;
 import mekanism.api.security.IBlockSecurityUtils;
 import mekanism.common.registries.MekanismCreativeTabs;
 import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.InterModComms;
@@ -108,6 +111,35 @@ public class MekaArsenal {
         InterModComms.sendTo(MekanismAPI.MEKANISM_MODID, GUN_MODULE_IMC_METHOD, () -> MekaArsenalModules.ENERGY_CELL_UNIT);
         InterModComms.sendTo(MekanismAPI.MEKANISM_MODID, GUN_MODULE_IMC_METHOD, () -> MekaArsenalModules.AMPLIFIER_UNIT);
         InterModComms.sendTo(MekanismAPI.MEKANISM_MODID, GUN_MODULE_IMC_METHOD, () -> MekaArsenalModules.AMMO_INJECTOR);
+        registerVanillaArmorContainers();
+    }
+
+    private void registerVanillaArmorContainers() {
+        Item[] helmets = {Items.LEATHER_HELMET, Items.CHAINMAIL_HELMET, Items.IRON_HELMET, Items.GOLDEN_HELMET,
+              Items.DIAMOND_HELMET, Items.NETHERITE_HELMET, Items.TURTLE_HELMET};
+        Item[] chestplates = {Items.LEATHER_CHESTPLATE, Items.CHAINMAIL_CHESTPLATE, Items.IRON_CHESTPLATE, Items.GOLDEN_CHESTPLATE,
+              Items.DIAMOND_CHESTPLATE, Items.NETHERITE_CHESTPLATE};
+        Item[] leggings = {Items.LEATHER_LEGGINGS, Items.CHAINMAIL_LEGGINGS, Items.IRON_LEGGINGS, Items.GOLDEN_LEGGINGS,
+              Items.DIAMOND_LEGGINGS, Items.NETHERITE_LEGGINGS};
+        Item[] boots = {Items.LEATHER_BOOTS, Items.CHAINMAIL_BOOTS, Items.IRON_BOOTS, Items.GOLDEN_BOOTS,
+              Items.DIAMOND_BOOTS, Items.NETHERITE_BOOTS};
+        registerArmorContainer(helmets, MekaArsenalModules.THERMAL_SIGHT);
+        registerArmorContainer(chestplates, MekaArsenalModules.BARRIER_UNIT, MekaArsenalModules.PHOTON_CLOAK,
+              MekaArsenalModules.IMPULSE_UNIT, MekaArsenalModules.ARC_UNIT, MekaArsenalModules.RESONANCE_UNIT,
+              MekaArsenalModules.ENERGY_CELL_UNIT);
+        registerArmorContainer(leggings, MekaArsenalModules.ENERGY_CELL_UNIT, MekaArsenalModules.ANCHOR_UNIT);
+        registerArmorContainer(boots, MekaArsenalModules.KINETIC_ACCUMULATOR, MekaArsenalModules.ANCHOR_UNIT,
+              MekaArsenalModules.ENERGY_CELL_UNIT);
+    }
+
+    private void registerArmorContainer(Item[] pieces, Holder<? extends ModuleData<?>>... modules) {
+        for (Item piece : pieces) {
+            String method = MODID + ":add_modules_" + BuiltInRegistries.ITEM.getKey(piece).getPath();
+            MekanismIMC.addModuleContainer(BuiltInRegistries.ITEM.wrapAsHolder(piece), method);
+            for (Holder<? extends ModuleData<?>> module : modules) {
+                InterModComms.sendTo(MekanismAPI.MEKANISM_MODID, method, () -> module);
+            }
+        }
     }
 
     private void registerCapabilities(RegisterCapabilitiesEvent event) {

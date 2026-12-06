@@ -5,6 +5,7 @@ import dev.nl0306.mekaarsenal.MekaArsenalConfig;
 import dev.nl0306.mekaarsenal.content.ModulePhotonCloak;
 import java.util.UUID;
 import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.inventory.ContainerData;
 import mekanism.api.security.ISecurityObject;
 import mekanism.api.security.ISecurityUtils;
@@ -185,6 +186,7 @@ public abstract class AbstractTurretBlockEntity extends BlockEntity implements I
         double range = getRange() + tier.rangeBonus;
         BlockPos pos = getBlockPos();
         Vec3 center = Vec3.atCenterOf(pos);
+        Vec3 muzzle = center.add(0.0, 0.55, 0.0);
         AABB box = new AABB(pos).inflate(range);
         LivingEntity target = null;
         double bestDist = Double.MAX_VALUE;
@@ -192,7 +194,7 @@ public abstract class AbstractTurretBlockEntity extends BlockEntity implements I
               e -> (e instanceof Enemy || (e instanceof ServerPlayer player && shouldAttackPlayer(player)))
                     && e.isAlive() && e.isPickable())) {
             double dist = entity.distanceToSqr(center);
-            if (dist < bestDist && hasLineOfSight(level, center, entity.getEyePosition())) {
+            if (dist < bestDist && hasLineOfSight(level, muzzle, entity.getEyePosition(), pos)) {
                 bestDist = dist;
                 target = entity;
             }
@@ -202,29 +204,29 @@ public abstract class AbstractTurretBlockEntity extends BlockEntity implements I
         }
         energyStorage.extractEnergy((int) cost, false);
         attack((ServerLevel) level, target);
-        Vec3 muzzle = center.add(0.0, 0.45, 0.0);
         spawnTracer((ServerLevel) level, muzzle, target.getEyePosition(), getTracerParticle());
         cooldown = (int) Math.max(1L, Math.round(getCooldownTicks() * tier.cooldownMultiplier));
         setChanged();
     }
 
     private static void spawnTracer(ServerLevel level, Vec3 from, Vec3 to, ParticleOptions particle) {
+        level.sendParticles(ParticleTypes.CRIT, from.x, from.y, from.z, 2, 0.04, 0.04, 0.04, 0.02);
         Vec3 delta = to.subtract(from);
         double length = delta.length();
         if (length < 0.1) {
             return;
         }
         Vec3 dir = delta.scale(1.0 / length);
-        int steps = (int) Math.ceil(length / 0.45);
+        int steps = (int) Math.ceil(length / 0.35);
         for (int i = 0; i <= steps; i++) {
-            Vec3 point = from.add(dir.scale(Math.min(i * 0.45, length)));
+            Vec3 point = from.add(dir.scale(Math.min(i * 0.35, length)));
             level.sendParticles(particle, point.x, point.y, point.z, 1, 0.02, 0.02, 0.02, 0.0);
         }
     }
 
-    private static boolean hasLineOfSight(Level level, Vec3 from, Vec3 to) {
+    private static boolean hasLineOfSight(Level level, Vec3 from, Vec3 to, BlockPos self) {
         BlockHitResult hit = level.clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, CollisionContext.empty()));
-        return hit.getType() == HitResult.Type.MISS;
+        return hit.getType() == HitResult.Type.MISS || hit.getBlockPos().equals(self);
     }
 
     @Override
