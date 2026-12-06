@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": { "tag": "c:alloys/atomic" },
+    "B": { "item": "mekanism:hdpe_sheet" },
+    "T": { "item": "mekanism:atomic_energy_tablet" },
+    "P": { "item": "mekanism:pellet_polonium" }
+  },
+  "pattern": [
+    "ATA",
+    "PBP",
+    "ATA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekaarsenal:turret_upgrade_atomic"
+  }
+}

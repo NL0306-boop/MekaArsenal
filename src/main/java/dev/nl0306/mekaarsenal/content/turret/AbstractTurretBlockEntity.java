@@ -2,6 +2,7 @@ package dev.nl0306.mekaarsenal.content.turret;
 
 import com.mojang.authlib.GameProfile;
 import dev.nl0306.mekaarsenal.MekaArsenalConfig;
+import dev.nl0306.mekaarsenal.content.ModulePhotonCloak;
 import java.util.UUID;
 import mekanism.api.security.ISecurityObject;
 import mekanism.api.security.ISecurityUtils;
@@ -32,6 +33,7 @@ public abstract class AbstractTurretBlockEntity extends BlockEntity implements I
 
     private final EnergyStorage energyStorage;
     private int cooldown;
+    private TurretTier tier = TurretTier.BASIC;
     @Nullable
     private UUID ownerUUID;
 
@@ -88,11 +90,27 @@ public abstract class AbstractTurretBlockEntity extends BlockEntity implements I
     public void setSecurityMode(SecurityMode mode) {
     }
 
+    public TurretTier getTier() {
+        return tier;
+    }
+
+    public void setTier(TurretTier tier) {
+        this.tier = tier;
+        setChanged();
+    }
+
+    protected double getTierDamageMultiplier() {
+        return tier.damageMultiplier;
+    }
+
     protected boolean shouldAttackPlayer(ServerPlayer player) {
         if (!MekaArsenalConfig.TURRET_ATTACK_PLAYERS.get()) {
             return false;
         }
         if (player.isCreative() || player.isSpectator()) {
+            return false;
+        }
+        if (ModulePhotonCloak.isCloaked(player) && !tier.hasThermalSensor()) {
             return false;
         }
         return !ISecurityUtils.INSTANCE.canAccessObject(player, this);
@@ -107,11 +125,11 @@ public abstract class AbstractTurretBlockEntity extends BlockEntity implements I
             cooldown--;
             return;
         }
-        long cost = getEnergyCost();
+        long cost = Math.round(getEnergyCost() * tier.energyMultiplier);
         if (energyStorage.getEnergyStored() < cost) {
             return;
         }
-        double range = getRange();
+        double range = getRange() + tier.rangeBonus;
         BlockPos pos = getBlockPos();
         Vec3 center = Vec3.atCenterOf(pos);
         AABB box = new AABB(pos).inflate(range);
@@ -131,7 +149,7 @@ public abstract class AbstractTurretBlockEntity extends BlockEntity implements I
         }
         energyStorage.extractEnergy((int) cost, false);
         attack((ServerLevel) level, target);
-        cooldown = getCooldownTicks();
+        cooldown = (int) Math.max(1L, Math.round(getCooldownTicks() * tier.cooldownMultiplier));
         setChanged();
     }
 
@@ -145,6 +163,7 @@ public abstract class AbstractTurretBlockEntity extends BlockEntity implements I
         super.saveAdditional(tag, registries);
         tag.put("energy", energyStorage.serializeNBT(registries));
         tag.putInt("cooldown", cooldown);
+        tag.putString("tier", tier.name());
         if (ownerUUID != null) {
             tag.putUUID("owner", ownerUUID);
         }
@@ -157,6 +176,7 @@ public abstract class AbstractTurretBlockEntity extends BlockEntity implements I
             energyStorage.deserializeNBT(registries, tag.get("energy"));
         }
         cooldown = tag.getInt("cooldown");
+        tier = TurretTier.byName(tag.getString("tier"));
         ownerUUID = tag.hasUUID("owner") ? tag.getUUID("owner") : null;
     }
 }

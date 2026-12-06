@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": { "tag": "c:alloys/advanced" },
+    "B": { "item": "mekanism:hdpe_sheet" },
+    "C": { "tag": "c:ingots/copper" }
+  },
+  "pattern": [
+    "CAC",
+    "CBC",
+    "CAC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekaarsenal:turret_upgrade_advanced"
+  }
+}

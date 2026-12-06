@@ -82,4 +82,13 @@ public class MekaArsenalItems {
 
     public static final DeferredItem<GaussShotgunItem> GAUSS_SHOTGUN = ITEMS.register("gauss_shotgun",
           () -> new GaussShotgunItem(new Item.Properties().stacksTo(1)));
+
+    public static final DeferredItem<Item> TURRET_UPGRADE_ADVANCED = ITEMS.register("turret_upgrade_advanced",
+          () -> new Item(new Item.Properties()));
+
+    public static final DeferredItem<Item> TURRET_UPGRADE_ELITE = ITEMS.register("turret_upgrade_elite",
+          () -> new Item(new Item.Properties()));
+
+    public static final DeferredItem<Item> TURRET_UPGRADE_ATOMIC = ITEMS.register("turret_upgrade_atomic",
+          () -> new Item(new Item.Properties()));
 }

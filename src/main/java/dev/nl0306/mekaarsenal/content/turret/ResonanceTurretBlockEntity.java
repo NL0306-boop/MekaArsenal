@@ -44,7 +44,7 @@ public class ResonanceTurretBlockEntity extends AbstractTurretBlockEntity {
 
     @Override
     protected void attack(ServerLevel level, LivingEntity target) {
-        float damage = (float) (target.getMaxHealth() * MekaArsenalConfig.RESONANCE_TURRET_DAMAGE_PERCENT.get());
+        float damage = (float) (target.getMaxHealth() * MekaArsenalConfig.RESONANCE_TURRET_DAMAGE_PERCENT.get() * getTierDamageMultiplier());
         target.hurt(level.damageSources().source(MekaArsenalDamageTypes.RESONANCE.getKey()), damage);
         level.sendParticles(ParticleTypes.SONIC_BOOM, target.getX(), target.getY(0.9), target.getZ(), 1, 0, 0, 0, 0);
         level.sendParticles(ParticleTypes.ELECTRIC_SPARK, target.getX(), target.getY(0.5), target.getZ(), 10, 0.3, 0.5, 0.3, 0.05);

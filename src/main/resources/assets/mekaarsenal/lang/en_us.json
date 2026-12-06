@@ -80,5 +80,17 @@
   "description.mekaarsenal.gauss_shotgun": "A coilgun shotgun that fires 8 armor-ignoring pellets in a spread. Devastating up close, powered by FE; supports weapon modules at a Modification Station and chemical ammo via the Ammo Injector.",
   "death.attack.mekaarsenal.gauss": "%1$s was shredded by a Gauss Shotgun blast",
   "death.attack.mekaarsenal.gauss.player": "%1$s was shredded by %2$s's Gauss Shotgun",
-  "tooltip.mekaarsenal.railgun.charge": "Hold right-click: charged mega shot (up to x%s damage, %s extra targets)"
+  "tooltip.mekaarsenal.railgun.charge": "Hold right-click: charged mega shot (up to x%s damage, %s extra targets)",
+  "item.mekaarsenal.turret_upgrade_advanced": "Turret Upgrade: Advanced",
+  "item.mekaarsenal.turret_upgrade_elite": "Turret Upgrade: Elite",
+  "item.mekaarsenal.turret_upgrade_atomic": "Turret Upgrade: Atomic",
+  "description.mekaarsenal.turret_upgrade_advanced": "Right-click a turret to upgrade it to the Advanced tier: x2 damage, +8 range, faster fire, +50% energy use. Use on any MekaArsenal turret.",
+  "description.mekaarsenal.turret_upgrade_elite": "Right-click an Advanced turret to upgrade it to the Elite tier: x3 damage, +16 range, faster fire, x2 energy use. Elite and Atomic turrets have a THERMAL SENSOR and can see players using a Photon Cloak.",
+  "description.mekaarsenal.turret_upgrade_atomic": "Right-click an Elite turret to upgrade it to the Atomic tier: x5 damage, +24 range, fastest fire, x3 energy use. Has a thermal sensor that sees cloaked players.",
+  "tooltip.mekaarsenal.turret_upgrade.applied": "Turret upgraded to: %s",
+  "tooltip.mekaarsenal.turret_upgrade.wrong": "Wrong tier - upgrades must be applied in order",
+  "turret_tier.mekaarsenal.basic": "Basic",
+  "turret_tier.mekaarsenal.advanced": "Advanced",
+  "turret_tier.mekaarsenal.elite": "Elite",
+  "turret_tier.mekaarsenal.atomic": "Atomic"
 }

@@ -2,7 +2,12 @@ package dev.nl0306.mekaarsenal.content.turret;
 
 import com.mojang.serialization.MapCodec;
 import java.util.function.Supplier;
+import mekanism.api.security.ISecurityUtils;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -13,6 +18,8 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.Nullable;
 
 public class TurretBlock extends BaseEntityBlock {
@@ -40,6 +47,31 @@ public class TurretBlock extends BaseEntityBlock {
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return blockEntityType.get().create(pos, state);
+    }
+
+    @Override
+    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+          InteractionHand hand, BlockHitResult hit) {
+        TurretTier upgrade = TurretTier.forUpgradeItem(stack.getItem());
+        if (upgrade == null || !(level.getBlockEntity(pos) instanceof AbstractTurretBlockEntity turret)) {
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
+        if (level.isClientSide) {
+            return ItemInteractionResult.SUCCESS;
+        }
+        if (!ISecurityUtils.INSTANCE.canAccessObject(player, turret)) {
+            return ItemInteractionResult.FAIL;
+        }
+        if (upgrade.ordinal() != turret.getTier().ordinal() + 1) {
+            player.displayClientMessage(Component.translatable("tooltip.mekaarsenal.turret_upgrade.wrong"), true);
+            return ItemInteractionResult.FAIL;
+        }
+        turret.setTier(upgrade);
+        stack.shrink(1);
+        level.playSound(null, pos, SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 0.7F, 1.4F);
+        player.displayClientMessage(Component.translatable("tooltip.mekaarsenal.turret_upgrade.applied",
+              Component.translatable("turret_tier.mekaarsenal." + upgrade.name().toLowerCase())), true);
+        return ItemInteractionResult.CONSUME;
     }
 
     @Override

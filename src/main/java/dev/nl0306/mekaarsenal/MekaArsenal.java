@@ -81,6 +81,9 @@ public class MekaArsenal {
             event.accept(MekaArsenalItems.RAILGUN.get());
             event.accept(MekaArsenalItems.PLASMA_RIFLE.get());
             event.accept(MekaArsenalItems.GAUSS_SHOTGUN.get());
+            event.accept(MekaArsenalItems.TURRET_UPGRADE_ADVANCED.get());
+            event.accept(MekaArsenalItems.TURRET_UPGRADE_ELITE.get());
+            event.accept(MekaArsenalItems.TURRET_UPGRADE_ATOMIC.get());
         } else if (event.getTabKey() == CreativeModeTabs.COMBAT) {
             event.accept(MekaArsenalBlocks.LASER_TURRET_ITEM.get());
             event.accept(MekaArsenalBlocks.CHEMICAL_TURRET_ITEM.get());

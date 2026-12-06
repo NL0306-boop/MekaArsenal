@@ -47,7 +47,7 @@ public class ChemicalTurretBlockEntity extends AbstractTurretBlockEntity {
     @Override
     protected void attack(ServerLevel level, LivingEntity target) {
         DamageSource source = level.damageSources().magic();
-        target.hurt(source, MekaArsenalConfig.CHEMICAL_TURRET_DAMAGE.get().floatValue());
+        target.hurt(source, (float) (MekaArsenalConfig.CHEMICAL_TURRET_DAMAGE.get() * getTierDamageMultiplier()));
         target.addEffect(new MobEffectInstance(MobEffects.POISON, MekaArsenalConfig.CHEMICAL_TURRET_POISON_TICKS.get(),
               MekaArsenalConfig.CHEMICAL_TURRET_POISON_AMPLIFIER.get()));
         level.sendParticles(ParticleTypes.COMPOSTER, target.getX(), target.getY(0.6), target.getZ(), 12, 0.3, 0.4, 0.3, 0.0);

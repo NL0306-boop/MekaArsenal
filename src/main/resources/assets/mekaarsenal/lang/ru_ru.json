@@ -80,5 +80,17 @@
   "description.mekaarsenal.gauss_shotgun": "Пушка Гаусса, выпускающая 8 игнорирующих броню дробин веером. Разрушителен вблизи, питается FE; поддерживает модули на Станции модификаций и химические боеприпасы через Боевой инжектор.",
   "death.attack.mekaarsenal.gauss": "%1$s был расстрелян залпом Гаусс-дробовика",
   "death.attack.mekaarsenal.gauss.player": "%1$s был расстрелян залпом Гаусс-дробовика игрока %2$s",
-  "tooltip.mekaarsenal.railgun.charge": "Удерживайте ПКМ: заряженный мега-выстрел (до x%s урона, +%s целей)"
+  "tooltip.mekaarsenal.railgun.charge": "Удерживайте ПКМ: заряженный мега-выстрел (до x%s урона, +%s целей)",
+  "item.mekaarsenal.turret_upgrade_advanced": "Улучшение турели: Продвинутое",
+  "item.mekaarsenal.turret_upgrade_elite": "Улучшение турели: Элитное",
+  "item.mekaarsenal.turret_upgrade_atomic": "Улучшение турели: Атомное",
+  "description.mekaarsenal.turret_upgrade_advanced": "Кликните ПКМ по турели, чтобы улучшить её до уровня «Продвинутая»: урон x2, +8 к дальности, быстрее стрельба, +50% расход энергии. Подходит к любой турели MekaArsenal.",
+  "description.mekaarsenal.turret_upgrade_elite": "Кликните ПКМ по продвинутой турели, чтобы улучшить её до уровня «Элитная»: урон x3, +16 к дальности, быстрее стрельба, расход энергии x2. У элитных и атомных турелей есть ТЕПЛОВОЙ СЕНСОР - они видят игроков с Фотонным плащом.",
+  "description.mekaarsenal.turret_upgrade_atomic": "Кликните ПКМ по элитной турели, чтобы улучшить её до уровня «Атомная»: урон x5, +24 к дальности, самая быстрая стрельба, расход энергии x3. Тепловой сенсор видит невидимых игроков.",
+  "tooltip.mekaarsenal.turret_upgrade.applied": "Турель улучшена до: %s",
+  "tooltip.mekaarsenal.turret_upgrade.wrong": "Неверный уровень - улучшения ставятся по порядку",
+  "turret_tier.mekaarsenal.basic": "Базовая",
+  "turret_tier.mekaarsenal.advanced": "Продвинутая",
+  "turret_tier.mekaarsenal.elite": "Элитная",
+  "turret_tier.mekaarsenal.atomic": "Атомная"
 }

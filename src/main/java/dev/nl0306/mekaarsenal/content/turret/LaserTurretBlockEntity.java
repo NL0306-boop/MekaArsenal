@@ -45,7 +45,7 @@ public class LaserTurretBlockEntity extends AbstractTurretBlockEntity {
     @Override
     protected void attack(ServerLevel level, LivingEntity target) {
         DamageSource source = level.damageSources().magic();
-        target.hurt(source, MekaArsenalConfig.TURRET_DAMAGE.get().floatValue());
+        target.hurt(source, (float) (MekaArsenalConfig.TURRET_DAMAGE.get() * getTierDamageMultiplier()));
         level.sendParticles(ParticleTypes.ELECTRIC_SPARK, target.getX(), target.getY(0.6), target.getZ(), 15, 0.3, 0.4, 0.3, 0.05);
         level.sendParticles(ParticleTypes.GLOW, target.getX(), target.getY(0.6), target.getZ(), 3, 0.2, 0.3, 0.2, 0.0);
         level.playSound(null, getBlockPos(), SoundEvents.BEACON_POWER_SELECT, SoundSource.BLOCKS, 0.8F, 1.6F);
