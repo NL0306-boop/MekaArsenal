@@ -15,7 +15,7 @@ public class TurretHeadModel {
     private final ModelPart yaw;
 
     public TurretHeadModel() {
-        this.yaw = createLayer().bakeRoot();
+        this.yaw = createLayer().bakeRoot().getChild("yaw");
     }
 
     public static LayerDefinition createLayer() {
@@ -25,24 +25,27 @@ public class TurretHeadModel {
         PartDefinition metal = yawPart.addOrReplaceChild("metal", CubeListBuilder.create(), PartPose.ZERO);
         metal.addOrReplaceChild("shell", CubeListBuilder.create()
               .texOffs(0, 0)
-              .addBox(-3.0F, -3.0F, -3.0F, 6.0F, 4.0F, 6.0F), PartPose.ZERO);
+              .addBox(-4.0F, -2.0F, -4.0F, 8.0F, 4.0F, 8.0F), PartPose.ZERO);
         metal.addOrReplaceChild("top", CubeListBuilder.create()
-              .texOffs(0, 10)
-              .addBox(-2.0F, -4.0F, -2.0F, 4.0F, 1.0F, 4.0F), PartPose.ZERO);
+              .texOffs(0, 12)
+              .addBox(-2.5F, 2.0F, -2.5F, 5.0F, 1.0F, 5.0F), PartPose.ZERO);
         metal.addOrReplaceChild("barrel_left", CubeListBuilder.create()
-              .texOffs(16, 10)
-              .addBox(-1.6F, -2.1F, -7.6F, 1.1F, 1.1F, 4.6F), PartPose.ZERO);
+              .texOffs(0, 18)
+              .addBox(0.5F, -1.0F, -9.0F, 1.4F, 1.4F, 5.2F), PartPose.ZERO);
         metal.addOrReplaceChild("barrel_right", CubeListBuilder.create()
-              .texOffs(16, 16)
-              .addBox(0.5F, -2.1F, -7.6F, 1.1F, 1.1F, 4.6F), PartPose.ZERO);
+              .texOffs(14, 18)
+              .addBox(-1.9F, -1.0F, -9.0F, 1.4F, 1.4F, 5.2F), PartPose.ZERO);
+        metal.addOrReplaceChild("drum", CubeListBuilder.create()
+              .texOffs(20, 25)
+              .addBox(4.0F, -1.5F, -1.5F, 1.5F, 2.5F, 3.0F), PartPose.ZERO);
         yawPart.addOrReplaceChild("eye", CubeListBuilder.create()
-              .texOffs(0, 16)
-              .addBox(-1.5F, -1.2F, -3.6F, 3.0F, 1.5F, 0.8F), PartPose.ZERO);
+              .texOffs(0, 26)
+              .addBox(-1.75F, -1.2F, -4.8F, 3.5F, 2.0F, 0.8F), PartPose.ZERO);
         yawPart.addOrReplaceChild("accent", CubeListBuilder.create()
-              .texOffs(0, 22)
-              .addBox(-3.5F, -0.9F, -1.5F, 0.6F, 2.2F, 3.0F)
-              .texOffs(0, 22)
-              .addBox(2.9F, -0.9F, -1.5F, 0.6F, 2.2F, 3.0F), PartPose.ZERO);
+              .texOffs(10, 26)
+              .addBox(-4.6F, -1.2F, -1.8F, 0.6F, 2.4F, 3.6F)
+              .texOffs(10, 26)
+              .addBox(4.0F, -1.2F, -1.8F, 0.6F, 2.4F, 3.6F), PartPose.ZERO);
         return LayerDefinition.create(mesh, 32, 32);
     }
 

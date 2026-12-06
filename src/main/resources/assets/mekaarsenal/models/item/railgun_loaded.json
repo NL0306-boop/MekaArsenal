@@ -1,7 +1,7 @@
 {
   "textures": {
-    "0": "mekaarsenal:item/railgun",
-    "particle": "mekaarsenal:item/railgun"
+    "0": "mekaarsenal:item/railgun_model",
+    "particle": "mekaarsenal:item/railgun_model"
   },
   "elements": [
     {

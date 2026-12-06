@@ -1,7 +1,7 @@
 {
   "textures": {
-    "0": "mekaarsenal:item/gauss_shotgun",
-    "particle": "mekaarsenal:item/gauss_shotgun"
+    "0": "mekaarsenal:item/gauss_shotgun_model",
+    "particle": "mekaarsenal:item/gauss_shotgun_model"
   },
   "elements": [
     {
