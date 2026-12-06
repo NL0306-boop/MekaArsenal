@@ -126,6 +126,54 @@ public class MekaArsenalConfig {
           .comment("Cooldown (ticks) between Resonance Turret shots.")
           .defineInRange("resonanceTurret.cooldownTicks", 100, 1, Integer.MAX_VALUE);
 
+    public static final ModConfigSpec.DoubleValue RAILGUN_DAMAGE = BUILDER
+          .comment("Damage dealt by a Railgun shot (ignores armor).")
+          .defineInRange("railgun.damage", 25.0, 0.0, 10000.0);
+
+    public static final ModConfigSpec.LongValue RAILGUN_ENERGY_PER_SHOT = BUILDER
+          .comment("Energy (FE) consumed per Railgun shot.")
+          .defineInRange("railgun.energyPerShot", 40000L, 0L, Long.MAX_VALUE);
+
+    public static final ModConfigSpec.LongValue RAILGUN_CAPACITY = BUILDER
+          .comment("Internal energy (FE) capacity of the Railgun.")
+          .defineInRange("railgun.capacity", 2000000L, 0L, Long.MAX_VALUE);
+
+    public static final ModConfigSpec.IntValue RAILGUN_COOLDOWN_TICKS = BUILDER
+          .comment("Cooldown (ticks) between Railgun shots.")
+          .defineInRange("railgun.cooldownTicks", 30, 1, Integer.MAX_VALUE);
+
+    public static final ModConfigSpec.DoubleValue RAILGUN_RANGE = BUILDER
+          .comment("Maximum Railgun beam range.")
+          .defineInRange("railgun.range", 64.0, 8.0, 256.0);
+
+    public static final ModConfigSpec.IntValue RAILGUN_MAX_TARGETS = BUILDER
+          .comment("Maximum targets pierced by a single Railgun shot.")
+          .defineInRange("railgun.maxTargets", 3, 1, 32);
+
+    public static final ModConfigSpec.DoubleValue PLASMA_RIFLE_DAMAGE = BUILDER
+          .comment("Damage dealt by a Plasma Rifle shot.")
+          .defineInRange("plasmaRifle.damage", 9.0, 0.0, 10000.0);
+
+    public static final ModConfigSpec.LongValue PLASMA_RIFLE_ENERGY_PER_SHOT = BUILDER
+          .comment("Energy (FE) consumed per Plasma Rifle shot.")
+          .defineInRange("plasmaRifle.energyPerShot", 8000L, 0L, Long.MAX_VALUE);
+
+    public static final ModConfigSpec.LongValue PLASMA_RIFLE_CAPACITY = BUILDER
+          .comment("Internal energy (FE) capacity of the Plasma Rifle.")
+          .defineInRange("plasmaRifle.capacity", 1000000L, 0L, Long.MAX_VALUE);
+
+    public static final ModConfigSpec.IntValue PLASMA_RIFLE_COOLDOWN_TICKS = BUILDER
+          .comment("Cooldown (ticks) between Plasma Rifle shots.")
+          .defineInRange("plasmaRifle.cooldownTicks", 8, 1, Integer.MAX_VALUE);
+
+    public static final ModConfigSpec.DoubleValue PLASMA_RIFLE_RANGE = BUILDER
+          .comment("Maximum Plasma Rifle beam range.")
+          .defineInRange("plasmaRifle.range", 48.0, 8.0, 256.0);
+
+    public static final ModConfigSpec.IntValue PLASMA_RIFLE_FIRE_TICKS = BUILDER
+          .comment("Fire ticks applied to targets hit by the Plasma Rifle.")
+          .defineInRange("plasmaRifle.fireTicks", 60, 0, Integer.MAX_VALUE);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private MekaArsenalConfig() {

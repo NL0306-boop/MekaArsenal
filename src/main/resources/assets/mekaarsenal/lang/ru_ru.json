@@ -22,5 +22,11 @@
   "description.mekaarsenal.anchor_unit": "Приковывает вас к месту: всё отбрасывание, включая импульсные волны, блокируется, пока модуль тратит немного энергии.",
   "hud.module.mekaarsenal.anchor_unit": "Якорь: отбрасывание заблокировано",
   "block.mekaarsenal.chemical_turret": "Химическая турель",
-  "block.mekaarsenal.resonance_turret": "Резонансная турель"
+  "block.mekaarsenal.resonance_turret": "Резонансная турель",
+  "item.mekaarsenal.railgun": "Рельсотрон",
+  "item.mekaarsenal.plasma_rifle": "Плазменная винтовка",
+  "death.attack.mekaarsenal.railgun": "%1$s был пронзён Рельсотроном",
+  "death.attack.mekaarsenal.railgun.player": "%1$s был пронзён Рельсотроном игрока %2$s",
+  "death.attack.mekaarsenal.plasma": "%1$s был испарён Плазменной винтовкой",
+  "death.attack.mekaarsenal.plasma.player": "%1$s был испарён Плазменной винтовкой игрока %2$s"
 }

@@ -1,0 +1,144 @@
+package dev.nl0306.mekaarsenal.content.weapon;
+
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.energy.IEnergyStorage;
+
+public abstract class ItemEnergyWeapon extends Item {
+
+    private static final int BAR_COLOR = 0x00E5FF;
+
+    protected ItemEnergyWeapon(Properties properties) {
+        super(properties);
+    }
+
+    protected abstract long getEnergyCost();
+
+    protected abstract int getCooldownTicks();
+
+    protected abstract double getRange();
+
+    protected abstract double getDamage();
+
+    protected abstract int getMaxTargets();
+
+    protected abstract SoundEvent getFireSound();
+
+    protected abstract float getFirePitch();
+
+    protected abstract ParticleOptions getBeamParticle();
+
+    protected abstract double getBeamStep();
+
+    protected abstract void onHit(ServerLevel level, Player player, List<LivingEntity> targets, Vec3 end);
+
+    @Override
+    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+        ItemStack stack = player.getItemInHand(hand);
+        IEnergyStorage energy = stack.getCapability(Capabilities.EnergyStorage.ITEM);
+        long cost = getEnergyCost();
+        if (energy == null || energy.getEnergyStored() < cost) {
+            return InteractionResultHolder.fail(stack);
+        }
+        if (!level.isClientSide) {
+            Vec3 from = player.getEyePosition();
+            Vec3 direction = player.getViewVector(1.0F);
+            double range = getRange();
+            BlockHitResult blockHit = level.clip(new ClipContext(from, from.add(direction.scale(range)),
+                  ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, CollisionContext.empty()));
+            Vec3 end = blockHit.getType() == HitResult.Type.MISS ? from.add(direction.scale(range)) : blockHit.getLocation();
+            if (level instanceof ServerLevel serverLevel) {
+                spawnBeam(serverLevel, from, end, getBeamParticle(), getBeamStep());
+                onHit(serverLevel, player, collectTargets(serverLevel, player, from, end), end);
+                energy.extractEnergy((int) cost, false);
+                serverLevel.playSound(null, player.getX(), player.getY(), player.getZ(), getFireSound(),
+                      SoundSource.PLAYERS, 1.0F, getFirePitch());
+            }
+        }
+        player.getCooldowns().addCooldown(this, getCooldownTicks());
+        return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
+    }
+
+    protected List<LivingEntity> collectTargets(ServerLevel level, Player shooter, Vec3 from, Vec3 end) {
+        List<LivingEntity> targets = new ArrayList<>();
+        for (LivingEntity entity : level.getEntitiesOfClass(LivingEntity.class, new AABB(from, end).inflate(1.0),
+              e -> e != shooter && e.isAlive() && e.isPickable())) {
+            if (entity.getBoundingBox().clip(from, end).isPresent()) {
+                targets.add(entity);
+            }
+        }
+        targets.sort(Comparator.comparingDouble(e -> e.getBoundingBox().clip(from, end)
+              .map(v -> v.distanceToSqr(from)).orElse(Double.MAX_VALUE)));
+        int limit = getMaxTargets();
+        return targets.size() > limit ? targets.subList(0, limit) : targets;
+    }
+
+    protected static void spawnBeam(ServerLevel level, Vec3 from, Vec3 to, ParticleOptions particle, double step) {
+        Vec3 delta = to.subtract(from);
+        double length = delta.length();
+        if (length < 0.1) {
+            return;
+        }
+        Vec3 dir = delta.scale(1.0 / length);
+        int steps = (int) Math.ceil(length / step);
+        for (int i = 0; i <= steps; i++) {
+            Vec3 point = from.add(dir.scale(Math.min(i * step, length)));
+            level.sendParticles(particle, point.x, point.y, point.z, 1, 0.02, 0.02, 0.02, 0.0);
+        }
+    }
+
+    @Override
+    public boolean isBarVisible(ItemStack stack) {
+        return stack.getCount() == 1;
+    }
+
+    @Override
+    public int getBarWidth(ItemStack stack) {
+        IEnergyStorage energy = stack.getCapability(Capabilities.EnergyStorage.ITEM);
+        if (energy == null || energy.getMaxEnergyStored() == 0) {
+            return 0;
+        }
+        return Math.round(13.0F * energy.getEnergyStored() / (float) energy.getMaxEnergyStored());
+    }
+
+    @Override
+    public int getBarColor(ItemStack stack) {
+        return BAR_COLOR;
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+        IEnergyStorage energy = stack.getCapability(Capabilities.EnergyStorage.ITEM);
+        if (energy != null) {
+            tooltip.add(Component.literal(String.format("%,d / %,d FE", energy.getEnergyStored(), energy.getMaxEnergyStored()))
+                  .withStyle(ChatFormatting.AQUA));
+        }
+    }
+
+    @Override
+    public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
+        return slotChanged || oldStack.getItem() != newStack.getItem();
+    }
+}

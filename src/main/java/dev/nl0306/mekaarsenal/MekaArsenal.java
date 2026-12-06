@@ -2,6 +2,7 @@ package dev.nl0306.mekaarsenal;
 
 import com.mojang.logging.LogUtils;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalBlockEntities;
+import dev.nl0306.mekaarsenal.registries.MekaArsenalDataComponents;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalBlocks;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalDamageTypes;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalItems;
@@ -13,8 +14,12 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.capabilities.ICapabilityProvider;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.energy.ComponentEnergyStorage;
+import net.neoforged.neoforge.energy.IEnergyStorage;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import org.slf4j.Logger;
@@ -31,6 +36,7 @@ public class MekaArsenal {
         MekaArsenalBlocks.ITEMS.register(modEventBus);
         MekaArsenalBlockEntities.BLOCK_ENTITIES.register(modEventBus);
         MekaArsenalDamageTypes.DAMAGE_TYPES.register(modEventBus);
+        MekaArsenalDataComponents.DATA_COMPONENTS.register(modEventBus);
 
         modEventBus.addListener(this::addCreative);
         modEventBus.addListener(this::registerCapabilities);
@@ -51,10 +57,14 @@ public class MekaArsenal {
             event.accept(MekaArsenalBlocks.LASER_TURRET_ITEM.get());
             event.accept(MekaArsenalBlocks.CHEMICAL_TURRET_ITEM.get());
             event.accept(MekaArsenalBlocks.RESONANCE_TURRET_ITEM.get());
+            event.accept(MekaArsenalItems.RAILGUN.get());
+            event.accept(MekaArsenalItems.PLASMA_RIFLE.get());
         } else if (event.getTabKey() == CreativeModeTabs.COMBAT) {
             event.accept(MekaArsenalBlocks.LASER_TURRET_ITEM.get());
             event.accept(MekaArsenalBlocks.CHEMICAL_TURRET_ITEM.get());
             event.accept(MekaArsenalBlocks.RESONANCE_TURRET_ITEM.get());
+            event.accept(MekaArsenalItems.RAILGUN.get());
+            event.accept(MekaArsenalItems.PLASMA_RIFLE.get());
         }
     }
 
@@ -77,5 +87,13 @@ public class MekaArsenal {
               (be, side) -> be);
         event.registerBlockEntity(IBlockSecurityUtils.INSTANCE.ownerCapability(), MekaArsenalBlockEntities.RESONANCE_TURRET.get(),
               (be, side) -> be);
+        ICapabilityProvider<ItemStack, Void, IEnergyStorage> railgunEnergy =
+              (stack, side) -> new ComponentEnergyStorage(stack, MekaArsenalDataComponents.ENERGY.get(),
+                    (int) Math.min(Integer.MAX_VALUE, MekaArsenalConfig.RAILGUN_CAPACITY.get()));
+        ICapabilityProvider<ItemStack, Void, IEnergyStorage> plasmaRifleEnergy =
+              (stack, side) -> new ComponentEnergyStorage(stack, MekaArsenalDataComponents.ENERGY.get(),
+                    (int) Math.min(Integer.MAX_VALUE, MekaArsenalConfig.PLASMA_RIFLE_CAPACITY.get()));
+        event.registerItem(Capabilities.EnergyStorage.ITEM, railgunEnergy, MekaArsenalItems.RAILGUN.get());
+        event.registerItem(Capabilities.EnergyStorage.ITEM, plasmaRifleEnergy, MekaArsenalItems.PLASMA_RIFLE.get());
     }
 }

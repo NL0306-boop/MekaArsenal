@@ -22,5 +22,11 @@
   "description.mekaarsenal.anchor_unit": "Anchors you in place: all knockback, including impulse waves, is blocked while it drains a bit of energy.",
   "hud.module.mekaarsenal.anchor_unit": "Anchor: knockback blocked",
   "block.mekaarsenal.chemical_turret": "Chemical Turret",
-  "block.mekaarsenal.resonance_turret": "Resonance Turret"
+  "block.mekaarsenal.resonance_turret": "Resonance Turret",
+  "item.mekaarsenal.railgun": "Railgun",
+  "item.mekaarsenal.plasma_rifle": "Plasma Rifle",
+  "death.attack.mekaarsenal.railgun": "%1$s was skewered by a Railgun",
+  "death.attack.mekaarsenal.railgun.player": "%1$s was skewered by %2$s's Railgun",
+  "death.attack.mekaarsenal.plasma": "%1$s was vaporized by a Plasma Rifle",
+  "death.attack.mekaarsenal.plasma.player": "%1$s was vaporized by %2$s's Plasma Rifle"
 }

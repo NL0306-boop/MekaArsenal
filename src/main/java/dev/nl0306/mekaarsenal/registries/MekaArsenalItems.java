@@ -1,6 +1,8 @@
 package dev.nl0306.mekaarsenal.registries;
 
 import dev.nl0306.mekaarsenal.MekaArsenal;
+import dev.nl0306.mekaarsenal.content.weapon.PlasmaRifleItem;
+import dev.nl0306.mekaarsenal.content.weapon.RailgunItem;
 import mekanism.common.item.ItemModule;
 import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -27,4 +29,10 @@ public class MekaArsenalItems {
 
     public static final DeferredItem<ItemModule> MODULE_ANCHOR_UNIT = ITEMS.register("module_anchor_unit",
           () -> new ItemModule(() -> MekaArsenalModules.ANCHOR_UNIT, new Item.Properties()));
+
+    public static final DeferredItem<RailgunItem> RAILGUN = ITEMS.register("railgun",
+          () -> new RailgunItem(new Item.Properties().stacksTo(1)));
+
+    public static final DeferredItem<PlasmaRifleItem> PLASMA_RIFLE = ITEMS.register("plasma_rifle",
+          () -> new PlasmaRifleItem(new Item.Properties().stacksTo(1)));
 }

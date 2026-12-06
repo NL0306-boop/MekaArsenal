@@ -19,4 +19,10 @@ public class MekaArsenalDamageTypes {
 
     public static final DeferredHolder<DamageType, DamageType> ARC = DAMAGE_TYPES.register("arc",
           () -> new DamageType("mekaarsenal.arc", DamageScaling.NEVER, 0.1F));
+
+    public static final DeferredHolder<DamageType, DamageType> RAILGUN = DAMAGE_TYPES.register("railgun",
+          () -> new DamageType("mekaarsenal.railgun", DamageScaling.NEVER, 0.1F));
+
+    public static final DeferredHolder<DamageType, DamageType> PLASMA = DAMAGE_TYPES.register("plasma",
+          () -> new DamageType("mekaarsenal.plasma", DamageScaling.NEVER, 0.1F));
 }

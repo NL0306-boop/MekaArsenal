@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": {
+      "tag": "c:alloys/atomic"
+    },
+    "S": {
+      "tag": "c:ingots/steel"
+    },
+    "C": {
+      "item": "mekanism:steel_casing"
+    },
+    "T": {
+      "item": "mekanism:atomic_energy_tablet"
+    },
+    "R": {
+      "tag": "c:storage_blocks/redstone"
+    }
+  },
+  "pattern": [
+    "ASA",
+    "SCT",
+    "RTR"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekaarsenal:railgun"
+  }
+}
