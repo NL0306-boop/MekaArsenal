@@ -74,6 +74,10 @@ public class MekaArsenalConfig {
           .comment("Cooldown (ticks) between Laser Turret shots.")
           .defineInRange("turret.cooldownTicks", 20, 1, Integer.MAX_VALUE);
 
+    public static final ModConfigSpec.BooleanValue TURRET_ATTACK_PLAYERS = BUILDER
+          .comment("Whether turrets may also target players (respects Mekanism Security Desk of the owner).")
+          .define("turret.attackPlayers", true);
+
     public static final ModConfigSpec.DoubleValue CHEMICAL_TURRET_RANGE = BUILDER
           .comment("Target search range of the Chemical Turret.")
           .defineInRange("chemicalTurret.range", 12.0, 2.0, 64.0);

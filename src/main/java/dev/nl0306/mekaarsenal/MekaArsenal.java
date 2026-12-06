@@ -6,6 +6,7 @@ import dev.nl0306.mekaarsenal.registries.MekaArsenalBlocks;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalDamageTypes;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalItems;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalModules;
+import mekanism.api.security.IBlockSecurityUtils;
 import mekanism.common.registries.MekanismCreativeTabs;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.neoforged.bus.api.IEventBus;
@@ -64,5 +65,17 @@ public class MekaArsenal {
               (be, side) -> be.getEnergyStorage());
         event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, MekaArsenalBlockEntities.RESONANCE_TURRET.get(),
               (be, side) -> be.getEnergyStorage());
+        event.registerBlockEntity(IBlockSecurityUtils.INSTANCE.securityCapability(), MekaArsenalBlockEntities.LASER_TURRET.get(),
+              (be, side) -> be);
+        event.registerBlockEntity(IBlockSecurityUtils.INSTANCE.ownerCapability(), MekaArsenalBlockEntities.LASER_TURRET.get(),
+              (be, side) -> be);
+        event.registerBlockEntity(IBlockSecurityUtils.INSTANCE.securityCapability(), MekaArsenalBlockEntities.CHEMICAL_TURRET.get(),
+              (be, side) -> be);
+        event.registerBlockEntity(IBlockSecurityUtils.INSTANCE.ownerCapability(), MekaArsenalBlockEntities.CHEMICAL_TURRET.get(),
+              (be, side) -> be);
+        event.registerBlockEntity(IBlockSecurityUtils.INSTANCE.securityCapability(), MekaArsenalBlockEntities.RESONANCE_TURRET.get(),
+              (be, side) -> be);
+        event.registerBlockEntity(IBlockSecurityUtils.INSTANCE.ownerCapability(), MekaArsenalBlockEntities.RESONANCE_TURRET.get(),
+              (be, side) -> be);
     }
 }

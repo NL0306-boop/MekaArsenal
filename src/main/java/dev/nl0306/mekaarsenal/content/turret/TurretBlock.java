@@ -3,6 +3,9 @@ package dev.nl0306.mekaarsenal.content.turret;
 import com.mojang.serialization.MapCodec;
 import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.RenderShape;
@@ -37,6 +40,14 @@ public class TurretBlock extends BaseEntityBlock {
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return blockEntityType.get().create(pos, state);
+    }
+
+    @Override
+    public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
+        if (!level.isClientSide && placer instanceof Player player
+              && level.getBlockEntity(pos) instanceof AbstractTurretBlockEntity turret) {
+            turret.setOwnerUUID(player.getUUID());
+        }
     }
 
     @Nullable
