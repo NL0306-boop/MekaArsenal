@@ -48,11 +48,13 @@ public class TurretDroneEntity extends PathfinderMob {
         super(type, level);
         this.moveControl = new FlyingMoveControl(this, 20, true);
         this.setNoGravity(true);
+        this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(MekaArsenalConfig.DRONE_HEALTH.get());
+        this.setHealth(this.getMaxHealth());
     }
 
     public static AttributeSupplier.Builder createAttributes() {
         return PathfinderMob.createMobAttributes()
-              .add(Attributes.MAX_HEALTH, MekaArsenalConfig.DRONE_HEALTH.get())
+              .add(Attributes.MAX_HEALTH, 20.0)
               .add(Attributes.FLYING_SPEED, 0.6)
               .add(Attributes.MOVEMENT_SPEED, 0.3);
     }
