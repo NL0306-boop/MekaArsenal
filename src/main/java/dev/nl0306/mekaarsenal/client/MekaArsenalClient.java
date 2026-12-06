@@ -5,6 +5,7 @@ import dev.nl0306.mekaarsenal.content.weapon.ItemEnergyWeapon;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalBlockEntities;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalEntities;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalItems;
+import dev.nl0306.mekaarsenal.registries.MekaArsenalMenus;
 import mekanism.api.chemical.ChemicalStack;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
@@ -19,6 +20,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.settings.KeyConflictContext;
 import org.lwjgl.glfw.GLFW;
 
@@ -33,6 +35,11 @@ public class MekaArsenalClient {
     @SubscribeEvent
     public static void onRegisterKeys(RegisterKeyMappingsEvent event) {
         event.register(AIM_KEY);
+    }
+
+    @SubscribeEvent
+    public static void onRegisterMenuScreens(RegisterMenuScreensEvent event) {
+        event.register(MekaArsenalMenus.TURRET.get(), TurretScreen::new);
     }
 
     @SubscribeEvent

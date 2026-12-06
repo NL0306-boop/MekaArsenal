@@ -106,5 +106,14 @@
   "keycategory.mekaarsenal": "MekaArsenal",
   "key.mekaarsenal.aim": "Aim (hold, with weapon)",
   "hud.mekaarsenal.weapon.scope": "OPTICAL LOCK",
-  "tooltip.mekaarsenal.weapon.aim_hint": "Hold Z to aim down sights"
+  "tooltip.mekaarsenal.weapon.aim_hint": "Hold Z to aim down sights",
+  "gui.mekaarsenal.turret.tier": "Tier",
+  "gui.mekaarsenal.turret.range": "Range",
+  "gui.mekaarsenal.turret.damage": "Damage",
+  "gui.mekaarsenal.turret.cost": "Per shot",
+  "gui.mekaarsenal.turret.energy": "Energy",
+  "gui.mekaarsenal.turret.status": "Status",
+  "gui.mekaarsenal.turret.blocks": "blocks",
+  "gui.mekaarsenal.turret.status.scanning": "SCANNING",
+  "gui.mekaarsenal.turret.status.no_power": "NO POWER"
 }

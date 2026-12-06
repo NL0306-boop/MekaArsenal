@@ -106,5 +106,14 @@
   "keycategory.mekaarsenal": "MekaArsenal",
   "key.mekaarsenal.aim": "Прицеливание (удерживать, с оружием)",
   "hud.mekaarsenal.weapon.scope": "ОПТИЧЕСКИЙ ЗАХВАТ",
-  "tooltip.mekaarsenal.weapon.aim_hint": "Удерживайте Z — прицеливание через оптику"
+  "tooltip.mekaarsenal.weapon.aim_hint": "Удерживайте Z — прицеливание через оптику",
+  "gui.mekaarsenal.turret.tier": "Уровень",
+  "gui.mekaarsenal.turret.range": "Дальность",
+  "gui.mekaarsenal.turret.damage": "Урон",
+  "gui.mekaarsenal.turret.cost": "За выстрел",
+  "gui.mekaarsenal.turret.energy": "Энергия",
+  "gui.mekaarsenal.turret.status": "Статус",
+  "gui.mekaarsenal.turret.blocks": "блоков",
+  "gui.mekaarsenal.turret.status.scanning": "СКАНЕР АКТИВЕН",
+  "gui.mekaarsenal.turret.status.no_power": "НЕТ ПИТАНИЯ"
 }

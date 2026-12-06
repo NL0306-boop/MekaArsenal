@@ -3,6 +3,7 @@ package dev.nl0306.mekaarsenal.content.turret;
 import dev.nl0306.mekaarsenal.MekaArsenalConfig;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalBlockEntities;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -42,6 +43,16 @@ public class ChemicalTurretBlockEntity extends AbstractTurretBlockEntity {
     @Override
     protected double getRange() {
         return MekaArsenalConfig.CHEMICAL_TURRET_RANGE.get();
+    }
+
+    @Override
+    protected double getDamagePerShot() {
+        return MekaArsenalConfig.CHEMICAL_TURRET_DAMAGE.get();
+    }
+
+    @Override
+    protected ParticleOptions getTracerParticle() {
+        return ParticleTypes.CLOUD;
     }
 
     @Override

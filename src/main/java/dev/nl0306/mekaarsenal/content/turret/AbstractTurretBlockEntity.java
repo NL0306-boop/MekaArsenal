@@ -4,6 +4,8 @@ import com.mojang.authlib.GameProfile;
 import dev.nl0306.mekaarsenal.MekaArsenalConfig;
 import dev.nl0306.mekaarsenal.content.ModulePhotonCloak;
 import java.util.UUID;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.world.inventory.ContainerData;
 import mekanism.api.security.ISecurityObject;
 import mekanism.api.security.ISecurityUtils;
 import mekanism.api.security.SecurityMode;
@@ -54,7 +56,58 @@ public abstract class AbstractTurretBlockEntity extends BlockEntity implements I
 
     protected abstract double getRange();
 
+    protected abstract double getDamagePerShot();
+
+    protected abstract ParticleOptions getTracerParticle();
+
     protected abstract void attack(ServerLevel level, LivingEntity target);
+
+    public long getCapacityValue() {
+        return getCapacity();
+    }
+
+    public long getEnergyCostValue() {
+        return Math.round(getEnergyCost() * tier.energyMultiplier);
+    }
+
+    public double getRangeValue() {
+        return getRange() + tier.rangeBonus;
+    }
+
+    public double getDamageValue() {
+        return getDamagePerShot() * getTierDamageMultiplier();
+    }
+
+    public boolean isActive() {
+        return energyStorage.getEnergyStored() >= getEnergyCostValue();
+    }
+
+    public ContainerData createData() {
+        return new ContainerData() {
+            @Override
+            public int get(int index) {
+                return switch (index) {
+                    case 0 -> (int) Math.min(Integer.MAX_VALUE, energyStorage.getEnergyStored());
+                    case 1 -> (int) Math.min(Integer.MAX_VALUE, getCapacityValue());
+                    case 2 -> tier.ordinal();
+                    case 3 -> (int) Math.round(getRangeValue() * 10.0);
+                    case 4 -> (int) Math.round(getDamageValue() * 10.0);
+                    case 5 -> (int) Math.min(Integer.MAX_VALUE, getEnergyCostValue());
+                    case 6 -> isActive() ? 1 : 0;
+                    default -> 0;
+                };
+            }
+
+            @Override
+            public void set(int index, int value) {
+            }
+
+            @Override
+            public int getCount() {
+                return 7;
+            }
+        };
+    }
 
     @Override
     @Nullable
@@ -149,8 +202,24 @@ public abstract class AbstractTurretBlockEntity extends BlockEntity implements I
         }
         energyStorage.extractEnergy((int) cost, false);
         attack((ServerLevel) level, target);
+        Vec3 muzzle = center.add(0.0, 0.45, 0.0);
+        spawnTracer((ServerLevel) level, muzzle, target.getEyePosition(), getTracerParticle());
         cooldown = (int) Math.max(1L, Math.round(getCooldownTicks() * tier.cooldownMultiplier));
         setChanged();
+    }
+
+    private static void spawnTracer(ServerLevel level, Vec3 from, Vec3 to, ParticleOptions particle) {
+        Vec3 delta = to.subtract(from);
+        double length = delta.length();
+        if (length < 0.1) {
+            return;
+        }
+        Vec3 dir = delta.scale(1.0 / length);
+        int steps = (int) Math.ceil(length / 0.45);
+        for (int i = 0; i <= steps; i++) {
+            Vec3 point = from.add(dir.scale(Math.min(i * 0.45, length)));
+            level.sendParticles(particle, point.x, point.y, point.z, 1, 0.02, 0.02, 0.02, 0.0);
+        }
     }
 
     private static boolean hasLineOfSight(Level level, Vec3 from, Vec3 to) {

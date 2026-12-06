@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import dev.nl0306.mekaarsenal.MekaArsenal;
 import dev.nl0306.mekaarsenal.content.ModulePhotonCloak;
 import dev.nl0306.mekaarsenal.content.weapon.ItemEnergyWeapon;
+import dev.nl0306.mekaarsenal.content.weapon.GaussShotgunItem;
 import dev.nl0306.mekaarsenal.content.weapon.PlasmaRifleItem;
 import dev.nl0306.mekaarsenal.content.weapon.RailgunItem;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalModules;
@@ -86,6 +87,9 @@ public class MekaArsenalClientEvents {
         } else if (held instanceof PlasmaRifleItem) {
             frame = 0xFF00E5FF;
             divisor = 6;
+        } else if (held instanceof GaussShotgunItem) {
+            frame = 0xFFFFA63E;
+            divisor = 4;
         } else {
             return;
         }
@@ -98,19 +102,77 @@ public class MekaArsenalClientEvents {
         int cx = w / 2;
         int cy = h / 2;
         int r = Math.min(w, h) / divisor;
-        gfx.fill(0, 0, w, cy - r, 0xE6000000);
-        gfx.fill(0, cy + r, w, h, 0xE6000000);
-        gfx.fill(0, cy - r, cx - r, cy + r, 0xE6000000);
-        gfx.fill(cx + r, cy - r, w, cy + r, 0xE6000000);
-        gfx.fill(cx - r, cy - r, cx + r, cy - r + 1, frame);
-        gfx.fill(cx - r, cy + r - 1, cx + r, cy + r, frame);
-        gfx.fill(cx - r, cy - r, cx - r + 1, cy + r, frame);
-        gfx.fill(cx + r - 1, cy - r, cx + r, cy + r, frame);
-        int grid = frame & 0x80FFFFFF;
-        gfx.fill(cx - r, cy, cx + r, cy + 1, grid);
-        gfx.fill(cx, cy - r, cx + 1, cy + r, grid);
+
+        int outer = r + 2;
+        int step = Math.max(2, r / 40);
+        for (int y = -outer; y <= outer; y += step) {
+            int span = (int) Math.sqrt((double) outer * outer - (double) y * y);
+            gfx.fill(cx - span, cy + y, cx + span, cy + y + step, 0xE9000000);
+        }
+
+        int dim = (frame & 0x00FFFFFF) | 0x70000000;
+        int bright = (frame & 0x00FFFFFF) | 0xE6000000;
+        drawRing(gfx, cx, cy, r, dim);
+        drawRing(gfx, cx, cy, r - 2, dim);
+        for (int a = 0; a < 360; a += 30) {
+            int tx = cx + (int) (Math.cos(Math.toRadians(a)) * (r - 2));
+            int ty = cy + (int) (Math.sin(Math.toRadians(a)) * (r - 2));
+            gfx.fill(tx - 1, ty - 1, tx + 1, ty + 1, bright);
+        }
+
+        float sweep = (System.currentTimeMillis() % 1800L) / 1800.0F * (float) (Math.PI * 2);
+        int sweepColor = (frame & 0x00FFFFFF) | 0xB0000000;
+        for (int i = 4; i < r; i += 3) {
+            int sx = cx + (int) (Math.cos(sweep) * i);
+            int sy = cy + (int) (Math.sin(sweep) * i);
+            gfx.fill(sx, sy, sx + 2, sy + 2, sweepColor);
+        }
+
+        int tick = 5;
+        gfx.fill(cx - tick, cy - 1, cx - 2, cy + 1, bright);
+        gfx.fill(cx + 3, cy - 1, cx + tick, cy + 1, bright);
+        gfx.fill(cx - 1, cy - tick, cx + 1, cy - 2, bright);
+        gfx.fill(cx - 1, cy + 3, cx + 1, cy + tick, bright);
+        gfx.fill(cx - 1, cy - 1, cx + 1, cy + 1, bright);
+
+        int boxY = cy + r - 14;
+        gfx.fill(cx - 52, boxY, cx + 52, boxY + 12, 0x66000000);
+        net.minecraft.world.item.ItemStack weapon = player.getMainHandItem();
+        IEnergyStorage energy = weapon.getCapability(Capabilities.EnergyStorage.ITEM);
+        String energyText = energy != null ? String.format("%,d FE", energy.getEnergyStored()) : "--";
+        Component left = Component.literal(energyText);
+        gfx.drawString(mc.font, left, cx - 48, boxY + 3, 0xFF00E5FF, false);
+        ChemicalStack loaded = ItemEnergyWeapon.getLoadedChemical(weapon);
+        if (!loaded.isEmpty() && loaded.getAmount() > 0) {
+            String chem = String.format("%,d mB", loaded.getAmount());
+            gfx.drawString(mc.font, chem, cx + 52 - mc.font.width(chem), boxY + 3, 0xFF000000 | loaded.getChemical().getTint(), false);
+        }
+
         Component label = Component.translatable("hud.mekaarsenal.weapon.scope");
-        gfx.drawString(mc.font, label, cx - mc.font.width(label) / 2, cy + r + 4, frame);
+        gfx.drawString(mc.font, label, cx - mc.font.width(label) / 2, cy + r + 6, dim);
+    }
+
+    private static void drawRing(GuiGraphics gfx, int cx, int cy, int radius, int color) {
+        int x = radius;
+        int y = 0;
+        int err = 1 - radius;
+        while (x >= y) {
+            gfx.fill(cx + x, cy + y, cx + x + 1, cy + y + 1, color);
+            gfx.fill(cx + y, cy + x, cx + y + 1, cy + x + 1, color);
+            gfx.fill(cx - y, cy + x, cx - y + 1, cy + x + 1, color);
+            gfx.fill(cx - x, cy + y, cx - x + 1, cy + y + 1, color);
+            gfx.fill(cx - x, cy - y, cx - x + 1, cy - y + 1, color);
+            gfx.fill(cx - y, cy - x, cx - y + 1, cy - x + 1, color);
+            gfx.fill(cx + y, cy - x, cx + y + 1, cy - x + 1, color);
+            gfx.fill(cx + x, cy - y, cx + x + 1, cy - y + 1, color);
+            y++;
+            if (err < 0) {
+                err += 2 * y + 1;
+            } else {
+                x--;
+                err += 2 * (y - x) + 1;
+            }
+        }
     }
 
     @SubscribeEvent

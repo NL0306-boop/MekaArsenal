@@ -11,6 +11,7 @@ import dev.nl0306.mekaarsenal.registries.MekaArsenalDamageTypes;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalEntities;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalItems;
+import dev.nl0306.mekaarsenal.registries.MekaArsenalMenus;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalModules;
 import mekanism.api.security.IBlockSecurityUtils;
 import mekanism.common.registries.MekanismCreativeTabs;
@@ -45,6 +46,7 @@ public class MekaArsenal {
         MekaArsenalBlocks.BLOCKS.register(modEventBus);
         MekaArsenalBlocks.ITEMS.register(modEventBus);
         MekaArsenalBlockEntities.BLOCK_ENTITIES.register(modEventBus);
+        MekaArsenalMenus.MENUS.register(modEventBus);
         MekaArsenalEntities.ENTITY_TYPES.register(modEventBus);
         MekaArsenalDamageTypes.DAMAGE_TYPES.register(modEventBus);
         MekaArsenalDataComponents.DATA_COMPONENTS.register(modEventBus);

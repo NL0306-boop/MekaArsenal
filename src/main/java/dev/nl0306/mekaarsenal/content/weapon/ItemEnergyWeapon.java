@@ -14,6 +14,7 @@ import mekanism.api.chemical.ChemicalStack;
 import mekanism.api.gear.ModuleData;
 import mekanism.common.lib.radiation.RadiationManager;
 import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
@@ -113,13 +114,19 @@ public abstract class ItemEnergyWeapon extends Item {
         AmmoCanisterItem.Type ammo = consumeAmmo(stack, player);
         spawnBeam(level, from, end, getBeamParticle(), getBeamStep());
         Vec3 muzzle = from.add(direction.scale(1.1));
-        level.sendParticles(getBeamParticle(), muzzle.x, muzzle.y, muzzle.z, 10, 0.06, 0.06, 0.06, 0.08);
+        level.sendParticles(ParticleTypes.FLASH, muzzle.x, muzzle.y, muzzle.z, 1, 0.0, 0.0, 0.0, 0.0);
+        level.sendParticles(getBeamParticle(), muzzle.x, muzzle.y, muzzle.z, 14, 0.08, 0.08, 0.08, 0.12);
+        level.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, muzzle.x, muzzle.y, muzzle.z, 2, 0.05, 0.05, 0.05, 0.01);
+        level.sendParticles(ParticleTypes.CRIT, muzzle.x, muzzle.y, muzzle.z, 6, 0.15, 0.15, 0.15, 0.2);
         onHit(level, player, stack, collectTargets(level, player, from, end, extraTargets), end, ammo, damageMult);
         IEnergyStorage energy = stack.getCapability(Capabilities.EnergyStorage.ITEM);
         if (energy != null) {
             energy.extractEnergy((int) Math.min(Integer.MAX_VALUE, getEnergyCost() * costMult), false);
         }
         level.playSound(null, player.getX(), player.getY(), player.getZ(), getFireSound(), SoundSource.PLAYERS, 1.0F, getFirePitch());
+        level.playSound(null, player.getX(), player.getY(), player.getZ(), getFireSound(), SoundSource.PLAYERS, 0.4F, getFirePitch() * 0.55F);
+        player.push(-direction.x * 0.12, 0.06, -direction.z * 0.12);
+        player.hurtMarked = true;
     }
 
     public static ChemicalStack getLoadedChemical(ItemStack stack) {

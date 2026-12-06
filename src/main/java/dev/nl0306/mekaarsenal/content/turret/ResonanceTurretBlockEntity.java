@@ -4,6 +4,7 @@ import dev.nl0306.mekaarsenal.MekaArsenalConfig;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalBlockEntities;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalDamageTypes;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -40,6 +41,16 @@ public class ResonanceTurretBlockEntity extends AbstractTurretBlockEntity {
     @Override
     protected double getRange() {
         return MekaArsenalConfig.RESONANCE_TURRET_RANGE.get();
+    }
+
+    @Override
+    protected double getDamagePerShot() {
+        return MekaArsenalConfig.RESONANCE_TURRET_DAMAGE_PERCENT.get() * 100.0;
+    }
+
+    @Override
+    protected ParticleOptions getTracerParticle() {
+        return ParticleTypes.PORTAL;
     }
 
     @Override

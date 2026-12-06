@@ -50,8 +50,8 @@ public class TurretHeadModel {
     }
 
     public void setupAnim(float ageInTicks) {
-        yaw.yRot = Mth.sin(ageInTicks * 0.03F) * 1.35F;
-        yaw.xRot = Mth.sin(ageInTicks * 0.017F) * 0.10F;
+        yaw.yRot = Mth.sin(ageInTicks * 0.05F) * 1.5F;
+        yaw.xRot = Mth.sin(ageInTicks * 0.021F) * 0.14F;
     }
 
     public void render(PoseStack poseStack, VertexConsumer buffer, int packedLight, int packedOverlay, int accentColor) {

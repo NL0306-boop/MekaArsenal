@@ -3,11 +3,14 @@ package dev.nl0306.mekaarsenal.content.turret;
 import com.mojang.serialization.MapCodec;
 import java.util.function.Supplier;
 import mekanism.api.security.ISecurityUtils;
+import dev.nl0306.mekaarsenal.registries.MekaArsenalMenus;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -72,6 +75,23 @@ public class TurretBlock extends BaseEntityBlock {
         player.displayClientMessage(Component.translatable("tooltip.mekaarsenal.turret_upgrade.applied",
               Component.translatable("turret_tier.mekaarsenal." + upgrade.name().toLowerCase())), true);
         return ItemInteractionResult.CONSUME;
+    }
+
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (!(level.getBlockEntity(pos) instanceof AbstractTurretBlockEntity turret)) {
+            return super.useWithoutItem(state, level, pos, player, hit);
+        }
+        if (level.isClientSide) {
+            return InteractionResult.sidedSuccess(true);
+        }
+        if (!ISecurityUtils.INSTANCE.canAccessObject(player, turret)) {
+            return InteractionResult.FAIL;
+        }
+        player.openMenu(new SimpleMenuProvider(
+              (id, inventory, p) -> new TurretMenu(id, inventory, pos),
+              state.getBlock().getName()), pos);
+        return InteractionResult.CONSUME;
     }
 
     @Override

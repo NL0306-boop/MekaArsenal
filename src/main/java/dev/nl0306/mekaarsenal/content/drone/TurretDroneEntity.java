@@ -167,16 +167,18 @@ public class TurretDroneEntity extends PathfinderMob {
 
     @Override
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
-        if (!level().isClientSide && player.isShiftKeyDown() && player.getUUID().equals(ownerUUID)) {
-            ItemStack stack = new ItemStack(MekaArsenalItems.TURRET_DRONE_ITEM.get());
-            stack.set(MekaArsenalDataComponents.ENERGY.get(), energyStorage.getEnergyStored());
-            if (!player.getInventory().add(stack)) {
-                player.drop(stack, false);
+        if (player.isShiftKeyDown() && player.getUUID().equals(ownerUUID)) {
+            if (!level().isClientSide) {
+                ItemStack stack = new ItemStack(MekaArsenalItems.TURRET_DRONE_ITEM.get());
+                stack.set(MekaArsenalDataComponents.ENERGY.get(), energyStorage.getEnergyStored());
+                if (!player.getInventory().add(stack)) {
+                    player.drop(stack, false);
+                }
+                this.discard();
             }
-            this.discard();
-            return InteractionResult.SUCCESS;
+            return InteractionResult.sidedSuccess(level().isClientSide);
         }
-        return super.interact(player, hand);
+        return InteractionResult.PASS;
     }
 
     @Override

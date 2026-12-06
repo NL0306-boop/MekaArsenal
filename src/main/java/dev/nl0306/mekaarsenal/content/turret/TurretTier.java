@@ -25,6 +25,11 @@ public enum TurretTier {
         return ordinal() >= ELITE.ordinal();
     }
 
+    public static TurretTier byOrdinal(int ordinal) {
+        TurretTier[] values = values();
+        return ordinal >= 0 && ordinal < values.length ? values[ordinal] : BASIC;
+    }
+
     public static TurretTier byName(String name) {
         for (TurretTier tier : values()) {
             if (tier.name().equalsIgnoreCase(name)) {
