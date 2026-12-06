@@ -21,4 +21,10 @@ public class MekaArsenalDataComponents {
                 .persistent(Codec.INT)
                 .networkSynchronized(ByteBufCodecs.VAR_INT)
                 .build());
+
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> DOSES =
+          DATA_COMPONENTS.register("doses", () -> DataComponentType.<Integer>builder()
+                .persistent(Codec.INT)
+                .networkSynchronized(ByteBufCodecs.VAR_INT)
+                .build());
 }

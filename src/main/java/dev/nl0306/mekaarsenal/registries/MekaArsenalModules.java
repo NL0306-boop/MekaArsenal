@@ -7,6 +7,7 @@ import dev.nl0306.mekaarsenal.content.ModuleAnchorUnit;
 import dev.nl0306.mekaarsenal.content.ModuleBarrierUnit;
 import dev.nl0306.mekaarsenal.content.ModuleEnergyCellUnit;
 import dev.nl0306.mekaarsenal.content.ModuleImpulseUnit;
+import dev.nl0306.mekaarsenal.content.ModulePoloniumInjector;
 import dev.nl0306.mekaarsenal.content.ModuleResonanceUnit;
 import mekanism.api.MekanismAPI;
 import mekanism.api.gear.ModuleData;
@@ -75,5 +76,11 @@ public class MekaArsenalModules {
           MODULES.register("amplifier_unit", () -> new ModuleData<>(
                 ModuleDataBuilder.custom(ModuleAmplifierUnit::new, (Holder<Item>) MekaArsenalItems.MODULE_AMPLIFIER_UNIT)
                       .maxStackSize(4)
+          ));
+
+    public static final DeferredHolder<ModuleData<?>, ModuleData<ModulePoloniumInjector>> POLONIUM_INJECTOR =
+          MODULES.register("polonium_injector", () -> new ModuleData<>(
+                ModuleDataBuilder.custom(ModulePoloniumInjector::new, (Holder<Item>) MekaArsenalItems.MODULE_POLONIUM_INJECTOR)
+                      .maxStackSize(1)
           ));
 }

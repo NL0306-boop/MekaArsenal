@@ -3,6 +3,7 @@ package dev.nl0306.mekaarsenal.content.weapon;
 import dev.nl0306.mekaarsenal.MekaArsenalConfig;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalDamageTypes;
 import java.util.List;
+import mekanism.common.lib.radiation.RadiationManager;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -70,7 +71,8 @@ public class PlasmaRifleItem extends ItemEnergyWeapon {
     }
 
     @Override
-    protected void onHit(ServerLevel level, Player player, ItemStack stack, List<LivingEntity> targets, Vec3 end) {
+    protected void onHit(ServerLevel level, Player player, ItemStack stack, List<LivingEntity> targets, Vec3 end,
+          boolean irradiating) {
         level.sendParticles(ParticleTypes.LAVA, end.x, end.y, end.z, 4, 0.1, 0.1, 0.1, 0.0);
         if (targets.isEmpty()) {
             return;
@@ -79,6 +81,9 @@ public class PlasmaRifleItem extends ItemEnergyWeapon {
         if (target.hurt(player.damageSources().source(MekaArsenalDamageTypes.PLASMA.getKey(), player),
               (float) (getDamage() * getDamageMultiplier(stack)))) {
             target.igniteForTicks(MekaArsenalConfig.PLASMA_RIFLE_FIRE_TICKS.get());
+        }
+        if (irradiating) {
+            RadiationManager.get().radiate(target, MekaArsenalConfig.POLONIUM_RADIATION_DOSE.get());
         }
     }
 }

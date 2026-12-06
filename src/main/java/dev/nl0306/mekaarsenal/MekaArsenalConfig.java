@@ -182,6 +182,10 @@ public class MekaArsenalConfig {
           .comment("Damage increase (fraction, 0.25 = +25%) per installed Attack Amplifier Unit.")
           .defineInRange("amplifierUnit.damagePercent", 0.25, 0.0, 10.0);
 
+    public static final ModConfigSpec.DoubleValue POLONIUM_RADIATION_DOSE = BUILDER
+          .comment("Radiation dose (Sv) applied to each target hit by a shot that consumed a Polonium Canister dose.")
+          .defineInRange("poloniumInjector.radiationDose", 0.05, 0.0, 1000.0);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private MekaArsenalConfig() {

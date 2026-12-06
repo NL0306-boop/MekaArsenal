@@ -2,6 +2,7 @@ package dev.nl0306.mekaarsenal.registries;
 
 import dev.nl0306.mekaarsenal.MekaArsenal;
 import dev.nl0306.mekaarsenal.content.weapon.PlasmaRifleItem;
+import dev.nl0306.mekaarsenal.content.weapon.PoloniumCanisterItem;
 import dev.nl0306.mekaarsenal.content.weapon.RailgunItem;
 import mekanism.common.item.ItemModule;
 import net.minecraft.world.item.Item;
@@ -35,6 +36,13 @@ public class MekaArsenalItems {
 
     public static final DeferredItem<ItemModule> MODULE_AMPLIFIER_UNIT = ITEMS.register("module_amplifier_unit",
           () -> new ItemModule(() -> MekaArsenalModules.AMPLIFIER_UNIT, new Item.Properties()));
+
+    public static final DeferredItem<ItemModule> MODULE_POLONIUM_INJECTOR = ITEMS.register("module_polonium_injector",
+          () -> new ItemModule(() -> MekaArsenalModules.POLONIUM_INJECTOR, new Item.Properties()));
+
+    public static final DeferredItem<PoloniumCanisterItem> POLONIUM_CANISTER = ITEMS.register("polonium_canister",
+          () -> new PoloniumCanisterItem(new Item.Properties().stacksTo(1)
+                .component(MekaArsenalDataComponents.DOSES.get(), PoloniumCanisterItem.MAX_DOSES)));
 
     public static final DeferredItem<RailgunItem> RAILGUN = ITEMS.register("railgun",
           () -> new RailgunItem(new Item.Properties().stacksTo(1)));

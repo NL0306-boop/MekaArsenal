@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "mekanism:pellet_polonium"
+    },
+    "H": {
+      "item": "mekanism:hdpe_sheet"
+    },
+    "B": {
+      "item": "mekanism:module_base"
+    }
+  },
+  "pattern": [
+    "PHP",
+    "PBP",
+    "PHP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekaarsenal:module_polonium_injector"
+  }
+}

@@ -37,5 +37,11 @@
   "description.mekaarsenal.plasma_rifle": "A rapid-fire plasma weapon that sets targets on fire. Powered by FE; can be upgraded with modules at a Modification Station.",
   "description.mekaarsenal.laser_turret": "Automatically shoots nearby monsters using energy from an FE network. Does not shoot the owner or players trusted at their Security Desk.",
   "description.mekaarsenal.chemical_turret": "Automatically shoots nearby monsters and poisons them. Does not shoot the owner or players trusted at their Security Desk.",
-  "description.mekaarsenal.resonance_turret": "Deals a percentage of the target's max health as armor-ignoring damage. Does not shoot the owner or players trusted at their Security Desk."
+  "description.mekaarsenal.resonance_turret": "Deals a percentage of the target's max health as armor-ignoring damage. Does not shoot the owner or players trusted at their Security Desk.",
+  "item.mekaarsenal.polonium_canister": "Polonium Canister",
+  "description.mekaarsenal.polonium_canister": "A sealed canister loaded with polonium pellets. Attach it to a Railgun or Plasma Rifle via a Polonium Injector module: every shot consumes one dose and irradiates everything it hits. Reload an empty canister with 8 polonium pellets.",
+  "tooltip.mekaarsenal.polonium_canister.doses": "Doses: %s / %s",
+  "tooltip.mekaarsenal.polonium_canister.empty": "Empty - reload with 8 polonium pellets",
+  "module.mekaarsenal.polonium_injector": "Polonium Injector",
+  "description.mekaarsenal.polonium_injector": "Weapon upgrade: lets the weapon draw from a Polonium Canister in your inventory. Each shot consumes one dose and irradiates the targets with real Mekanism radiation (hazmat and MekaSuit protect them). Install at a Modification Station."
 }
