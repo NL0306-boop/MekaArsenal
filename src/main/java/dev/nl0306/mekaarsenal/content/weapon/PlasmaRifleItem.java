@@ -1,6 +1,7 @@
 package dev.nl0306.mekaarsenal.content.weapon;
 
 import dev.nl0306.mekaarsenal.MekaArsenalConfig;
+import dev.nl0306.mekaarsenal.content.fx.ArsenalFx;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalDamageTypes;
 import java.util.List;
 import net.minecraft.core.particles.ParticleOptions;
@@ -62,6 +63,11 @@ public class PlasmaRifleItem extends ItemEnergyWeapon {
     @Override
     protected ParticleOptions getBeamParticle() {
         return ParticleTypes.FLAME;
+    }
+
+    @Override
+    protected int getBeamColor() {
+        return ArsenalFx.PLASMA_COLOR;
     }
 
     @Override

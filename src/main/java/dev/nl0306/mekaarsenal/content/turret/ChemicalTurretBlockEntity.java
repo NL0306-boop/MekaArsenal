@@ -1,6 +1,7 @@
 package dev.nl0306.mekaarsenal.content.turret;
 
 import dev.nl0306.mekaarsenal.MekaArsenalConfig;
+import dev.nl0306.mekaarsenal.content.fx.ArsenalFx;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
@@ -51,8 +52,8 @@ public class ChemicalTurretBlockEntity extends AbstractTurretBlockEntity {
     }
 
     @Override
-    protected ParticleOptions getTracerParticle() {
-        return ParticleTypes.CLOUD;
+    protected int getBeamColor() {
+        return ArsenalFx.CHEMICAL_TURRET_COLOR;
     }
 
     @Override

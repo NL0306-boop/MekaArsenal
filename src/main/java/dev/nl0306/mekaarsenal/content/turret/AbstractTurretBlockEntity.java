@@ -3,8 +3,8 @@ package dev.nl0306.mekaarsenal.content.turret;
 import com.mojang.authlib.GameProfile;
 import dev.nl0306.mekaarsenal.MekaArsenalConfig;
 import dev.nl0306.mekaarsenal.content.ModulePhotonCloak;
+import dev.nl0306.mekaarsenal.content.fx.ArsenalFx;
 import java.util.UUID;
-import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.inventory.ContainerData;
 import mekanism.api.security.ISecurityObject;
@@ -59,7 +59,7 @@ public abstract class AbstractTurretBlockEntity extends BlockEntity implements I
 
     protected abstract double getDamagePerShot();
 
-    protected abstract ParticleOptions getTracerParticle();
+    protected abstract int getBeamColor();
 
     protected abstract void attack(ServerLevel level, LivingEntity target);
 
@@ -204,24 +204,14 @@ public abstract class AbstractTurretBlockEntity extends BlockEntity implements I
         }
         energyStorage.extractEnergy((int) cost, false);
         attack((ServerLevel) level, target);
-        spawnTracer((ServerLevel) level, muzzle, target.getEyePosition(), getTracerParticle());
+        int beamColor = getBeamColor();
+        Vec3 aim = target.getEyePosition().subtract(muzzle);
+        Vec3 aimDir = aim.lengthSqr() < 1.0E-4 ? new Vec3(0.0, 1.0, 0.0) : aim.normalize();
+        ArsenalFx.muzzleFlash((ServerLevel) level, muzzle, aimDir, beamColor);
+        ArsenalFx.beam((ServerLevel) level, muzzle, target.getEyePosition(), beamColor, 0.3);
+        ArsenalFx.impact((ServerLevel) level, target.getEyePosition(), aimDir, beamColor);
         cooldown = (int) Math.max(1L, Math.round(getCooldownTicks() * tier.cooldownMultiplier));
         setChanged();
-    }
-
-    private static void spawnTracer(ServerLevel level, Vec3 from, Vec3 to, ParticleOptions particle) {
-        level.sendParticles(ParticleTypes.CRIT, from.x, from.y, from.z, 2, 0.04, 0.04, 0.04, 0.02);
-        Vec3 delta = to.subtract(from);
-        double length = delta.length();
-        if (length < 0.1) {
-            return;
-        }
-        Vec3 dir = delta.scale(1.0 / length);
-        int steps = (int) Math.ceil(length / 0.35);
-        for (int i = 0; i <= steps; i++) {
-            Vec3 point = from.add(dir.scale(Math.min(i * 0.35, length)));
-            level.sendParticles(particle, point.x, point.y, point.z, 1, 0.02, 0.02, 0.02, 0.0);
-        }
     }
 
     private static boolean hasLineOfSight(Level level, Vec3 from, Vec3 to, BlockPos self) {

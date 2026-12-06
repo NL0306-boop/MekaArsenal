@@ -1,6 +1,7 @@
 package dev.nl0306.mekaarsenal.content.turret;
 
 import dev.nl0306.mekaarsenal.MekaArsenalConfig;
+import dev.nl0306.mekaarsenal.content.fx.ArsenalFx;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalBlockEntities;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalDamageTypes;
 import net.minecraft.core.BlockPos;
@@ -49,8 +50,8 @@ public class ResonanceTurretBlockEntity extends AbstractTurretBlockEntity {
     }
 
     @Override
-    protected ParticleOptions getTracerParticle() {
-        return ParticleTypes.PORTAL;
+    protected int getBeamColor() {
+        return ArsenalFx.RESONANCE_TURRET_COLOR;
     }
 
     @Override

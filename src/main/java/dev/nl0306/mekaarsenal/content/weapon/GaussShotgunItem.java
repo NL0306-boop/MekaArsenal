@@ -1,6 +1,7 @@
 package dev.nl0306.mekaarsenal.content.weapon;
 
 import dev.nl0306.mekaarsenal.MekaArsenalConfig;
+import dev.nl0306.mekaarsenal.content.fx.ArsenalFx;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalDamageTypes;
 import java.util.List;
 import net.minecraft.core.particles.ParticleOptions;
@@ -74,6 +75,11 @@ public class GaussShotgunItem extends ItemEnergyWeapon {
     }
 
     @Override
+    protected int getBeamColor() {
+        return ArsenalFx.GAUSS_COLOR;
+    }
+
+    @Override
     protected double getBeamStep() {
         return 1.6;
     }
@@ -92,15 +98,16 @@ public class GaussShotgunItem extends ItemEnergyWeapon {
             double dz = (level.random.nextDouble() * 2.0 - 1.0) * spread;
             Vec3 scattered = direction.add(dx, dy, dz).normalize();
             Vec3 end = traceEnd(level, from, scattered, getRange());
-            spawnBeam(level, from, end, getBeamParticle(), getBeamStep());
+            spawnBeam(level, from, end, getBeamColor(), getBeamParticle(), getBeamStep());
             LivingEntity target = firstTarget(level, player, from, end);
             if (target != null) {
                 target.hurt(player.damageSources().source(MekaArsenalDamageTypes.GAUSS.getKey(), player), damage);
                 applyAmmoEffect(level, ammo, target);
+                ArsenalFx.impact(level, end, scattered, getBeamColor());
             }
         }
         Vec3 muzzle = from.add(player.getViewVector(1.0F).scale(1.1));
-        level.sendParticles(ParticleTypes.FLAME, muzzle.x, muzzle.y, muzzle.z, 12, 0.12, 0.12, 0.12, 0.1);
+        ArsenalFx.muzzleFlash(level, muzzle, player.getViewVector(1.0F), getBeamColor());
         IEnergyStorage energy = stack.getCapability(Capabilities.EnergyStorage.ITEM);
         if (energy != null) {
             energy.extractEnergy((int) Math.min(Integer.MAX_VALUE, getEnergyCost() * costMult), false);

@@ -6,24 +6,49 @@ import dev.nl0306.mekaarsenal.content.ModuleKineticAccumulator;
 import dev.nl0306.mekaarsenal.content.ModulePhotonCloak;
 import dev.nl0306.mekaarsenal.content.ModuleResonanceUnit;
 import dev.nl0306.mekaarsenal.content.ModuleUtils;
+import dev.nl0306.mekaarsenal.content.weapon.ChemicalCartridgeItem;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalDamageTypes;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalModules;
+import mekanism.api.chemical.IChemicalHandler;
 import mekanism.api.gear.IModule;
 import mekanism.api.gear.IModuleHelper;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.energy.IEnergyStorage;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingKnockBackEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 public class MekaArsenalEvents {
+
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
+        ItemStack held = event.getItemStack();
+        if (!(held.getItem() instanceof ChemicalCartridgeItem)) {
+            return;
+        }
+        Level level = event.getLevel();
+        IChemicalHandler handler = level.getCapability(mekanism.common.capabilities.Capabilities.CHEMICAL.block(), event.getPos(), event.getFace());
+        if (handler == null) {
+            return;
+        }
+        Player player = event.getEntity();
+        InteractionResult result = ChemicalCartridgeItem.tryFillFromHandler(held, level, event.getPos(), player, handler);
+        if (result != InteractionResult.PASS) {
+            event.setCanceled(true);
+            event.setCancellationResult(result);
+        }
+    }
 
     @SubscribeEvent
     public void onLivingDamage(LivingDamageEvent.Post event) {

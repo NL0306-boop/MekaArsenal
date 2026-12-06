@@ -17,6 +17,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 
@@ -38,24 +39,26 @@ public class ChemicalCartridgeItem extends Item {
     @Override
     public InteractionResult useOn(UseOnContext context) {
         Level level = context.getLevel();
-        BlockPos pos = context.getClickedPos();
         Player player = context.getPlayer();
         if (player == null) {
             return InteractionResult.PASS;
         }
-        if (level.isClientSide) {
-            return InteractionResult.SUCCESS;
+        IChemicalHandler handler = level.getCapability(Capabilities.CHEMICAL.block(), context.getClickedPos(), context.getClickedFace());
+        if (handler == null) {
+            return InteractionResult.PASS;
         }
-        ItemStack stack = context.getItemInHand();
+        return tryFillFromHandler(context.getItemInHand(), level, context.getClickedPos(), player, handler);
+    }
+
+    public static InteractionResult tryFillFromHandler(ItemStack stack, Level level, BlockPos pos, Player player, IChemicalHandler handler) {
+        boolean simulate = level.isClientSide;
         ChemicalStack current = getContent(stack);
         long space = getCapacity() - current.getAmount();
         if (space <= 0) {
-            player.displayClientMessage(Component.translatable("tooltip.mekaarsenal.cartridge.full"), true);
+            if (!simulate) {
+                player.displayClientMessage(Component.translatable("tooltip.mekaarsenal.cartridge.full"), true);
+            }
             return InteractionResult.FAIL;
-        }
-        IChemicalHandler handler = level.getCapability(Capabilities.CHEMICAL.block(), pos, context.getClickedFace());
-        if (handler == null) {
-            return InteractionResult.PASS;
         }
         for (int tank = 0; tank < handler.getChemicalTanks(); tank++) {
             ChemicalStack inTank = handler.getChemicalInTank(tank);
@@ -63,16 +66,20 @@ public class ChemicalCartridgeItem extends Item {
                 continue;
             }
             if (!current.isEmpty() && !ChemicalStack.isSameChemical(current, inTank)) {
-                player.displayClientMessage(Component.translatable("tooltip.mekaarsenal.cartridge.mixed"), true);
+                if (!simulate) {
+                    player.displayClientMessage(Component.translatable("tooltip.mekaarsenal.cartridge.mixed"), true);
+                }
                 return InteractionResult.FAIL;
             }
-            ChemicalStack extracted = handler.extractChemical(tank, space, Action.EXECUTE);
+            ChemicalStack extracted = handler.extractChemical(tank, space, simulate ? Action.SIMULATE : Action.EXECUTE);
             if (extracted.isEmpty() || extracted.getAmount() <= 0) {
                 continue;
             }
-            stack.set(MekaArsenalDataComponents.CHEMICAL_CONTENT.get(),
-                  current.isEmpty() ? extracted : current.copyWithAmount(current.getAmount() + extracted.getAmount()));
-            level.playSound(null, pos, SoundEvents.BREWING_STAND_BREW, SoundSource.BLOCKS, 0.6F, 1.3F);
+            if (!simulate) {
+                stack.set(MekaArsenalDataComponents.CHEMICAL_CONTENT.get(),
+                      current.isEmpty() ? extracted : current.copyWithAmount(current.getAmount() + extracted.getAmount()));
+                level.playSound(null, pos, SoundEvents.BREWING_STAND_BREW, SoundSource.BLOCKS, 0.6F, 1.3F);
+            }
             return InteractionResult.CONSUME;
         }
         return InteractionResult.PASS;

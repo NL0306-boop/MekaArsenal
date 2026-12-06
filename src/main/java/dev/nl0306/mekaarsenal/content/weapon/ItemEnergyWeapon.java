@@ -1,6 +1,7 @@
 package dev.nl0306.mekaarsenal.content.weapon;
 
 import dev.nl0306.mekaarsenal.MekaArsenalConfig;
+import dev.nl0306.mekaarsenal.content.fx.ArsenalFx;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalDataComponents;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalItems;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalModules;
@@ -67,6 +68,8 @@ public abstract class ItemEnergyWeapon extends Item {
 
     protected abstract ParticleOptions getBeamParticle();
 
+    protected abstract int getBeamColor();
+
     protected abstract double getBeamStep();
 
     protected abstract void onHit(ServerLevel level, Player player, ItemStack stack, List<LivingEntity> targets, Vec3 end,
@@ -112,13 +115,12 @@ public abstract class ItemEnergyWeapon extends Item {
               ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, CollisionContext.empty()));
         Vec3 end = blockHit.getType() == HitResult.Type.MISS ? from.add(direction.scale(range)) : blockHit.getLocation();
         AmmoCanisterItem.Type ammo = consumeAmmo(stack, player);
-        spawnBeam(level, from, end, getBeamParticle(), getBeamStep());
+        int beamColor = getBeamColor();
+        spawnBeam(level, from, end, beamColor, getBeamParticle(), getBeamStep());
         Vec3 muzzle = from.add(direction.scale(1.1));
-        level.sendParticles(ParticleTypes.FLASH, muzzle.x, muzzle.y, muzzle.z, 1, 0.0, 0.0, 0.0, 0.0);
-        level.sendParticles(getBeamParticle(), muzzle.x, muzzle.y, muzzle.z, 14, 0.08, 0.08, 0.08, 0.12);
-        level.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, muzzle.x, muzzle.y, muzzle.z, 2, 0.05, 0.05, 0.05, 0.01);
-        level.sendParticles(ParticleTypes.CRIT, muzzle.x, muzzle.y, muzzle.z, 6, 0.15, 0.15, 0.15, 0.2);
+        ArsenalFx.muzzleFlash(level, muzzle, direction, beamColor);
         onHit(level, player, stack, collectTargets(level, player, from, end, extraTargets), end, ammo, damageMult);
+        ArsenalFx.impact(level, end, direction, beamColor);
         IEnergyStorage energy = stack.getCapability(Capabilities.EnergyStorage.ITEM);
         if (energy != null) {
             energy.extractEnergy((int) Math.min(Integer.MAX_VALUE, getEnergyCost() * costMult), false);
@@ -273,7 +275,8 @@ public abstract class ItemEnergyWeapon extends Item {
         return targets.size() > limit ? targets.subList(0, limit) : targets;
     }
 
-    protected static void spawnBeam(ServerLevel level, Vec3 from, Vec3 to, ParticleOptions particle, double step) {
+    protected static void spawnBeam(ServerLevel level, Vec3 from, Vec3 to, int color, ParticleOptions particle, double step) {
+        ArsenalFx.beam(level, from, to, color, Math.min(step, 0.3));
         Vec3 delta = to.subtract(from);
         double length = delta.length();
         if (length < 0.1) {
