@@ -1,0 +1,16 @@
+.gradle/
+build/
+out/
+classes/
+run/
+run-data/
+repo/
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+bin/
+eclipse/
+*.launch
+settings.gradle.nocache
