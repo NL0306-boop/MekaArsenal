@@ -13,5 +13,14 @@
   "block.mekaarsenal.laser_turret": "Laser Turret",
   "death.attack.mekaarsenal.resonance": "%1$s was torn apart by an absolute resonance strike",
   "death.attack.mekaarsenal.resonance.player": "%1$s was torn apart by an absolute resonance strike while fighting %2$s",
-  "itemGroup.mekaarsenal": "MekaArsenal"
+  "itemGroup.mekaarsenal": "MekaArsenal",
+  "module.mekaarsenal.arc_unit": "Arc Unit",
+  "description.mekaarsenal.arc_unit": "Whenever a nearby attacker strikes you, the module discharges an electric arc back at them. Consumes energy per counterattack.",
+  "hud.module.mekaarsenal.arc_unit": "Arc: %s",
+  "hud.module.mekaarsenal.arc_unit.damage": "%s dmg counterattack",
+  "module.mekaarsenal.anchor_unit": "Anchor Unit",
+  "description.mekaarsenal.anchor_unit": "Anchors you in place: all knockback, including impulse waves, is blocked while it drains a bit of energy.",
+  "hud.module.mekaarsenal.anchor_unit": "Anchor: knockback blocked",
+  "block.mekaarsenal.chemical_turret": "Chemical Turret",
+  "block.mekaarsenal.resonance_turret": "Resonance Turret"
 }

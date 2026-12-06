@@ -21,4 +21,10 @@ public class MekaArsenalItems {
 
     public static final DeferredItem<ItemModule> MODULE_RESONANCE_UNIT = ITEMS.register("module_resonance_unit",
           () -> new ItemModule(() -> MekaArsenalModules.RESONANCE_UNIT, new Item.Properties()));
+
+    public static final DeferredItem<ItemModule> MODULE_ARC_UNIT = ITEMS.register("module_arc_unit",
+          () -> new ItemModule(() -> MekaArsenalModules.ARC_UNIT, new Item.Properties()));
+
+    public static final DeferredItem<ItemModule> MODULE_ANCHOR_UNIT = ITEMS.register("module_anchor_unit",
+          () -> new ItemModule(() -> MekaArsenalModules.ANCHOR_UNIT, new Item.Properties()));
 }

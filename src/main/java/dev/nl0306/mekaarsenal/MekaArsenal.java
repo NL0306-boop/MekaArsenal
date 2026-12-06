@@ -45,6 +45,8 @@ public class MekaArsenal {
             event.accept(MekaArsenalItems.MODULE_BARRIER_UNIT.get());
             event.accept(MekaArsenalItems.MODULE_IMPULSE_UNIT.get());
             event.accept(MekaArsenalItems.MODULE_RESONANCE_UNIT.get());
+            event.accept(MekaArsenalItems.MODULE_ARC_UNIT.get());
+            event.accept(MekaArsenalItems.MODULE_ANCHOR_UNIT.get());
             event.accept(MekaArsenalBlocks.LASER_TURRET_ITEM.get());
         } else if (event.getTabKey() == CreativeModeTabs.COMBAT) {
             event.accept(MekaArsenalBlocks.LASER_TURRET_ITEM.get());

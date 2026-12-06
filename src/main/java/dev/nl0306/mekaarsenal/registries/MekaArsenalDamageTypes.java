@@ -16,4 +16,7 @@ public class MekaArsenalDamageTypes {
 
     public static final DeferredHolder<DamageType, DamageType> RESONANCE = DAMAGE_TYPES.register("resonance",
           () -> new DamageType("mekaarsenal.resonance", DamageScaling.NEVER, 0.0F));
+
+    public static final DeferredHolder<DamageType, DamageType> ARC = DAMAGE_TYPES.register("arc",
+          () -> new DamageType("mekaarsenal.arc", DamageScaling.NEVER, 0.1F));
 }

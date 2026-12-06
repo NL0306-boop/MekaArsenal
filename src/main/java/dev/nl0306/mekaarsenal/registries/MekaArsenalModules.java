@@ -1,6 +1,8 @@
 package dev.nl0306.mekaarsenal.registries;
 
 import dev.nl0306.mekaarsenal.MekaArsenal;
+import dev.nl0306.mekaarsenal.content.ModuleArcUnit;
+import dev.nl0306.mekaarsenal.content.ModuleAnchorUnit;
 import dev.nl0306.mekaarsenal.content.ModuleBarrierUnit;
 import dev.nl0306.mekaarsenal.content.ModuleImpulseUnit;
 import dev.nl0306.mekaarsenal.content.ModuleResonanceUnit;
@@ -43,6 +45,20 @@ public class MekaArsenalModules {
     public static final DeferredHolder<ModuleData<?>, ModuleData<ModuleResonanceUnit>> RESONANCE_UNIT =
           MODULES.register("resonance_unit", () -> new ModuleData<>(
                 ModuleDataBuilder.custom(ModuleResonanceUnit::new, (Holder<Item>) MekaArsenalItems.MODULE_RESONANCE_UNIT)
+                      .maxStackSize(1)
+                      .rendersHUD()
+          ));
+
+    public static final DeferredHolder<ModuleData<?>, ModuleData<ModuleArcUnit>> ARC_UNIT =
+          MODULES.register("arc_unit", () -> new ModuleData<>(
+                ModuleDataBuilder.custom(ModuleArcUnit::new, (Holder<Item>) MekaArsenalItems.MODULE_ARC_UNIT)
+                      .maxStackSize(1)
+                      .rendersHUD()
+          ));
+
+    public static final DeferredHolder<ModuleData<?>, ModuleData<ModuleAnchorUnit>> ANCHOR_UNIT =
+          MODULES.register("anchor_unit", () -> new ModuleData<>(
+                ModuleDataBuilder.custom(ModuleAnchorUnit::new, (Holder<Item>) MekaArsenalItems.MODULE_ANCHOR_UNIT)
                       .maxStackSize(1)
                       .rendersHUD()
           ));

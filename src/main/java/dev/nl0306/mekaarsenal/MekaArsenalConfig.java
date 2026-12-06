@@ -38,6 +38,22 @@ public class MekaArsenalConfig {
           .comment("Cooldown (ticks) between Resonance strikes per player.")
           .defineInRange("resonance.cooldownTicks", 60, 0, Integer.MAX_VALUE);
 
+    public static final ModConfigSpec.DoubleValue ARC_DAMAGE = BUILDER
+          .comment("Damage dealt by the Arc Unit's counterattack.")
+          .defineInRange("arc.damage", 6.0, 0.0, 1000.0);
+
+    public static final ModConfigSpec.LongValue ARC_ENERGY_PER_STRIKE = BUILDER
+          .comment("Energy (J) consumed per Arc Unit counterattack.")
+          .defineInRange("arc.energyPerStrike", 25000L, 0L, Long.MAX_VALUE);
+
+    public static final ModConfigSpec.IntValue ARC_COOLDOWN_TICKS = BUILDER
+          .comment("Cooldown (ticks) between Arc Unit counterattacks per player.")
+          .defineInRange("arc.cooldownTicks", 40, 0, Integer.MAX_VALUE);
+
+    public static final ModConfigSpec.LongValue ANCHOR_ENERGY_PER_BLOCK = BUILDER
+          .comment("Energy (J) consumed by the Anchor Unit per blocked knockback. 0 makes it free.")
+          .defineInRange("anchor.energyPerBlock", 500L, 0L, Long.MAX_VALUE);
+
     public static final ModConfigSpec.DoubleValue TURRET_RANGE = BUILDER
           .comment("Target search range of the Laser Turret.")
           .defineInRange("turret.range", 16.0, 2.0, 64.0);

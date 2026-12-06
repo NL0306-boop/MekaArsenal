@@ -52,7 +52,7 @@ public class ModuleImpulseUnit implements ICustomModule<ModuleImpulseUnit> {
         long cost = MekaArsenalConfig.IMPULSE_ENERGY_PER_ENTITY.get();
         IEnergyContainer energyContainer = module.getEnergyContainer(stack);
         for (LivingEntity target : player.level().getEntitiesOfClass(LivingEntity.class, player.getBoundingBox().inflate(radius),
-              e -> e != player && e.isAlive() && !e.isAlliedTo(player))) {
+              e -> e != player && e.isAlive() && !e.isAlliedTo(player) && !ModuleAnchorUnit.isAnchored(e))) {
             if (module.useEnergy(player, energyContainer, cost, true) < cost) {
                 break;
             }

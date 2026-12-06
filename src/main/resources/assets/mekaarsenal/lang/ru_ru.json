@@ -13,5 +13,14 @@
   "block.mekaarsenal.laser_turret": "Лазерная турель",
   "death.attack.mekaarsenal.resonance": "%1$s разорван ударом абсолютного резонанса",
   "death.attack.mekaarsenal.resonance.player": "%1$s разорван ударом абсолютного резонанса в бою с %2$s",
-  "itemGroup.mekaarsenal": "MekaArsenal"
+  "itemGroup.mekaarsenal": "MekaArsenal",
+  "module.mekaarsenal.arc_unit": "Модуль дуги",
+  "description.mekaarsenal.arc_unit": "Когда враг наносит вам удар в упор, модуль разряжает ответную электрическую дугу в атакующего. Тратит энергию за каждую контратаку.",
+  "hud.module.mekaarsenal.arc_unit": "Дуга: %s",
+  "hud.module.mekaarsenal.arc_unit.damage": "контратака %s урона",
+  "module.mekaarsenal.anchor_unit": "Модуль-якорь",
+  "description.mekaarsenal.anchor_unit": "Приковывает вас к месту: всё отбрасывание, включая импульсные волны, блокируется, пока модуль тратит немного энергии.",
+  "hud.module.mekaarsenal.anchor_unit": "Якорь: отбрасывание заблокировано",
+  "block.mekaarsenal.chemical_turret": "Химическая турель",
+  "block.mekaarsenal.resonance_turret": "Резонансная турель"
 }
