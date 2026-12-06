@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/handheld",
   "textures": {
-    "layer0": "mekaarsenal:item/plasma_rifle"
+    "layer0": "mekaarsenal:item/plasma_rifle",
+    "layer1": "mekaarsenal:item/plasma_rifle_strip"
   }
 }

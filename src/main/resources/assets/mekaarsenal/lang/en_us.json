@@ -96,5 +96,11 @@
   "item.mekaarsenal.turret_drone": "Turret Drone",
   "description.mekaarsenal.turret_drone": "A deployable flying turret that orbits you and automatically shoots nearby monsters, drawing power from its internal battery. Right-click to deploy, shift-right-click the drone to recall it. It keeps its energy when recalled or destroyed.",
   "tooltip.mekaarsenal.turret_drone.usage": "Right-click: deploy - Shift-click drone: recall",
-  "entity.mekaarsenal.turret_drone": "Turret Drone"
+  "entity.mekaarsenal.turret_drone": "Turret Drone",
+  "msg.mekaarsenal.weapon.cartridge_loaded": "Cartridge loaded: %s",
+  "msg.mekaarsenal.weapon.cartridge_none": "Cartridge removed - firing without ammo effects",
+  "tooltip.mekaarsenal.weapon.loaded": "Loaded: %s (%s mB)",
+  "tooltip.mekaarsenal.weapon.loaded_none": "No cartridge loaded",
+  "tooltip.mekaarsenal.weapon.swap_hint": "Sneak + Right-click to swap / remove the cartridge",
+  "hud.mekaarsenal.weapon.no_cartridge": "No cartridge"
 }

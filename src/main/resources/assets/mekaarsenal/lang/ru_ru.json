@@ -96,5 +96,11 @@
   "item.mekaarsenal.turret_drone": "Турель-дрон",
   "description.mekaarsenal.turret_drone": "Разворачиваемый летающий дрон, который кружит вокруг вас и автоматически отстреливает монстров поблизости, расходуя заряд внутреннего аккумулятора. ПКМ - развернуть, ПКМ с Shift по дрону - вернуть в предмет. Сохраняет заряд при возврате и при уничтожении.",
   "tooltip.mekaarsenal.turret_drone.usage": "ПКМ: развернуть - Shift+ПКМ по дрону: вернуть",
-  "entity.mekaarsenal.turret_drone": "Турель-дрон"
+  "entity.mekaarsenal.turret_drone": "Турель-дрон",
+  "msg.mekaarsenal.weapon.cartridge_loaded": "Заряжен картридж: %s",
+  "msg.mekaarsenal.weapon.cartridge_none": "Картридж извлечён — выстрелы без эффектов",
+  "tooltip.mekaarsenal.weapon.loaded": "Заряжен: %s (%s мБ)",
+  "tooltip.mekaarsenal.weapon.loaded_none": "Картридж не заряжен",
+  "tooltip.mekaarsenal.weapon.swap_hint": "Shift + ПКМ — сменить или извлечь картридж",
+  "hud.mekaarsenal.weapon.no_cartridge": "Нет картриджа"
 }

@@ -99,6 +99,8 @@ public class GaussShotgunItem extends ItemEnergyWeapon {
                 applyAmmoEffect(level, ammo, target);
             }
         }
+        Vec3 muzzle = from.add(player.getViewVector(1.0F).scale(1.1));
+        level.sendParticles(ParticleTypes.FLAME, muzzle.x, muzzle.y, muzzle.z, 12, 0.12, 0.12, 0.12, 0.1);
         IEnergyStorage energy = stack.getCapability(Capabilities.EnergyStorage.ITEM);
         if (energy != null) {
             energy.extractEnergy((int) Math.min(Integer.MAX_VALUE, getEnergyCost() * costMult), false);

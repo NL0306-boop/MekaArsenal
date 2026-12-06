@@ -3,15 +3,21 @@ package dev.nl0306.mekaarsenal.client;
 import com.mojang.blaze3d.vertex.PoseStack;
 import dev.nl0306.mekaarsenal.MekaArsenal;
 import dev.nl0306.mekaarsenal.content.ModulePhotonCloak;
+import dev.nl0306.mekaarsenal.content.weapon.ItemEnergyWeapon;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalModules;
 import java.util.List;
+import mekanism.api.chemical.ChemicalStack;
 import mekanism.api.gear.IModule;
 import mekanism.api.gear.IModuleHelper;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
@@ -20,10 +26,13 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.common.util.TriState;
+import net.neoforged.neoforge.client.event.RenderGuiEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.client.event.RenderLivingEvent;
 import net.neoforged.neoforge.client.event.RenderNameTagEvent;
+import net.neoforged.neoforge.energy.IEnergyStorage;
 
 @EventBusSubscriber(modid = MekaArsenal.MODID, value = Dist.CLIENT)
 public class MekaArsenalClientEvents {
@@ -77,6 +86,64 @@ public class MekaArsenalClientEvents {
             poseStack.popPose();
         }
         buffer.endBatch(RenderType.lines());
+    }
+
+    @SubscribeEvent
+    public static void onHudRender(RenderGuiEvent.Post event) {
+        Minecraft mc = Minecraft.getInstance();
+        Player player = mc.player;
+        if (player == null || mc.options.hideGui) {
+            return;
+        }
+        if (!isWearingMekaSuitHelmet(player)) {
+            return;
+        }
+        ItemStack weapon = findWeapon(player);
+        if (weapon.isEmpty()) {
+            return;
+        }
+        GuiGraphics gfx = event.getGuiGraphics();
+        int x = 6;
+        int y = gfx.guiHeight() - 58;
+        gfx.fill(x - 4, y - 4, x + 140, y + 26, 0x58000000);
+        IEnergyStorage energy = weapon.getCapability(Capabilities.EnergyStorage.ITEM);
+        if (energy != null && energy.getMaxEnergyStored() > 0) {
+            Component header = weapon.getHoverName().copy().append(" ")
+                  .append(Component.literal(String.format("%,d / %,d FE", energy.getEnergyStored(), energy.getMaxEnergyStored()))
+                        .withStyle(ChatFormatting.AQUA));
+            gfx.drawString(mc.font, header, x, y, 0xFFFFFF);
+            int barWidth = Math.round(80.0F * energy.getEnergyStored() / energy.getMaxEnergyStored());
+            gfx.fill(x, y + 10, x + 80, y + 11, 0xFF20303A);
+            if (barWidth > 0) {
+                gfx.fill(x, y + 10, x + barWidth, y + 11, 0xFF00E5FF);
+            }
+        } else {
+            gfx.drawString(mc.font, weapon.getHoverName(), x, y, 0xFFFFFF);
+        }
+        ChemicalStack loaded = ItemEnergyWeapon.getLoadedChemical(weapon);
+        if (!loaded.isEmpty() && loaded.getAmount() > 0) {
+            int tint = loaded.getChemical().getTint();
+            gfx.fill(x, y + 14, x + 6, y + 20, 0xFF000000 | tint);
+            gfx.drawString(mc.font, loaded.getTextComponent().copy()
+                  .append(String.format(" %,d mB", loaded.getAmount())), x + 9, y + 14, 0xFFFFFF);
+        } else {
+            gfx.drawString(mc.font, Component.translatable("hud.mekaarsenal.weapon.no_cartridge"), x, y + 14, 0xFF8A8F98);
+        }
+    }
+
+    private static boolean isWearingMekaSuitHelmet(Player player) {
+        ResourceLocation key = BuiltInRegistries.ITEM.getKey(player.getItemBySlot(EquipmentSlot.HEAD).getItem());
+        return "mekanism".equals(key.getNamespace()) && "meka_suit_helmet".equals(key.getPath());
+    }
+
+    private static ItemStack findWeapon(Player player) {
+        if (player.getMainHandItem().getItem() instanceof ItemEnergyWeapon) {
+            return player.getMainHandItem();
+        }
+        if (player.getOffhandItem().getItem() instanceof ItemEnergyWeapon) {
+            return player.getOffhandItem();
+        }
+        return ItemStack.EMPTY;
     }
 
     private static boolean hasThermalSight(Player viewer) {

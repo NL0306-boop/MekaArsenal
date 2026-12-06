@@ -80,6 +80,9 @@ public class RailgunItem extends ItemEnergyWeapon {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
+        if (player.isShiftKeyDown()) {
+            return cycleLoadedCartridge(level, player, stack);
+        }
         IEnergyStorage energy = stack.getCapability(Capabilities.EnergyStorage.ITEM);
         if (energy == null || energy.getEnergyStored() < getEnergyCost()) {
             return InteractionResultHolder.fail(stack);
