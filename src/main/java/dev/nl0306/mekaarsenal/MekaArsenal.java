@@ -48,13 +48,21 @@ public class MekaArsenal {
             event.accept(MekaArsenalItems.MODULE_ARC_UNIT.get());
             event.accept(MekaArsenalItems.MODULE_ANCHOR_UNIT.get());
             event.accept(MekaArsenalBlocks.LASER_TURRET_ITEM.get());
+            event.accept(MekaArsenalBlocks.CHEMICAL_TURRET_ITEM.get());
+            event.accept(MekaArsenalBlocks.RESONANCE_TURRET_ITEM.get());
         } else if (event.getTabKey() == CreativeModeTabs.COMBAT) {
             event.accept(MekaArsenalBlocks.LASER_TURRET_ITEM.get());
+            event.accept(MekaArsenalBlocks.CHEMICAL_TURRET_ITEM.get());
+            event.accept(MekaArsenalBlocks.RESONANCE_TURRET_ITEM.get());
         }
     }
 
     private void registerCapabilities(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, MekaArsenalBlockEntities.LASER_TURRET.get(),
+              (be, side) -> be.getEnergyStorage());
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, MekaArsenalBlockEntities.CHEMICAL_TURRET.get(),
+              (be, side) -> be.getEnergyStorage());
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, MekaArsenalBlockEntities.RESONANCE_TURRET.get(),
               (be, side) -> be.getEnergyStorage());
     }
 }

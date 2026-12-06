@@ -1,7 +1,7 @@
 package dev.nl0306.mekaarsenal.content.turret;
 
 import com.mojang.serialization.MapCodec;
-import dev.nl0306.mekaarsenal.registries.MekaArsenalBlockEntities;
+import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -12,17 +12,20 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 
-public class LaserTurretBlock extends BaseEntityBlock {
+public class TurretBlock extends BaseEntityBlock {
 
-    private static final MapCodec<LaserTurretBlock> CODEC = simpleCodec(LaserTurretBlock::new);
+    private final Supplier<? extends BlockEntityType<? extends AbstractTurretBlockEntity>> blockEntityType;
+    private final MapCodec<TurretBlock> codec;
 
-    public LaserTurretBlock(Properties properties) {
+    public TurretBlock(Properties properties, Supplier<? extends BlockEntityType<? extends AbstractTurretBlockEntity>> blockEntityType) {
         super(properties);
+        this.blockEntityType = blockEntityType;
+        this.codec = simpleCodec(props -> new TurretBlock(props, blockEntityType));
     }
 
     @Override
     protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
+        return codec;
     }
 
     @Override
@@ -33,17 +36,17 @@ public class LaserTurretBlock extends BaseEntityBlock {
     @Nullable
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return new LaserTurretBlockEntity(pos, state);
+        return blockEntityType.get().create(pos, state);
     }
 
     @Nullable
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        if (type != MekaArsenalBlockEntities.LASER_TURRET.get()) {
+        if (type != blockEntityType.get()) {
             return null;
         }
         return (l, s, p, be) -> {
-            if (!l.isClientSide && be instanceof LaserTurretBlockEntity turret) {
+            if (!l.isClientSide && be instanceof AbstractTurretBlockEntity turret) {
                 turret.serverTick();
             }
         };

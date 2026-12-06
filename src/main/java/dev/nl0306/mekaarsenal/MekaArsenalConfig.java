@@ -74,6 +74,54 @@ public class MekaArsenalConfig {
           .comment("Cooldown (ticks) between Laser Turret shots.")
           .defineInRange("turret.cooldownTicks", 20, 1, Integer.MAX_VALUE);
 
+    public static final ModConfigSpec.DoubleValue CHEMICAL_TURRET_RANGE = BUILDER
+          .comment("Target search range of the Chemical Turret.")
+          .defineInRange("chemicalTurret.range", 12.0, 2.0, 64.0);
+
+    public static final ModConfigSpec.DoubleValue CHEMICAL_TURRET_DAMAGE = BUILDER
+          .comment("Damage dealt by a Chemical Turret shot.")
+          .defineInRange("chemicalTurret.damage", 4.0, 0.0, 1000.0);
+
+    public static final ModConfigSpec.IntValue CHEMICAL_TURRET_POISON_TICKS = BUILDER
+          .comment("Duration (ticks) of the poison applied by a Chemical Turret shot.")
+          .defineInRange("chemicalTurret.poisonTicks", 100, 0, Integer.MAX_VALUE);
+
+    public static final ModConfigSpec.IntValue CHEMICAL_TURRET_POISON_AMPLIFIER = BUILDER
+          .comment("Amplifier of the poison applied by a Chemical Turret shot (0 = Poison I).")
+          .defineInRange("chemicalTurret.poisonAmplifier", 1, 0, 4);
+
+    public static final ModConfigSpec.LongValue CHEMICAL_TURRET_ENERGY_PER_SHOT = BUILDER
+          .comment("Energy (FE) consumed per Chemical Turret shot.")
+          .defineInRange("chemicalTurret.energyPerShot", 8000L, 0L, Long.MAX_VALUE);
+
+    public static final ModConfigSpec.LongValue CHEMICAL_TURRET_CAPACITY = BUILDER
+          .comment("Internal energy (FE) capacity of the Chemical Turret.")
+          .defineInRange("chemicalTurret.capacity", 1000000L, 0L, Long.MAX_VALUE);
+
+    public static final ModConfigSpec.IntValue CHEMICAL_TURRET_COOLDOWN_TICKS = BUILDER
+          .comment("Cooldown (ticks) between Chemical Turret shots.")
+          .defineInRange("chemicalTurret.cooldownTicks", 40, 1, Integer.MAX_VALUE);
+
+    public static final ModConfigSpec.DoubleValue RESONANCE_TURRET_RANGE = BUILDER
+          .comment("Target search range of the Resonance Turret.")
+          .defineInRange("resonanceTurret.range", 16.0, 2.0, 64.0);
+
+    public static final ModConfigSpec.DoubleValue RESONANCE_TURRET_DAMAGE_PERCENT = BUILDER
+          .comment("Fraction of the target's max health dealt as armor-ignoring damage by a Resonance Turret shot.")
+          .defineInRange("resonanceTurret.damagePercent", 0.05, 0.0, 1.0);
+
+    public static final ModConfigSpec.LongValue RESONANCE_TURRET_ENERGY_PER_SHOT = BUILDER
+          .comment("Energy (FE) consumed per Resonance Turret shot.")
+          .defineInRange("resonanceTurret.energyPerShot", 50000L, 0L, Long.MAX_VALUE);
+
+    public static final ModConfigSpec.LongValue RESONANCE_TURRET_CAPACITY = BUILDER
+          .comment("Internal energy (FE) capacity of the Resonance Turret.")
+          .defineInRange("resonanceTurret.capacity", 5000000L, 0L, Long.MAX_VALUE);
+
+    public static final ModConfigSpec.IntValue RESONANCE_TURRET_COOLDOWN_TICKS = BUILDER
+          .comment("Cooldown (ticks) between Resonance Turret shots.")
+          .defineInRange("resonanceTurret.cooldownTicks", 100, 1, Integer.MAX_VALUE);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private MekaArsenalConfig() {
