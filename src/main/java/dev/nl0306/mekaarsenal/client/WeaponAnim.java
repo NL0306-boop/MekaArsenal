@@ -4,16 +4,28 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import dev.nl0306.mekaarsenal.MekaArsenal;
+import dev.nl0306.mekaarsenal.content.weapon.AmmoCanisterItem;
 import dev.nl0306.mekaarsenal.content.weapon.GaussShotgunItem;
 import dev.nl0306.mekaarsenal.content.weapon.ItemEnergyWeapon;
+import dev.nl0306.mekaarsenal.content.weapon.MinigunItem;
 import dev.nl0306.mekaarsenal.content.weapon.PlasmaRifleItem;
 import dev.nl0306.mekaarsenal.content.weapon.RailgunItem;
+import dev.nl0306.mekaarsenal.content.weapon.WeaponAttachments;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalDataComponents;
+import dev.nl0306.mekaarsenal.registries.MekaArsenalItems;
+import dev.nl0306.mekaarsenal.registries.MekaArsenalSounds;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
@@ -26,22 +38,42 @@ import net.neoforged.neoforge.client.event.RenderHandEvent;
 public final class WeaponAnim {
 
     private static final float RELOAD_TICKS = 50.0F;
+    private static final float INSERT_TICKS = 14.0F;
+    private static final float REMOVE_TICKS = 12.0F;
+
+    private static final int MODE_NONE = 0;
+    private static final int MODE_INSERT = 1;
+    private static final int MODE_REMOVE = 2;
+    private static final int MODE_RECHARGE = 3;
 
     private static long shotTime = Long.MIN_VALUE;
     private static long equipTime = Long.MIN_VALUE;
     private static long reloadTime = Long.MIN_VALUE;
+    private static long animTime = Long.MIN_VALUE;
+    private static int animMode = MODE_NONE;
+    private static ItemStack animStack = ItemStack.EMPTY;
     private static float ads;
     private static boolean wasOnCooldown;
     private static boolean hadWeapon;
     private static int lastDoses = -1;
     private static long lastChemAmount = -1L;
     private static boolean lastHadAmmo;
+    private static int lastAmmoKind = 0;
     private static float swayYaw;
     private static float swayPitch;
     private static float lastYaw;
     private static float lastPitch;
+    private static float spinSpeed;
+    private static float spinAngle;
+    private static boolean wasUsingMinigun;
 
     private WeaponAnim() {
+    }
+
+    public static float minigunBarrelAngle() {
+        Minecraft mc = Minecraft.getInstance();
+        float partial = mc.getTimer().getGameTimeDeltaPartialTick(false);
+        return spinAngle + spinSpeed * partial;
     }
 
     @SubscribeEvent
@@ -65,6 +97,19 @@ public final class WeaponAnim {
             equipTime = mc.level.getGameTime();
             hadWeapon = hasWeapon;
         }
+        boolean usingMinigun = player.isUsingItem() && player.getUseItem().getItem() instanceof MinigunItem;
+        if (usingMinigun) {
+            spinSpeed = Math.min(spinSpeed + 2.2F, 26.0F);
+        } else {
+            spinSpeed = Math.max(spinSpeed - 1.6F, 0.0F);
+        }
+        if (spinSpeed > 0.0F || wasUsingMinigun) {
+            spinAngle += spinSpeed;
+            if (spinAngle > 360.0F * 4096.0F) {
+                spinAngle %= 360.0F;
+            }
+        }
+        wasUsingMinigun = usingMinigun;
         float lookYaw = Mth.wrapDegrees(player.getYRot() - lastYaw);
         float lookPitch = player.getXRot() - lastPitch;
         lastYaw = player.getYRot();
@@ -79,15 +124,43 @@ public final class WeaponAnim {
         int doses = held.getOrDefault(MekaArsenalDataComponents.DOSES.get(), 0);
         long chemAmount = ItemEnergyWeapon.getLoadedChemical(held).getAmount();
         boolean hasAmmo = doses > 0 || chemAmount > 0;
+        int kind = chemAmount > 0 ? 2 : (doses > 0 ? 1 : 0);
         boolean grew = (lastDoses >= 0 && doses > lastDoses)
               || (lastChemAmount >= 0 && chemAmount > lastChemAmount)
               || (hasAmmo && !lastHadAmmo);
+        boolean shrank = lastHadAmmo && !hasAmmo;
         if (grew) {
+            animMode = lastHadAmmo ? MODE_RECHARGE : MODE_INSERT;
+            animTime = gameTime;
+            animStack = animStackFor(kind, held);
+            playUiSound(MekaArsenalSounds.WEAPON_INSERT.get(), 1.0F);
             reloadTime = gameTime;
+        } else if (shrank) {
+            animMode = MODE_REMOVE;
+            animTime = gameTime;
+            animStack = animStackFor(lastAmmoKind, held);
+            playUiSound(MekaArsenalSounds.WEAPON_REMOVE.get(), 1.0F);
         }
         lastDoses = doses;
         lastChemAmount = chemAmount;
         lastHadAmmo = hasAmmo;
+        lastAmmoKind = kind;
+    }
+
+    private static ItemStack animStackFor(int kind, ItemStack weapon) {
+        if (kind == 2) {
+            return new ItemStack(MekaArsenalItems.CHEMICAL_CARTRIDGE.get());
+        }
+        if (kind == 1) {
+            AmmoCanisterItem.Type type = AmmoCanisterItem.getLoadedType(weapon);
+            Item item = type == null ? null : ItemEnergyWeapon.canisterItemOf(type);
+            return item == null ? ItemStack.EMPTY : new ItemStack(item);
+        }
+        return ItemStack.EMPTY;
+    }
+
+    private static void playUiSound(SoundEvent sound, float pitch) {
+        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(sound, pitch));
     }
 
     @SubscribeEvent
@@ -97,7 +170,9 @@ public final class WeaponAnim {
             return;
         }
         LocalPlayer player = Minecraft.getInstance().player;
-        if (player == null || player.isUsingItem()) {
+        boolean usingMinigun = player != null && player.isUsingItem()
+              && player.getUseItem().getItem() instanceof MinigunItem;
+        if (player == null || (player.isUsingItem() && !usingMinigun)) {
             return;
         }
         Minecraft mc = Minecraft.getInstance();
@@ -115,7 +190,13 @@ public final class WeaponAnim {
         }
         boolean reloading = rel > 0.01F;
 
-        boolean aiming = MekaArsenalClient.AIM_KEY.isDown() && !player.isSprinting() && !reloading;
+        float tAnim = animTime == Long.MIN_VALUE ? 999.0F : now - animTime;
+        boolean inserting = animMode == MODE_INSERT && tAnim < INSERT_TICKS;
+        boolean removing = animMode == MODE_REMOVE && tAnim < REMOVE_TICKS;
+        boolean ejecting = animMode == MODE_RECHARGE && tRel >= 0.0F && tRel < 10.0F && !animStack.isEmpty();
+
+        boolean aiming = MekaArsenalClient.AIM_KEY.isDown() && !player.isSprinting() && !reloading && !inserting
+              && !removing && !usingMinigun;
         ads = Mth.lerp(0.24F, ads, aiming ? 1.0F : 0.0F);
 
         float tShot = shotTime == Long.MIN_VALUE ? 999.0F : now - shotTime;
@@ -126,8 +207,19 @@ public final class WeaponAnim {
         float draw = 1.0F - Mth.clamp(tEquip / 7.0F, 0.0F, 1.0F);
         draw *= draw;
 
-        boolean sprinting = player.isSprinting() && !aiming && !reloading;
+        boolean sprinting = player.isSprinting() && !aiming && !reloading && !usingMinigun;
         float sprint = sprinting ? 1.0F : 0.0F;
+
+        float insertPose = 0.0F;
+        if (inserting) {
+            float x = Mth.clamp(tAnim / INSERT_TICKS, 0.0F, 1.0F);
+            insertPose = Mth.sin(x * (float) Math.PI) * (1.0F - 0.4F * x);
+        } else if (removing) {
+            float x = Mth.clamp(tAnim / REMOVE_TICKS, 0.0F, 1.0F);
+            insertPose = Mth.sin(x * (float) Math.PI);
+        }
+
+        float spinPose = usingMinigun ? 0.55F + spinSpeed * 0.012F : 0.0F;
 
         float age = now + partialTick;
         float speed = (float) player.getDeltaMovement().horizontalDistance();
@@ -136,25 +228,116 @@ public final class WeaponAnim {
         float bobY = (Mth.cos(age * 0.47F) * 0.008F) * walkAmp;
         float breathe = Mth.sin(age * 0.045F) * 0.0025F * (1.0F - ads);
 
-        float idleSway = (1.0F - 0.85F * ads) * (1.0F - rel);
+        float idleSway = (1.0F - 0.85F * ads) * (1.0F - rel) * (1.0F - 0.6F * insertPose);
         PoseStack pose = event.getPoseStack();
         pose.translate(
-              (swayYaw * 1.6F + bobX) * idleSway + rel * 0.06F + sprint * 0.05F,
+              (swayYaw * 1.6F + bobX) * idleSway + rel * 0.06F + sprint * 0.05F + insertPose * 0.10F,
               (swayPitch * 1.6F + bobY + breathe) * idleSway - kick * 0.004F * kickMul
-                    - draw * 0.45F - rel * 0.18F - sprint * 0.10F,
-              kick * 0.09F * kickMul - draw * 0.2F + rel * 0.10F + sprint * 0.06F);
+                    - draw * 0.45F - rel * 0.18F - sprint * 0.10F - insertPose * 0.06F - spinPose * 0.05F,
+              kick * 0.09F * kickMul - draw * 0.2F + rel * 0.10F + sprint * 0.06F - insertPose * 0.05F);
         pose.mulPose(Axis.XP.rotationDegrees(
               kick * 8.0F * kickMul - swayPitch * 24.0F * idleSway + draw * 30.0F
-                    - rel * 46.0F + sprint * 22.0F));
+                    - rel * 46.0F + sprint * 22.0F - insertPose * 18.0F + spinPose * 12.0F));
         pose.mulPose(Axis.ZP.rotationDegrees(
-              swayYaw * 26.0F * idleSway + kick * 2.0F * kickMul - rel * 24.0F + sprint * 14.0F));
+              swayYaw * 26.0F * idleSway + kick * 2.0F * kickMul - rel * 24.0F + sprint * 14.0F
+                    - insertPose * 26.0F));
         pose.mulPose(Axis.YP.rotationDegrees(
-              -swayYaw * 14.0F * idleSway - rel * 30.0F + sprint * 18.0F));
+              -swayYaw * 14.0F * idleSway - rel * 30.0F + sprint * 18.0F - insertPose * 24.0F));
         pose.translate(-0.26F * ads, 0.06F * ads, -0.20F * ads);
         pose.scale(1.0F + 0.12F * ads, 1.0F + 0.12F * ads, 1.0F + 0.12F * ads);
 
-        if (!reloading) {
+        renderCanisterAnim(event, pose, player, tAnim, inserting, removing, ejecting, tRel);
+
+        if (!reloading && !inserting && !removing) {
+            renderAttachments(event, pose, player, weapon);
             renderMuzzleFlash(event, pose, weapon, tShot);
+        }
+    }
+
+    private static void renderCanisterAnim(RenderHandEvent event, PoseStack pose, LocalPlayer player,
+          float tAnim, boolean inserting, boolean removing, boolean ejecting, float tRel) {
+        ItemStack stack = animStack;
+        if (stack.isEmpty()) {
+            return;
+        }
+        Minecraft mc = Minecraft.getInstance();
+        ItemRenderer itemRenderer = mc.getItemRenderer();
+
+        if (inserting) {
+            float x = Mth.clamp(tAnim / INSERT_TICKS, 0.0F, 1.0F);
+            float ease = x * x * (3.0F - 2.0F * x);
+            float shown = x < 0.72F ? ease / 0.72F : 1.0F;
+            Vec3 from = new Vec3(0.40, -0.46, 0.06);
+            Vec3 to = new Vec3(0.16, -0.05, -0.20);
+            Vec3 pos = from.lerp(to, shown);
+            pose.pushPose();
+            pose.translate(pos.x, pos.y, pos.z);
+            pose.mulPose(Axis.YP.rotationDegrees(180.0F + 140.0F * (1.0F - shown)));
+            pose.mulPose(Axis.ZP.rotationDegrees(60.0F * (1.0F - shown) + Mth.sin(shown * 3.14F) * 20.0F));
+            pose.scale(0.5F, 0.5F, 0.5F);
+            itemRenderer.renderStatic(stack, ItemDisplayContext.FIXED, event.getPackedLight(),
+                  OverlayTexture.NO_OVERLAY, pose, event.getMultiBufferSource(), player.level(), 0);
+            pose.popPose();
+        } else if (removing) {
+            float x = Mth.clamp(tAnim / REMOVE_TICKS, 0.0F, 1.0F);
+            float shown = x * x;
+            Vec3 from = new Vec3(0.16, -0.05, -0.20);
+            Vec3 to = new Vec3(0.42, -0.5, 0.10);
+            Vec3 pos = from.lerp(to, shown);
+            pose.pushPose();
+            pose.translate(pos.x, pos.y, pos.z);
+            pose.mulPose(Axis.YP.rotationDegrees(40.0F + 200.0F * shown));
+            pose.mulPose(Axis.ZP.rotationDegrees(-50.0F * shown));
+            pose.scale(0.5F, 0.5F, 0.5F);
+            itemRenderer.renderStatic(stack, ItemDisplayContext.FIXED, event.getPackedLight(),
+                  OverlayTexture.NO_OVERLAY, pose, event.getMultiBufferSource(), player.level(), 0);
+            pose.popPose();
+        } else if (ejecting) {
+            float x = Mth.clamp(tRel / 10.0F, 0.0F, 1.0F);
+            pose.pushPose();
+            pose.translate(0.24F + 0.20F * x, -0.10F - 0.42F * x * x, -0.16F + 0.10F * x);
+            pose.mulPose(Axis.ZP.rotationDegrees(160.0F * x));
+            pose.mulPose(Axis.YP.rotationDegrees(90.0F * x));
+            pose.scale(0.45F, 0.45F, 0.45F);
+            itemRenderer.renderStatic(stack, ItemDisplayContext.FIXED, event.getPackedLight(),
+                  OverlayTexture.NO_OVERLAY, pose, event.getMultiBufferSource(), player.level(), 0);
+            pose.popPose();
+        }
+    }
+
+    private static void renderAttachments(RenderHandEvent event, PoseStack pose, LocalPlayer player,
+          ItemEnergyWeapon weapon) {
+        Minecraft mc = Minecraft.getInstance();
+        ItemRenderer itemRenderer = mc.getItemRenderer();
+        if (WeaponAttachments.has(event.getItemStack(), WeaponAttachments.Slot.OPTIC)) {
+            pose.pushPose();
+            pose.translate(0.005F, 0.13F, -0.22F);
+            pose.mulPose(Axis.YP.rotationDegrees(180.0F));
+            pose.scale(0.55F, 0.55F, 0.55F);
+            itemRenderer.renderStatic(WeaponAttachments.icon(WeaponAttachments.Slot.OPTIC),
+                  ItemDisplayContext.FIXED, event.getPackedLight(), OverlayTexture.NO_OVERLAY, pose,
+                  event.getMultiBufferSource(), player.level(), 0);
+            pose.popPose();
+        }
+        if (WeaponAttachments.has(event.getItemStack(), WeaponAttachments.Slot.LASER)) {
+            pose.pushPose();
+            pose.translate(0.02F, -0.055F, -0.24F);
+            pose.mulPose(Axis.YP.rotationDegrees(180.0F));
+            pose.scale(0.4F, 0.4F, 0.4F);
+            itemRenderer.renderStatic(WeaponAttachments.icon(WeaponAttachments.Slot.LASER),
+                  ItemDisplayContext.FIXED, event.getPackedLight(), OverlayTexture.NO_OVERLAY, pose,
+                  event.getMultiBufferSource(), player.level(), 0);
+            pose.popPose();
+        }
+        if (WeaponAttachments.has(event.getItemStack(), WeaponAttachments.Slot.ACCELERATOR)) {
+            pose.pushPose();
+            pose.translate(0.03F, -0.035F, -0.12F);
+            pose.mulPose(Axis.YP.rotationDegrees(180.0F));
+            pose.scale(0.45F, 0.45F, 0.45F);
+            itemRenderer.renderStatic(WeaponAttachments.icon(WeaponAttachments.Slot.ACCELERATOR),
+                  ItemDisplayContext.FIXED, event.getPackedLight(), OverlayTexture.NO_OVERLAY, pose,
+                  event.getMultiBufferSource(), player.level(), 0);
+            pose.popPose();
         }
     }
 
@@ -181,6 +364,9 @@ public final class WeaponAnim {
         }
         if (weapon instanceof PlasmaRifleItem) {
             return 0.55F;
+        }
+        if (weapon instanceof MinigunItem) {
+            return 0.35F;
         }
         return 0.7F;
     }

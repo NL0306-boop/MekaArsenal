@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import dev.nl0306.mekaarsenal.MekaArsenal;
 import dev.nl0306.mekaarsenal.content.ModulePhotonCloak;
 import dev.nl0306.mekaarsenal.content.weapon.AmmoCanisterItem;
+import dev.nl0306.mekaarsenal.content.weapon.WeaponAttachments;
 import dev.nl0306.mekaarsenal.content.weapon.ItemEnergyWeapon;
 import dev.nl0306.mekaarsenal.content.weapon.GaussShotgunItem;
 import dev.nl0306.mekaarsenal.content.weapon.PlasmaRifleItem;
@@ -54,6 +55,20 @@ public class MekaArsenalClientEvents {
     }
 
     @SubscribeEvent
+    public static void onClientTick(net.neoforged.neoforge.client.event.ClientTickEvent.Post event) {
+        Minecraft mc = Minecraft.getInstance();
+        Player player = mc.player;
+        if (player == null || mc.screen != null) {
+            return;
+        }
+        while (MekaArsenalClient.AMMO_KEY.consumeClick()) {
+            if (findWeapon(player).getItem() instanceof ItemEnergyWeapon) {
+                mc.setScreen(new AmmoWheelScreen());
+            }
+        }
+    }
+
+    @SubscribeEvent
     public static void onComputeFov(ComputeFovModifierEvent event) {
         Player player = event.getPlayer();
         if (!(findWeapon(player).getItem() instanceof ItemEnergyWeapon weapon)) {
@@ -67,6 +82,9 @@ public class MekaArsenalClientEvents {
                 zoom = 0.5F;
             } else {
                 zoom = 0.7F;
+            }
+            if (WeaponAttachments.has(findWeapon(player), WeaponAttachments.Slot.OPTIC)) {
+                zoom *= 0.45F;
             }
             event.setNewFovModifier(event.getNewFovModifier() * zoom);
         }
@@ -96,6 +114,11 @@ public class MekaArsenalClientEvents {
         }
         if (!MekaArsenalClient.AIM_KEY.isDown()) {
             return;
+        }
+        boolean optic = WeaponAttachments.has(player.getMainHandItem(), WeaponAttachments.Slot.OPTIC);
+        if (optic) {
+            divisor = Math.min(3, divisor - 2);
+            frame = 0xFF8CFFE8;
         }
         GuiGraphics gfx = event.getGuiGraphics();
         int w = gfx.guiWidth();

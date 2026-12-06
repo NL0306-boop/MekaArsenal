@@ -1,7 +1,9 @@
 package dev.nl0306.mekaarsenal.network;
 
 import dev.nl0306.mekaarsenal.MekaArsenal;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -20,6 +22,22 @@ public final class MekaArsenalNetwork {
         PayloadRegistrar registrar = event.registrar("1");
         registrar.playToClient(BeamPayload.TYPE, BeamPayload.STREAM_CODEC, (payload, context) ->
               context.enqueueWork(() -> dev.nl0306.mekaarsenal.client.BeamRenderer.addBeam(payload)));
+        registrar.playToServer(AmmoSelectPayload.TYPE, AmmoSelectPayload.STREAM_CODEC,
+              (payload, context) -> context.enqueueWork(() -> {
+                  if (context.player() instanceof ServerPlayer serverPlayer) {
+                      AmmoSelectPayload.handle(payload, serverPlayer);
+                  }
+              }));
+        registrar.playToServer(AttachmentSelectPayload.TYPE, AttachmentSelectPayload.STREAM_CODEC,
+              (payload, context) -> context.enqueueWork(() -> {
+                  if (context.player() instanceof ServerPlayer serverPlayer) {
+                      AttachmentSelectPayload.handle(payload, serverPlayer);
+                  }
+              }));
+    }
+
+    public static void sendToServer(CustomPacketPayload payload) {
+        net.neoforged.neoforge.network.PacketDistributor.sendToServer(payload);
     }
 
     public static void sendBeam(ServerLevel level, Vec3 from, Vec3 to, int color) {

@@ -11,6 +11,8 @@ import dev.nl0306.mekaarsenal.content.ArmorModuleSupport;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalBlocks;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalDamageTypes;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalEntities;
+import dev.nl0306.mekaarsenal.registries.MekaArsenalSounds;
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalItems;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalMenus;
@@ -42,6 +44,10 @@ public class MekaArsenal {
     public static final String MODID = "mekaarsenal";
     public static final Logger LOGGER = LogUtils.getLogger();
 
+    public static ResourceLocation id(String path) {
+        return ResourceLocation.fromNamespaceAndPath(MODID, path);
+    }
+
     public MekaArsenal(IEventBus modEventBus, ModContainer modContainer) {
         MekaArsenalModules.MODULES.register(modEventBus);
         MekaArsenalItems.ITEMS.register(modEventBus);
@@ -52,6 +58,7 @@ public class MekaArsenal {
         MekaArsenalEntities.ENTITY_TYPES.register(modEventBus);
         MekaArsenalDamageTypes.DAMAGE_TYPES.register(modEventBus);
         MekaArsenalDataComponents.DATA_COMPONENTS.register(modEventBus);
+        MekaArsenalSounds.SOUNDS.register(modEventBus);
 
         modEventBus.addListener(this::addCreative);
         modEventBus.addListener(this::registerCapabilities);
@@ -89,6 +96,10 @@ public class MekaArsenal {
             event.accept(MekaArsenalItems.RAILGUN.get());
             event.accept(MekaArsenalItems.PLASMA_RIFLE.get());
             event.accept(MekaArsenalItems.GAUSS_SHOTGUN.get());
+            event.accept(MekaArsenalItems.MINIGUN.get());
+            event.accept(MekaArsenalItems.ATTACHMENT_OPTIC.get());
+            event.accept(MekaArsenalItems.ATTACHMENT_LASER.get());
+            event.accept(MekaArsenalItems.ATTACHMENT_ACCELERATOR.get());
             event.accept(MekaArsenalItems.TURRET_UPGRADE_ADVANCED.get());
             event.accept(MekaArsenalItems.TURRET_UPGRADE_ELITE.get());
             event.accept(MekaArsenalItems.TURRET_UPGRADE_ATOMIC.get());
@@ -100,6 +111,7 @@ public class MekaArsenal {
             event.accept(MekaArsenalItems.RAILGUN.get());
             event.accept(MekaArsenalItems.PLASMA_RIFLE.get());
             event.accept(MekaArsenalItems.GAUSS_SHOTGUN.get());
+            event.accept(MekaArsenalItems.MINIGUN.get());
         }
     }
 
@@ -107,6 +119,7 @@ public class MekaArsenal {
         registerGunModuleContainer(MekaArsenalItems.RAILGUN);
         registerGunModuleContainer(MekaArsenalItems.PLASMA_RIFLE);
         registerGunModuleContainer(MekaArsenalItems.GAUSS_SHOTGUN);
+        registerGunModuleContainer(MekaArsenalItems.MINIGUN);
         for (java.util.Map.Entry<Item, java.util.Set<Holder<? extends ModuleData<?>>>> entry
               : ArmorModuleSupport.table().entrySet()) {
             String method = MODID + ":add_modules_" + BuiltInRegistries.ITEM.getKey(entry.getKey()).getPath();
@@ -150,7 +163,8 @@ public class MekaArsenal {
                     ? (int) Math.min(Integer.MAX_VALUE, weapon.getCapacity(stack))
                     : 0);
         event.registerItem(Capabilities.EnergyStorage.ITEM, weaponEnergy, MekaArsenalItems.RAILGUN.get(),
-              MekaArsenalItems.PLASMA_RIFLE.get(), MekaArsenalItems.GAUSS_SHOTGUN.get());
+              MekaArsenalItems.PLASMA_RIFLE.get(), MekaArsenalItems.GAUSS_SHOTGUN.get(),
+              MekaArsenalItems.MINIGUN.get());
         event.registerItem(Capabilities.EnergyStorage.ITEM,
               (stack, side) -> new ComponentEnergyStorage(stack, MekaArsenalDataComponents.ENERGY.get(),
                     (int) Math.min(Integer.MAX_VALUE, dev.nl0306.mekaarsenal.MekaArsenalConfig.DRONE_CAPACITY.get())),

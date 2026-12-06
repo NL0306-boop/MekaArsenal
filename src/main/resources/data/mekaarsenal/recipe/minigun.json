@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": { "item": "mekanism:alloy_atomic" },
+    "S": { "tag": "c:ingots/steel" },
+    "C": { "item": "mekanism:steel_casing" },
+    "E": { "item": "mekanism:energy_tablet" },
+    "G": { "item": "mekanism:ingot_refined_glowstone" }
+  },
+  "pattern": [
+    " GE",
+    "ACG",
+    "SSA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekaarsenal:minigun"
+  }
+}

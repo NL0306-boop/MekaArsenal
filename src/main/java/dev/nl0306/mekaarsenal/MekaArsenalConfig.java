@@ -238,6 +238,31 @@ public class MekaArsenalConfig {
           .comment("Fire ticks applied to targets hit by the Plasma Rifle.")
           .defineInRange("plasmaRifle.fireTicks", 60, 0, Integer.MAX_VALUE);
 
+
+    public static final ModConfigSpec.DoubleValue MINIGUN_DAMAGE = BUILDER
+          .comment("Damage dealt by each Minigun shot.")
+          .defineInRange("minigun.damage", 3.5, 0.0, 10000.0);
+
+    public static final ModConfigSpec.LongValue MINIGUN_ENERGY_PER_SHOT = BUILDER
+          .comment("Energy (FE) consumed per Minigun shot.")
+          .defineInRange("minigun.energyPerShot", 900L, 0L, Long.MAX_VALUE);
+
+    public static final ModConfigSpec.LongValue MINIGUN_CAPACITY = BUILDER
+          .comment("Internal energy (FE) capacity of the Minigun.")
+          .defineInRange("minigun.capacity", 1500000L, 0L, Long.MAX_VALUE);
+
+    public static final ModConfigSpec.IntValue MINIGUN_SPINUP_TICKS = BUILDER
+          .comment("Spin-up time (ticks) before the Minigun starts firing.")
+          .defineInRange("minigun.spinupTicks", 30, 0, 200);
+
+    public static final ModConfigSpec.IntValue MINIGUN_FIRE_INTERVAL = BUILDER
+          .comment("Interval (ticks) between Minigun shots while firing.")
+          .defineInRange("minigun.fireInterval", 3, 1, 40);
+
+    public static final ModConfigSpec.DoubleValue MINIGUN_RANGE = BUILDER
+          .comment("Maximum Minigun beam range.")
+          .defineInRange("minigun.range", 40.0, 8.0, 256.0);
+
     public static final ModConfigSpec.LongValue CELL_UNIT_ENERGY = BUILDER
           .comment("Energy (FE) capacity added to a weapon per installed Extended Cell Unit.")
           .defineInRange("cellUnit.energy", 2000000L, 0L, Long.MAX_VALUE);

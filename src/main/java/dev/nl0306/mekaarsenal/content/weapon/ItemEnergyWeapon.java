@@ -84,7 +84,12 @@ public abstract class ItemEnergyWeapon extends Item {
     }
 
     protected double getDamageMultiplier(ItemStack stack) {
-        return 1.0 + getInstalledUnits(stack, MekaArsenalModules.AMPLIFIER_UNIT) * MekaArsenalConfig.AMPLIFIER_UNIT_DAMAGE_PERCENT.get();
+        return (1.0 + getInstalledUnits(stack, MekaArsenalModules.AMPLIFIER_UNIT)
+              * MekaArsenalConfig.AMPLIFIER_UNIT_DAMAGE_PERCENT.get()) * WeaponAttachments.damageBonus(stack);
+    }
+
+    protected float getPushFactor() {
+        return 0.12F;
     }
 
     protected static <MODULE extends ICustomModule<MODULE>> int getInstalledUnits(ItemStack stack,
@@ -131,7 +136,8 @@ public abstract class ItemEnergyWeapon extends Item {
         }
         level.playSound(null, player.getX(), player.getY(), player.getZ(), getFireSound(), SoundSource.PLAYERS, 1.0F, getFirePitch());
         level.playSound(null, player.getX(), player.getY(), player.getZ(), getFireSound(), SoundSource.PLAYERS, 0.4F, getFirePitch() * 0.55F);
-        player.push(-direction.x * 0.12, 0.06, -direction.z * 0.12);
+        float push = getPushFactor();
+        player.push(-direction.x * push, push * 0.5, -direction.z * push);
         player.hurtMarked = true;
     }
 
@@ -211,24 +217,130 @@ public abstract class ItemEnergyWeapon extends Item {
             }
             int next = current + 1;
             if (next >= available.size()) {
-                if (!loaded.isEmpty()) {
-                    giveBackCartridge(player, loaded);
-                }
-                stack.remove(MekaArsenalDataComponents.CHEMICAL_CONTENT.get());
+                unloadChemical(player, stack);
                 player.displayClientMessage(Component.translatable("msg.mekaarsenal.weapon.cartridge_none"), true);
             } else {
-                ChemicalStack chosen = available.get(next);
-                if (!loaded.isEmpty()) {
-                    giveBackCartridge(player, loaded);
-                }
-                stack.set(MekaArsenalDataComponents.CHEMICAL_CONTENT.get(), chosen.copy());
-                takeCartridge(player, chosen);
+                loadChemical(player, stack, available.get(next));
                 player.displayClientMessage(Component.translatable("msg.mekaarsenal.weapon.cartridge_loaded",
-                      chosen.getTextComponent()), true);
+                      available.get(next).getTextComponent()), true);
             }
             level.playSound(null, player.blockPosition(), SoundEvents.CROSSBOW_LOADING_END.value(), SoundSource.PLAYERS, 0.7F, 1.25F);
         }
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
+    }
+
+    public static List<ChemicalStack> listCartridgeChemicals(Player player) {
+        List<ChemicalStack> available = new ArrayList<>();
+        for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
+            ItemStack candidate = player.getInventory().getItem(i);
+            if (!(candidate.getItem() instanceof ChemicalCartridgeItem)) {
+                continue;
+            }
+            ChemicalStack content = ChemicalCartridgeItem.getContent(candidate);
+            if (content.isEmpty() || content.getAmount() <= 0) {
+                continue;
+            }
+            boolean duplicate = false;
+            for (ChemicalStack existing : available) {
+                if (ChemicalStack.isSameChemical(existing, content)) {
+                    duplicate = true;
+                    break;
+                }
+            }
+            if (!duplicate) {
+                available.add(content);
+            }
+        }
+        return available;
+    }
+
+    public static boolean loadChemical(Player player, ItemStack weapon, ChemicalStack content) {
+        ChemicalStack loaded = getLoadedChemical(weapon);
+        if (!loaded.isEmpty() && ChemicalStack.isSameChemical(loaded, content)) {
+            return false;
+        }
+        for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
+            ItemStack candidate = player.getInventory().getItem(i);
+            if (!(candidate.getItem() instanceof ChemicalCartridgeItem)) {
+                continue;
+            }
+            ChemicalStack cartridgeContent = ChemicalCartridgeItem.getContent(candidate);
+            if (!cartridgeContent.isEmpty() && ChemicalStack.isSameChemical(cartridgeContent, content)) {
+                if (!loaded.isEmpty()) {
+                    giveBackCartridge(player, loaded);
+                }
+                weapon.remove(MekaArsenalDataComponents.AMMO_TYPE.get());
+                weapon.remove(MekaArsenalDataComponents.DOSES.get());
+                weapon.set(MekaArsenalDataComponents.CHEMICAL_CONTENT.get(), cartridgeContent.copy());
+                candidate.shrink(1);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static boolean loadCanister(Player player, ItemStack weapon, AmmoCanisterItem.Type type) {
+        AmmoCanisterItem.Type loadedType = AmmoCanisterItem.getLoadedType(weapon);
+        if (loadedType == type) {
+            return false;
+        }
+        for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
+            ItemStack candidate = player.getInventory().getItem(i);
+            if (candidate.getItem() instanceof AmmoCanisterItem canister
+                  && canister.getType() == type && AmmoCanisterItem.getDoses(candidate) > 0) {
+                giveBackLoadedCanister(player, weapon);
+                weapon.remove(MekaArsenalDataComponents.CHEMICAL_CONTENT.get());
+                int doses = Math.min(AmmoCanisterItem.getDoses(candidate), AmmoCanisterItem.MAX_WEAPON_DOSES);
+                weapon.set(MekaArsenalDataComponents.AMMO_TYPE.get(), type);
+                weapon.set(MekaArsenalDataComponents.DOSES.get(), doses);
+                int left = AmmoCanisterItem.getDoses(candidate) - doses;
+                if (left > 0) {
+                    candidate.set(MekaArsenalDataComponents.DOSES.get(), left);
+                } else {
+                    candidate.shrink(1);
+                }
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static boolean unloadChemical(Player player, ItemStack weapon) {
+        ChemicalStack loaded = getLoadedChemical(weapon);
+        if (!loaded.isEmpty()) {
+            giveBackCartridge(player, loaded);
+            weapon.remove(MekaArsenalDataComponents.CHEMICAL_CONTENT.get());
+            return true;
+        }
+        return giveBackLoadedCanister(player, weapon);
+    }
+
+    private static boolean giveBackLoadedCanister(Player player, ItemStack weapon) {
+        AmmoCanisterItem.Type loadedType = AmmoCanisterItem.getLoadedType(weapon);
+        if (loadedType == null) {
+            return false;
+        }
+        int doses = AmmoCanisterItem.getLoadedDoses(weapon);
+        Item item = canisterItemOf(loadedType);
+        if (item != null) {
+            ItemStack canister = new ItemStack(item);
+            canister.set(MekaArsenalDataComponents.DOSES.get(), doses);
+            player.getInventory().placeItemBackInInventory(canister);
+        }
+        weapon.remove(MekaArsenalDataComponents.AMMO_TYPE.get());
+        weapon.remove(MekaArsenalDataComponents.DOSES.get());
+        return true;
+    }
+
+    public static Item canisterItemOf(AmmoCanisterItem.Type type) {
+        return switch (type) {
+            case POLONIUM -> MekaArsenalItems.POLONIUM_CANISTER.get();
+            case YELLOWCAKE -> MekaArsenalItems.YELLOWCAKE_CANISTER.get();
+            case INCENDIARY -> MekaArsenalItems.INCENDIARY_CANISTER.get();
+            case CRYO -> MekaArsenalItems.CRYO_CANISTER.get();
+            case EXPLOSIVE -> MekaArsenalItems.EXPLOSIVE_CANISTER.get();
+            case POISON, ACID -> null;
+        };
     }
 
     private static void giveBackCartridge(Player player, ChemicalStack content) {
@@ -346,6 +458,8 @@ public abstract class ItemEnergyWeapon extends Item {
         }
         tooltip.add(Component.translatable("tooltip.mekaarsenal.weapon.swap_hint").withStyle(ChatFormatting.DARK_GRAY));
         tooltip.add(Component.translatable("tooltip.mekaarsenal.weapon.aim_hint").withStyle(ChatFormatting.DARK_GRAY));
+        tooltip.add(Component.translatable("tooltip.mekaarsenal.weapon.wheel_hint").withStyle(ChatFormatting.DARK_GRAY));
+        WeaponAttachments.appendTooltips(stack, tooltip);
     }
 
     @Override

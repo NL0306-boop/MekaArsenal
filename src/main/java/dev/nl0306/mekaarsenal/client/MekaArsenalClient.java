@@ -3,10 +3,14 @@ package dev.nl0306.mekaarsenal.client;
 import dev.nl0306.mekaarsenal.MekaArsenal;
 import dev.nl0306.mekaarsenal.content.weapon.ItemEnergyWeapon;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalBlockEntities;
+import dev.nl0306.mekaarsenal.registries.MekaArsenalDataComponents;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalEntities;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalItems;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalMenus;
 import mekanism.api.chemical.ChemicalStack;
+import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
+import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
+import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.renderer.item.ItemProperties;
@@ -30,11 +34,25 @@ public class MekaArsenalClient {
     public static final KeyMapping AIM_KEY = new KeyMapping("key.mekaarsenal.aim", KeyConflictContext.IN_GAME,
           InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_Z, "keycategory.mekaarsenal");
 
+    public static final KeyMapping AMMO_KEY = new KeyMapping("key.mekaarsenal.ammo_wheel", KeyConflictContext.IN_GAME,
+          InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_R, "keycategory.mekaarsenal");
+
     private static final ResourceLocation LOADED_PROPERTY = ResourceLocation.fromNamespaceAndPath(MekaArsenal.MODID, "loaded");
 
     @SubscribeEvent
     public static void onRegisterKeys(RegisterKeyMappingsEvent event) {
         event.register(AIM_KEY);
+        event.register(AMMO_KEY);
+    }
+
+    @SubscribeEvent
+    public static void onRegisterClientExtensions(RegisterClientExtensionsEvent event) {
+        event.registerItem(new IClientItemExtensions() {
+            @Override
+            public BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                return MinigunRenderer.INSTANCE;
+            }
+        }, MekaArsenalItems.MINIGUN.get());
     }
 
     @SubscribeEvent
@@ -48,6 +66,10 @@ public class MekaArsenalClient {
             registerLoadedProperty(MekaArsenalItems.RAILGUN.get());
             registerLoadedProperty(MekaArsenalItems.PLASMA_RIFLE.get());
             registerLoadedProperty(MekaArsenalItems.GAUSS_SHOTGUN.get());
+            registerLoadedProperty(MekaArsenalItems.MINIGUN.get());
+            ItemProperties.register(MekaArsenalItems.MINIGUN.get(),
+                  ResourceLocation.fromNamespaceAndPath(MekaArsenal.MODID, "part"),
+                  (stack, level, entity, seed) -> stack.getOrDefault(MekaArsenalDataComponents.PART_MODEL.get(), 0));
         });
     }
 

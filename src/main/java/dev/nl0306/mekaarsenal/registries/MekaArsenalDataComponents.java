@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import dev.nl0306.mekaarsenal.MekaArsenal;
 import dev.nl0306.mekaarsenal.content.weapon.AmmoCanisterItem;
 import io.netty.buffer.ByteBuf;
+import java.util.List;
 import mekanism.api.chemical.ChemicalStack;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
@@ -43,5 +44,23 @@ public class MekaArsenalDataComponents {
                       .xmap(index -> AmmoCanisterItem.Type.values()[index], AmmoCanisterItem.Type::ordinal))
                 .networkSynchronized(ByteBufCodecs.idMapper(
                       index -> AmmoCanisterItem.Type.values()[index], AmmoCanisterItem.Type::ordinal))
+                .build());
+
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> PART_MODEL =
+          DATA_COMPONENTS.register("part_model", () -> DataComponentType.<Integer>builder()
+                .persistent(Codec.INT)
+                .networkSynchronized(ByteBufCodecs.VAR_INT)
+                .build());
+
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Boolean>> SPUN =
+          DATA_COMPONENTS.register("spun", () -> DataComponentType.<Boolean>builder()
+                .persistent(Codec.BOOL)
+                .networkSynchronized(ByteBufCodecs.BOOL)
+                .build());
+
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<List<String>>> ATTACHMENTS =
+          DATA_COMPONENTS.register("attachments", () -> DataComponentType.<List<String>>builder()
+                .persistent(Codec.STRING.listOf())
+                .networkSynchronized(ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list()))
                 .build());
 }

@@ -3,8 +3,11 @@ package dev.nl0306.mekaarsenal.registries;
 import dev.nl0306.mekaarsenal.MekaArsenal;
 import dev.nl0306.mekaarsenal.content.drone.TurretDroneItem;
 import dev.nl0306.mekaarsenal.content.weapon.AmmoCanisterItem;
+import dev.nl0306.mekaarsenal.content.weapon.AttachmentItem;
 import dev.nl0306.mekaarsenal.content.weapon.ChemicalCartridgeItem;
 import dev.nl0306.mekaarsenal.content.weapon.GaussShotgunItem;
+import dev.nl0306.mekaarsenal.content.weapon.MinigunItem;
+import dev.nl0306.mekaarsenal.content.weapon.WeaponAttachments;
 import dev.nl0306.mekaarsenal.content.weapon.PlasmaRifleItem;
 import dev.nl0306.mekaarsenal.content.weapon.RailgunItem;
 import mekanism.common.item.ItemModule;
@@ -83,6 +86,18 @@ public class MekaArsenalItems {
 
     public static final DeferredItem<GaussShotgunItem> GAUSS_SHOTGUN = ITEMS.register("gauss_shotgun",
           () -> new GaussShotgunItem(new Item.Properties().stacksTo(1)));
+
+    public static final DeferredItem<MinigunItem> MINIGUN = ITEMS.register("minigun",
+          () -> new MinigunItem(new Item.Properties().stacksTo(1)));
+
+    public static final DeferredItem<AttachmentItem> ATTACHMENT_OPTIC = ITEMS.register("attachment_optic",
+          () -> new AttachmentItem(WeaponAttachments.Slot.OPTIC, new Item.Properties()));
+
+    public static final DeferredItem<AttachmentItem> ATTACHMENT_LASER = ITEMS.register("attachment_laser",
+          () -> new AttachmentItem(WeaponAttachments.Slot.LASER, new Item.Properties()));
+
+    public static final DeferredItem<AttachmentItem> ATTACHMENT_ACCELERATOR = ITEMS.register("attachment_accelerator",
+          () -> new AttachmentItem(WeaponAttachments.Slot.ACCELERATOR, new Item.Properties()));
 
     public static final DeferredItem<Item> TURRET_UPGRADE_ADVANCED = ITEMS.register("turret_upgrade_advanced",
           () -> new Item(new Item.Properties()));
