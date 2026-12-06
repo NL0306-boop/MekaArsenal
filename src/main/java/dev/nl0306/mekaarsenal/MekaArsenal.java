@@ -8,6 +8,8 @@ import mekanism.api.MekanismAPI;
 import mekanism.api.MekanismIMC;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalBlocks;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalDamageTypes;
+import dev.nl0306.mekaarsenal.registries.MekaArsenalEntities;
+import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalItems;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalModules;
 import mekanism.api.security.IBlockSecurityUtils;
@@ -43,11 +45,13 @@ public class MekaArsenal {
         MekaArsenalBlocks.BLOCKS.register(modEventBus);
         MekaArsenalBlocks.ITEMS.register(modEventBus);
         MekaArsenalBlockEntities.BLOCK_ENTITIES.register(modEventBus);
+        MekaArsenalEntities.ENTITY_TYPES.register(modEventBus);
         MekaArsenalDamageTypes.DAMAGE_TYPES.register(modEventBus);
         MekaArsenalDataComponents.DATA_COMPONENTS.register(modEventBus);
 
         modEventBus.addListener(this::addCreative);
         modEventBus.addListener(this::registerCapabilities);
+        modEventBus.addListener(this::registerAttributes);
         modEventBus.addListener(this::enqueueIMC);
 
         NeoForge.EVENT_BUS.register(new MekaArsenalEvents());
@@ -84,6 +88,7 @@ public class MekaArsenal {
             event.accept(MekaArsenalItems.TURRET_UPGRADE_ADVANCED.get());
             event.accept(MekaArsenalItems.TURRET_UPGRADE_ELITE.get());
             event.accept(MekaArsenalItems.TURRET_UPGRADE_ATOMIC.get());
+            event.accept(MekaArsenalItems.TURRET_DRONE_ITEM.get());
         } else if (event.getTabKey() == CreativeModeTabs.COMBAT) {
             event.accept(MekaArsenalBlocks.LASER_TURRET_ITEM.get());
             event.accept(MekaArsenalBlocks.CHEMICAL_TURRET_ITEM.get());
@@ -129,5 +134,13 @@ public class MekaArsenal {
                     : 0);
         event.registerItem(Capabilities.EnergyStorage.ITEM, weaponEnergy, MekaArsenalItems.RAILGUN.get(),
               MekaArsenalItems.PLASMA_RIFLE.get(), MekaArsenalItems.GAUSS_SHOTGUN.get());
+        event.registerItem(Capabilities.EnergyStorage.ITEM,
+              (stack, side) -> new ComponentEnergyStorage(stack, MekaArsenalDataComponents.ENERGY.get(),
+                    (int) Math.min(Integer.MAX_VALUE, dev.nl0306.mekaarsenal.MekaArsenalConfig.DRONE_CAPACITY.get())),
+              MekaArsenalItems.TURRET_DRONE_ITEM.get());
+    }
+
+    private void registerAttributes(EntityAttributeCreationEvent event) {
+        event.put(MekaArsenalEntities.TURRET_DRONE.get(), dev.nl0306.mekaarsenal.content.drone.TurretDroneEntity.createAttributes().build());
     }
 }

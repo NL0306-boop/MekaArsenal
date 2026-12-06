@@ -45,5 +45,6 @@ public class MekaArsenalJeiPlugin implements IModPlugin {
         registration.addIngredientInfo(MekaArsenalItems.TURRET_UPGRADE_ADVANCED.get(), Component.translatable("description.mekaarsenal.turret_upgrade_advanced"));
         registration.addIngredientInfo(MekaArsenalItems.TURRET_UPGRADE_ELITE.get(), Component.translatable("description.mekaarsenal.turret_upgrade_elite"));
         registration.addIngredientInfo(MekaArsenalItems.TURRET_UPGRADE_ATOMIC.get(), Component.translatable("description.mekaarsenal.turret_upgrade_atomic"));
+        registration.addIngredientInfo(MekaArsenalItems.TURRET_DRONE_ITEM.get(), Component.translatable("description.mekaarsenal.turret_drone"));
     }
 }

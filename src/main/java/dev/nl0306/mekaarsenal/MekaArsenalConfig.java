@@ -190,6 +190,30 @@ public class MekaArsenalConfig {
           .comment("Cooldown (ticks) between Gauss Shotgun shots.")
           .defineInRange("gauss.cooldownTicks", 25, 1, Integer.MAX_VALUE);
 
+    public static final ModConfigSpec.DoubleValue DRONE_HEALTH = BUILDER
+          .comment("Max health of the Turret Drone.")
+          .defineInRange("drone.health", 20.0, 1.0, 1000.0);
+
+    public static final ModConfigSpec.DoubleValue DRONE_DAMAGE = BUILDER
+          .comment("Damage dealt by a Turret Drone shot.")
+          .defineInRange("drone.damage", 6.0, 0.0, 1000.0);
+
+    public static final ModConfigSpec.DoubleValue DRONE_RANGE = BUILDER
+          .comment("Target search range of the Turret Drone.")
+          .defineInRange("drone.range", 16.0, 2.0, 64.0);
+
+    public static final ModConfigSpec.LongValue DRONE_ENERGY_PER_SHOT = BUILDER
+          .comment("Energy (FE) consumed per Turret Drone shot (also the minimum energy required to deploy).")
+          .defineInRange("drone.energyPerShot", 2000L, 0L, Long.MAX_VALUE);
+
+    public static final ModConfigSpec.LongValue DRONE_CAPACITY = BUILDER
+          .comment("Internal energy (FE) capacity of the Turret Drone.")
+          .defineInRange("drone.capacity", 1000000L, 0L, Long.MAX_VALUE);
+
+    public static final ModConfigSpec.IntValue DRONE_COOLDOWN_TICKS = BUILDER
+          .comment("Cooldown (ticks) between Turret Drone shots.")
+          .defineInRange("drone.cooldownTicks", 30, 1, Integer.MAX_VALUE);
+
     public static final ModConfigSpec.DoubleValue PLASMA_RIFLE_DAMAGE = BUILDER
           .comment("Damage dealt by a Plasma Rifle shot.")
           .defineInRange("plasmaRifle.damage", 9.0, 0.0, 10000.0);

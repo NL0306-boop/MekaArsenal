@@ -1,6 +1,7 @@
 package dev.nl0306.mekaarsenal.registries;
 
 import dev.nl0306.mekaarsenal.MekaArsenal;
+import dev.nl0306.mekaarsenal.content.drone.TurretDroneItem;
 import dev.nl0306.mekaarsenal.content.weapon.AmmoCanisterItem;
 import dev.nl0306.mekaarsenal.content.weapon.ChemicalCartridgeItem;
 import dev.nl0306.mekaarsenal.content.weapon.GaussShotgunItem;
@@ -91,4 +92,7 @@ public class MekaArsenalItems {
 
     public static final DeferredItem<Item> TURRET_UPGRADE_ATOMIC = ITEMS.register("turret_upgrade_atomic",
           () -> new Item(new Item.Properties()));
+
+    public static final DeferredItem<TurretDroneItem> TURRET_DRONE_ITEM = ITEMS.register("turret_drone",
+          () -> new TurretDroneItem(new Item.Properties().stacksTo(1)));
 }

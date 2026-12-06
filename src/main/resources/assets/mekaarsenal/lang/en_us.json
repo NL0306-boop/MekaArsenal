@@ -92,5 +92,9 @@
   "turret_tier.mekaarsenal.basic": "Basic",
   "turret_tier.mekaarsenal.advanced": "Advanced",
   "turret_tier.mekaarsenal.elite": "Elite",
-  "turret_tier.mekaarsenal.atomic": "Atomic"
+  "turret_tier.mekaarsenal.atomic": "Atomic",
+  "item.mekaarsenal.turret_drone": "Turret Drone",
+  "description.mekaarsenal.turret_drone": "A deployable flying turret that orbits you and automatically shoots nearby monsters, drawing power from its internal battery. Right-click to deploy, shift-right-click the drone to recall it. It keeps its energy when recalled or destroyed.",
+  "tooltip.mekaarsenal.turret_drone.usage": "Right-click: deploy - Shift-click drone: recall",
+  "entity.mekaarsenal.turret_drone": "Turret Drone"
 }
