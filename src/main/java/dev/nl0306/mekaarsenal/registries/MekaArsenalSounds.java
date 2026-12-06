@@ -31,4 +31,13 @@ public class MekaArsenalSounds {
 
     public static final DeferredHolder<SoundEvent, SoundEvent> MINIGUN_SPINDOWN =
           SOUNDS.register("minigun_spindown", () -> SoundEvent.createVariableRangeEvent(MekaArsenal.id("minigun_spindown")));
+
+    public static final DeferredHolder<SoundEvent, SoundEvent> LAUNCHER_SHOT =
+          SOUNDS.register("launcher_shot", () -> SoundEvent.createVariableRangeEvent(MekaArsenal.id("launcher_shot")));
+
+    public static final DeferredHolder<SoundEvent, SoundEvent> FLAK_FIRE =
+          SOUNDS.register("flak_fire", () -> SoundEvent.createVariableRangeEvent(MekaArsenal.id("flak_fire")));
+
+    public static final DeferredHolder<SoundEvent, SoundEvent> ROCKET_LAUNCH =
+          SOUNDS.register("rocket_launch", () -> SoundEvent.createVariableRangeEvent(MekaArsenal.id("rocket_launch")));
 }

@@ -84,6 +84,8 @@ public class MekaArsenal {
             event.accept(MekaArsenalItems.MODULE_KINETIC_ACCUMULATOR.get());
             event.accept(MekaArsenalItems.MODULE_PHOTON_CLOAK.get());
             event.accept(MekaArsenalItems.MODULE_THERMAL_SIGHT.get());
+            event.accept(MekaArsenalItems.MODULE_WRIST_BLADES.get());
+            event.accept(MekaArsenalItems.MODULE_SHOULDER_ROCKETS.get());
             event.accept(MekaArsenalItems.POLONIUM_CANISTER.get());
             event.accept(MekaArsenalItems.YELLOWCAKE_CANISTER.get());
             event.accept(MekaArsenalItems.INCENDIARY_CANISTER.get());
@@ -104,6 +106,11 @@ public class MekaArsenal {
             event.accept(MekaArsenalItems.TURRET_UPGRADE_ELITE.get());
             event.accept(MekaArsenalItems.TURRET_UPGRADE_ATOMIC.get());
             event.accept(MekaArsenalItems.TURRET_DRONE_ITEM.get());
+            event.accept(MekaArsenalItems.GRENADE_LAUNCHER.get());
+            event.accept(MekaArsenalItems.SMOKE_GRENADE_SMALL.get());
+            event.accept(MekaArsenalItems.SMOKE_GRENADE_LARGE.get());
+            event.accept(MekaArsenalItems.SUIT_ROCKET.get());
+            event.accept(MekaArsenalBlocks.FLAK_TURRET_ITEM.get());
         } else if (event.getTabKey() == CreativeModeTabs.COMBAT) {
             event.accept(MekaArsenalBlocks.LASER_TURRET_ITEM.get());
             event.accept(MekaArsenalBlocks.CHEMICAL_TURRET_ITEM.get());
@@ -112,10 +119,15 @@ public class MekaArsenal {
             event.accept(MekaArsenalItems.PLASMA_RIFLE.get());
             event.accept(MekaArsenalItems.GAUSS_SHOTGUN.get());
             event.accept(MekaArsenalItems.MINIGUN.get());
+            event.accept(MekaArsenalItems.GRENADE_LAUNCHER.get());
+            event.accept(MekaArsenalItems.SMOKE_GRENADE_SMALL.get());
+            event.accept(MekaArsenalItems.SMOKE_GRENADE_LARGE.get());
+            event.accept(MekaArsenalBlocks.FLAK_TURRET_ITEM.get());
         }
     }
 
     private void enqueueIMC(InterModEnqueueEvent event) {
+        MekanismIMC.addMekaSuitBodyarmorModules(MekaArsenalModules.WRIST_BLADES, MekaArsenalModules.SHOULDER_ROCKETS);
         registerGunModuleContainer(MekaArsenalItems.RAILGUN);
         registerGunModuleContainer(MekaArsenalItems.PLASMA_RIFLE);
         registerGunModuleContainer(MekaArsenalItems.GAUSS_SHOTGUN);
@@ -164,7 +176,7 @@ public class MekaArsenal {
                     : 0);
         event.registerItem(Capabilities.EnergyStorage.ITEM, weaponEnergy, MekaArsenalItems.RAILGUN.get(),
               MekaArsenalItems.PLASMA_RIFLE.get(), MekaArsenalItems.GAUSS_SHOTGUN.get(),
-              MekaArsenalItems.MINIGUN.get());
+              MekaArsenalItems.MINIGUN.get(), MekaArsenalItems.GRENADE_LAUNCHER.get());
         event.registerItem(Capabilities.EnergyStorage.ITEM,
               (stack, side) -> new ComponentEnergyStorage(stack, MekaArsenalDataComponents.ENERGY.get(),
                     (int) Math.min(Integer.MAX_VALUE, dev.nl0306.mekaarsenal.MekaArsenalConfig.DRONE_CAPACITY.get())),

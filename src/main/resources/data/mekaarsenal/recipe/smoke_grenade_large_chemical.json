@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "mekaarsenal:smoke_grenade_large"
+    },
+    {
+      "item": "mekaarsenal:chemical_cartridge"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekaarsenal:smoke_grenade_large",
+    "components": {
+      "mekaarsenal:chemical_charge": true
+    }
+  }
+}

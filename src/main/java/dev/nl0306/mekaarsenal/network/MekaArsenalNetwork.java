@@ -34,6 +34,18 @@ public final class MekaArsenalNetwork {
                       AttachmentSelectPayload.handle(payload, serverPlayer);
                   }
               }));
+        registrar.playToServer(SuitBladesPayload.TYPE, SuitBladesPayload.STREAM_CODEC,
+              (payload, context) -> context.enqueueWork(() -> {
+                  if (context.player() instanceof ServerPlayer serverPlayer) {
+                      SuitBladesPayload.handle(payload, serverPlayer);
+                  }
+              }));
+        registrar.playToServer(SuitRocketsPayload.TYPE, SuitRocketsPayload.STREAM_CODEC,
+              (payload, context) -> context.enqueueWork(() -> {
+                  if (context.player() instanceof ServerPlayer serverPlayer) {
+                      SuitRocketsPayload.handle(payload, serverPlayer);
+                  }
+              }));
     }
 
     public static void sendToServer(CustomPacketPayload payload) {

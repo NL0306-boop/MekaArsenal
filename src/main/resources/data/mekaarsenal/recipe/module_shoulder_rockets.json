@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "tag": "c:ingots/steel"
+    },
+    "T": {
+      "item": "mekanism:energy_tablet"
+    },
+    "C": {
+      "item": "mekanism:steel_casing"
+    }
+  },
+  "pattern": [
+    "SSS",
+    "TCT",
+    "SSS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekaarsenal:module_shoulder_rockets"
+  }
+}

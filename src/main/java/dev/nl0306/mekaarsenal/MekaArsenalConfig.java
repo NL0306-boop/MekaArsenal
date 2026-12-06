@@ -263,6 +263,74 @@ public class MekaArsenalConfig {
           .comment("Maximum Minigun beam range.")
           .defineInRange("minigun.range", 40.0, 8.0, 256.0);
 
+    public static final ModConfigSpec.LongValue GRENADE_LAUNCHER_ENERGY_PER_SHOT = BUILDER
+          .comment("Energy (FE) consumed per Grenade Launcher shot.")
+          .defineInRange("grenadeLauncher.energyPerShot", 500L, 0L, Long.MAX_VALUE);
+
+    public static final ModConfigSpec.LongValue GRENADE_LAUNCHER_CAPACITY = BUILDER
+          .comment("Internal energy (FE) capacity of the Grenade Launcher.")
+          .defineInRange("grenadeLauncher.capacity", 500000L, 0L, Long.MAX_VALUE);
+
+    public static final ModConfigSpec.IntValue GRENADE_LAUNCHER_COOLDOWN_TICKS = BUILDER
+          .comment("Cooldown (ticks) between Grenade Launcher shots.")
+          .defineInRange("grenadeLauncher.cooldownTicks", 18, 1, Integer.MAX_VALUE);
+
+    public static final ModConfigSpec.DoubleValue GRENADE_LAUNCHER_VELOCITY = BUILDER
+          .comment("Launch speed of a fired grenade (blocks per tick).")
+          .defineInRange("grenadeLauncher.velocity", 1.35, 0.1, 8.0);
+
+    public static final ModConfigSpec.DoubleValue URANIUM_ROUND_EXPLOSION = BUILDER
+          .comment("Explosion radius of a Uranium capsule round (0 disables block damage).")
+          .defineInRange("grenadeLauncher.uraniumExplosion", 1.8, 0.0, 8.0);
+
+    public static final ModConfigSpec.IntValue URANIUM_ROUND_RADIATION_TICKS = BUILDER
+          .comment("Duration (ticks) of the radiation zone left by a Uranium round.")
+          .defineInRange("grenadeLauncher.uraniumRadiationTicks", 120, 0, 24000);
+
+    public static final ModConfigSpec.DoubleValue FLAK_TURRET_RANGE = BUILDER
+          .comment("Target search range of the Flak Turret.")
+          .defineInRange("flakTurret.range", 28.0, 4.0, 128.0);
+
+    public static final ModConfigSpec.DoubleValue FLAK_TURRET_DAMAGE = BUILDER
+          .comment("Damage dealt by a Flak Turret burst to living targets.")
+          .defineInRange("flakTurret.damage", 6.0, 0.0, 10000.0);
+
+    public static final ModConfigSpec.LongValue FLAK_TURRET_ENERGY_PER_SHOT = BUILDER
+          .comment("Energy (FE) consumed per Flak Turret burst.")
+          .defineInRange("flakTurret.energyPerShot", 1500L, 0L, Long.MAX_VALUE);
+
+    public static final ModConfigSpec.LongValue FLAK_TURRET_CAPACITY = BUILDER
+          .comment("Internal energy (FE) capacity of the Flak Turret.")
+          .defineInRange("flakTurret.capacity", 1000000L, 0L, Long.MAX_VALUE);
+
+    public static final ModConfigSpec.IntValue FLAK_TURRET_COOLDOWN_TICKS = BUILDER
+          .comment("Cooldown (ticks) between Flak Turret bursts.")
+          .defineInRange("flakTurret.cooldownTicks", 4, 1, Integer.MAX_VALUE);
+
+    public static final ModConfigSpec.LongValue BLADES_ENERGY_PER_TICK = BUILDER
+          .comment("Energy (FE) consumed per tick while Wrist Energy Blades are active.")
+          .defineInRange("blades.energyPerTick", 40L, 0L, Long.MAX_VALUE);
+
+    public static final ModConfigSpec.DoubleValue BLADES_DAMAGE_BONUS = BUILDER
+          .comment("Extra melee damage dealt while Wrist Energy Blades are active.")
+          .defineInRange("blades.damageBonus", 6.0, 0.0, 10000.0);
+
+    public static final ModConfigSpec.LongValue BLADES_ENERGY_PER_HIT = BUILDER
+          .comment("Energy (FE) consumed per melee hit while Wrist Energy Blades are active.")
+          .defineInRange("blades.energyPerHit", 400L, 0L, Long.MAX_VALUE);
+
+    public static final ModConfigSpec.LongValue ROCKETS_ENERGY_PER_SHOT = BUILDER
+          .comment("Energy (FE) consumed per Shoulder Rocket salvo.")
+          .defineInRange("rockets.energyPerShot", 60000L, 0L, Long.MAX_VALUE);
+
+    public static final ModConfigSpec.IntValue ROCKETS_COOLDOWN_TICKS = BUILDER
+          .comment("Cooldown (ticks) between Shoulder Rocket salvos.")
+          .defineInRange("rockets.cooldownTicks", 80, 1, Integer.MAX_VALUE);
+
+    public static final ModConfigSpec.DoubleValue ROCKETS_EXPLOSION_RADIUS = BUILDER
+          .comment("Explosion radius of a Shoulder Rocket (small block damage).")
+          .defineInRange("rockets.explosionRadius", 1.7, 0.0, 8.0);
+
     public static final ModConfigSpec.LongValue CELL_UNIT_ENERGY = BUILDER
           .comment("Energy (FE) capacity added to a weapon per installed Extended Cell Unit.")
           .defineInRange("cellUnit.energy", 2000000L, 0L, Long.MAX_VALUE);

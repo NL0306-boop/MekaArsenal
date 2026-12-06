@@ -19,6 +19,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.level.ClipContext;
@@ -196,7 +197,7 @@ public abstract class AbstractTurretBlockEntity extends BlockEntity implements I
         BlockPos pos = getBlockPos();
         Vec3 center = Vec3.atCenterOf(pos);
         Vec3 muzzle = center.add(0.0, 0.55, 0.0);
-        LivingEntity target = powered ? findTarget(level, center, muzzle, pos) : null;
+        Entity target = powered ? findTarget(level, center, muzzle, pos) : null;
         if (target == null) {
             if (hasTarget) {
                 hasTarget = false;
@@ -221,7 +222,7 @@ public abstract class AbstractTurretBlockEntity extends BlockEntity implements I
         }
         if (aligned && cooldown <= 0) {
             energyStorage.extractEnergy((int) cost, false);
-            attack((ServerLevel) level, target);
+            attackEntity((ServerLevel) level, target);
             int beamColor = getBeamColor();
             Vec3 aimDir = aim.lengthSqr() < 1.0E-4 ? new Vec3(0.0, 1.0, 0.0) : aim.normalize();
             ArsenalFx.muzzleFlash((ServerLevel) level, muzzle, aimDir, beamColor);
@@ -234,10 +235,10 @@ public abstract class AbstractTurretBlockEntity extends BlockEntity implements I
     }
 
     @Nullable
-    private LivingEntity findTarget(Level level, Vec3 center, Vec3 muzzle, BlockPos pos) {
+    protected Entity findTarget(Level level, Vec3 center, Vec3 muzzle, BlockPos pos) {
         double range = getRange() + tier.rangeBonus;
         AABB box = new AABB(pos).inflate(range);
-        LivingEntity target = null;
+        Entity target = null;
         double bestDist = Double.MAX_VALUE;
         for (LivingEntity entity : level.getEntitiesOfClass(LivingEntity.class, box,
               e -> (e instanceof Enemy || (e instanceof ServerPlayer player && shouldAttackPlayer(player)))
@@ -249,6 +250,12 @@ public abstract class AbstractTurretBlockEntity extends BlockEntity implements I
             }
         }
         return target;
+    }
+
+    protected void attackEntity(ServerLevel level, Entity target) {
+        if (target instanceof LivingEntity living) {
+            attack(level, living);
+        }
     }
 
     private static float approachAngle(float current, float desired) {
@@ -282,7 +289,7 @@ public abstract class AbstractTurretBlockEntity extends BlockEntity implements I
         return lastFireGameTime;
     }
 
-    private static boolean hasLineOfSight(Level level, Vec3 from, Vec3 to, BlockPos self) {
+    protected static boolean hasLineOfSight(Level level, Vec3 from, Vec3 to, BlockPos self) {
         BlockHitResult hit = level.clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, CollisionContext.empty()));
         return hit.getType() == HitResult.Type.MISS || hit.getBlockPos().equals(self);
     }

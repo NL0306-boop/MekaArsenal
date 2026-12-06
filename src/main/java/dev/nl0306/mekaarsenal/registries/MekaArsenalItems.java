@@ -2,6 +2,8 @@ package dev.nl0306.mekaarsenal.registries;
 
 import dev.nl0306.mekaarsenal.MekaArsenal;
 import dev.nl0306.mekaarsenal.content.drone.TurretDroneItem;
+import dev.nl0306.mekaarsenal.content.grenade.GrenadeLauncherItem;
+import dev.nl0306.mekaarsenal.content.grenade.SmokeGrenadeItem;
 import dev.nl0306.mekaarsenal.content.weapon.AmmoCanisterItem;
 import dev.nl0306.mekaarsenal.content.weapon.AttachmentItem;
 import dev.nl0306.mekaarsenal.content.weapon.ChemicalCartridgeItem;
@@ -89,6 +91,24 @@ public class MekaArsenalItems {
 
     public static final DeferredItem<MinigunItem> MINIGUN = ITEMS.register("minigun",
           () -> new MinigunItem(new Item.Properties().stacksTo(1)));
+
+    public static final DeferredItem<GrenadeLauncherItem> GRENADE_LAUNCHER = ITEMS.register("grenade_launcher",
+          () -> new GrenadeLauncherItem(new Item.Properties().stacksTo(1)));
+
+    public static final DeferredItem<SmokeGrenadeItem> SMOKE_GRENADE_SMALL = ITEMS.register("smoke_grenade_small",
+          () -> new SmokeGrenadeItem(false, new Item.Properties().stacksTo(16)));
+
+    public static final DeferredItem<SmokeGrenadeItem> SMOKE_GRENADE_LARGE = ITEMS.register("smoke_grenade_large",
+          () -> new SmokeGrenadeItem(true, new Item.Properties().stacksTo(16)));
+
+    public static final DeferredItem<Item> SUIT_ROCKET = ITEMS.register("suit_rocket",
+          () -> new Item(new Item.Properties().stacksTo(16)));
+
+    public static final DeferredItem<ItemModule> MODULE_WRIST_BLADES = ITEMS.register("module_wrist_blades",
+          () -> new ItemModule(() -> MekaArsenalModules.WRIST_BLADES, new Item.Properties()));
+
+    public static final DeferredItem<ItemModule> MODULE_SHOULDER_ROCKETS = ITEMS.register("module_shoulder_rockets",
+          () -> new ItemModule(() -> MekaArsenalModules.SHOULDER_ROCKETS, new Item.Properties()));
 
     public static final DeferredItem<AttachmentItem> ATTACHMENT_OPTIC = ITEMS.register("attachment_optic",
           () -> new AttachmentItem(WeaponAttachments.Slot.OPTIC, new Item.Properties()));

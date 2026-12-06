@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "c:ingots/steel"
+    },
+    "T": {
+      "item": "mekanism:energy_tablet"
+    },
+    "D": {
+      "tag": "c:ingots/bronze"
+    },
+    "S": {
+      "item": "mekanism:steel_casing"
+    }
+  },
+  "pattern": [
+    "III",
+    "TDS",
+    "III"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekaarsenal:grenade_launcher"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "c:ingots/steel"
+    },
+    "B": {
+      "tag": "c:ingots/bronze"
+    },
+    "T": {
+      "item": "mekanism:energy_tablet"
+    },
+    "S": {
+      "item": "mekanism:steel_casing"
+    }
+  },
+  "pattern": [
+    "IBI",
+    "TST",
+    "IBI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekaarsenal:flak_turret"
+  }
+}

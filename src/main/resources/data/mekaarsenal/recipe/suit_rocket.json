@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "N": {
+      "item": "minecraft:iron_nugget"
+    },
+    "G": {
+      "item": "minecraft:gunpowder"
+    },
+    "F": {
+      "item": "minecraft:firework_rocket"
+    }
+  },
+  "pattern": [
+    "N",
+    "G",
+    "F"
+  ],
+  "result": {
+    "count": 4,
+    "id": "mekaarsenal:suit_rocket"
+  }
+}

@@ -67,6 +67,7 @@ public class MekaArsenalClient {
             registerLoadedProperty(MekaArsenalItems.PLASMA_RIFLE.get());
             registerLoadedProperty(MekaArsenalItems.GAUSS_SHOTGUN.get());
             registerLoadedProperty(MekaArsenalItems.MINIGUN.get());
+            registerLoadedProperty(MekaArsenalItems.GRENADE_LAUNCHER.get());
             ItemProperties.register(MekaArsenalItems.MINIGUN.get(),
                   ResourceLocation.fromNamespaceAndPath(MekaArsenal.MODID, "part"),
                   (stack, level, entity, seed) -> stack.getOrDefault(MekaArsenalDataComponents.PART_MODEL.get(), 0));
@@ -90,6 +91,10 @@ public class MekaArsenalClient {
     @SubscribeEvent
     public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(MekaArsenalEntities.TURRET_DRONE.get(), TurretDroneRenderer::new);
+        event.registerEntityRenderer(MekaArsenalEntities.GRENADE.get(),
+              context -> new net.minecraft.client.renderer.entity.ThrownItemRenderer<>(context, 1.5F, true));
+        event.registerEntityRenderer(MekaArsenalEntities.HOMING_ROCKET.get(),
+              context -> new net.minecraft.client.renderer.entity.ThrownItemRenderer<>(context, 1.5F, true));
         event.registerBlockEntityRenderer(MekaArsenalBlockEntities.LASER_TURRET.get(), TurretHeadRenderer::new);
         event.registerBlockEntityRenderer(MekaArsenalBlockEntities.CHEMICAL_TURRET.get(), TurretHeadRenderer::new);
         event.registerBlockEntityRenderer(MekaArsenalBlockEntities.RESONANCE_TURRET.get(), TurretHeadRenderer::new);

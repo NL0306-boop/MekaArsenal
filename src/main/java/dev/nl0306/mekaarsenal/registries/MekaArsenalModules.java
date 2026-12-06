@@ -12,6 +12,8 @@ import dev.nl0306.mekaarsenal.content.ModuleKineticAccumulator;
 import dev.nl0306.mekaarsenal.content.ModulePhotonCloak;
 import dev.nl0306.mekaarsenal.content.ModuleResonanceUnit;
 import dev.nl0306.mekaarsenal.content.ModuleThermalSight;
+import dev.nl0306.mekaarsenal.content.suit.ModuleShoulderRockets;
+import dev.nl0306.mekaarsenal.content.suit.ModuleWristBlades;
 import mekanism.api.MekanismAPI;
 import mekanism.api.gear.ModuleData;
 import mekanism.api.gear.ModuleData.ModuleDataBuilder;
@@ -27,6 +29,20 @@ public class MekaArsenalModules {
     }
 
     public static final DeferredRegister<ModuleData<?>> MODULES = DeferredRegister.create(MekanismAPI.MODULE_REGISTRY_NAME, MekaArsenal.MODID);
+
+    public static final DeferredHolder<ModuleData<?>, ModuleData<ModuleWristBlades>> WRIST_BLADES =
+          MODULES.register("wrist_blades", () -> new ModuleData<>(
+                ModuleDataBuilder.custom(ModuleWristBlades::new, (Holder<Item>) MekaArsenalItems.MODULE_WRIST_BLADES)
+                      .maxStackSize(1)
+                      .rendersHUD()
+          ));
+
+    public static final DeferredHolder<ModuleData<?>, ModuleData<ModuleShoulderRockets>> SHOULDER_ROCKETS =
+          MODULES.register("shoulder_rockets", () -> new ModuleData<>(
+                ModuleDataBuilder.custom(ModuleShoulderRockets::new, (Holder<Item>) MekaArsenalItems.MODULE_SHOULDER_ROCKETS)
+                      .maxStackSize(1)
+                      .rendersHUD()
+          ));
 
     public static final DeferredHolder<ModuleData<?>, ModuleData<ModuleBarrierUnit>> BARRIER_UNIT =
           MODULES.register("barrier_unit", () -> new ModuleData<>(

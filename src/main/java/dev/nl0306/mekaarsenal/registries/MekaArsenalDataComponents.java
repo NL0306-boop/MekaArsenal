@@ -58,6 +58,24 @@ public class MekaArsenalDataComponents {
                 .networkSynchronized(ByteBufCodecs.BOOL)
                 .build());
 
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Boolean>> CHEMICAL_CHARGE =
+          DATA_COMPONENTS.register("chemical_charge", () -> DataComponentType.<Boolean>builder()
+                .persistent(Codec.BOOL)
+                .networkSynchronized(ByteBufCodecs.BOOL)
+                .build());
+
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Boolean>> URANIUM_ROUND =
+          DATA_COMPONENTS.register("uranium_round", () -> DataComponentType.<Boolean>builder()
+                .persistent(Codec.BOOL)
+                .networkSynchronized(ByteBufCodecs.BOOL)
+                .build());
+
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Boolean>> BLADES_ACTIVE =
+          DATA_COMPONENTS.register("blades_active", () -> DataComponentType.<Boolean>builder()
+                .persistent(Codec.BOOL)
+                .networkSynchronized(ByteBufCodecs.BOOL)
+                .build());
+
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<List<String>>> ATTACHMENTS =
           DATA_COMPONENTS.register("attachments", () -> DataComponentType.<List<String>>builder()
                 .persistent(Codec.STRING.listOf())

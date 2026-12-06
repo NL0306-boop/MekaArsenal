@@ -1,25 +1,83 @@
 {
   "weapon_insert": {
     "subtitle": "subtitle.mekaarsenal.weapon_insert",
-    "sounds": [{"name": "mekaarsenal:weapon_insert", "stream": false}]
+    "sounds": [
+      {
+        "name": "mekaarsenal:weapon_insert",
+        "stream": false
+      }
+    ]
   },
   "weapon_remove": {
     "subtitle": "subtitle.mekaarsenal.weapon_remove",
-    "sounds": [{"name": "mekaarsenal:weapon_remove", "stream": false}]
+    "sounds": [
+      {
+        "name": "mekaarsenal:weapon_remove",
+        "stream": false
+      }
+    ]
   },
   "weapon_recharge": {
     "subtitle": "subtitle.mekaarsenal.weapon_recharge",
-    "sounds": [{"name": "mekaarsenal:weapon_recharge", "stream": false}]
+    "sounds": [
+      {
+        "name": "mekaarsenal:weapon_recharge",
+        "stream": false
+      }
+    ]
   },
   "minigun_spinup": {
     "subtitle": "subtitle.mekaarsenal.minigun_spinup",
-    "sounds": [{"name": "mekaarsenal:minigun_spinup", "stream": true}]
+    "sounds": [
+      {
+        "name": "mekaarsenal:minigun_spinup",
+        "stream": true
+      }
+    ]
   },
   "minigun_fire": {
-    "sounds": [{"name": "mekaarsenal:minigun_fire", "stream": false, "volume": 0.8}]
+    "sounds": [
+      {
+        "name": "mekaarsenal:minigun_fire",
+        "stream": false,
+        "volume": 0.8
+      }
+    ]
   },
   "minigun_spindown": {
     "subtitle": "subtitle.mekaarsenal.minigun_spindown",
-    "sounds": [{"name": "mekaarsenal:minigun_spindown", "stream": true}]
+    "sounds": [
+      {
+        "name": "mekaarsenal:minigun_spindown",
+        "stream": true
+      }
+    ]
+  },
+  "launcher_shot": {
+    "subtitle": "subtitle.mekaarsenal.launcher_shot",
+    "sounds": [
+      {
+        "name": "mekaarsenal:launcher_shot",
+        "stream": false
+      }
+    ]
+  },
+  "flak_fire": {
+    "subtitle": "subtitle.mekaarsenal.flak_fire",
+    "sounds": [
+      {
+        "name": "mekaarsenal:flak_fire",
+        "stream": false
+      }
+    ]
+  },
+  "rocket_launch": {
+    "subtitle": "subtitle.mekaarsenal.rocket_launch",
+    "sounds": [
+      {
+        "name": "mekaarsenal:rocket_launch",
+        "stream": false
+      }
+    ]
   }
 }
