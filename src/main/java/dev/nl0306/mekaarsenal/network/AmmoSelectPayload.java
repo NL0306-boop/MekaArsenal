@@ -74,6 +74,7 @@ public record AmmoSelectPayload(String command) implements CustomPacketPayload {
             }
         }
         if (changed) {
+            player.swing(net.minecraft.world.InteractionHand.MAIN_HAND, true);
             player.level().playSound(null, player.blockPosition(),
                   MekaArsenalSounds.WEAPON_INSERT.get(), SoundSource.PLAYERS, 0.9F, 1.0F);
         }

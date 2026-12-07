@@ -100,6 +100,7 @@ public class AmmoCanisterItem extends Item {
             }
             player.displayClientMessage(Component.translatable("msg.mekaarsenal.canister.loaded",
                   canister.getHoverName(), moved, loadedDoses + moved), true);
+            player.swing(InteractionHand.MAIN_HAND, true);
             level.playSound(null, player.blockPosition(), SoundEvents.CROSSBOW_LOADING_END.value(), SoundSource.PLAYERS, 0.7F, 1.35F);
         }
         return InteractionResultHolder.sidedSuccess(canister, level.isClientSide());

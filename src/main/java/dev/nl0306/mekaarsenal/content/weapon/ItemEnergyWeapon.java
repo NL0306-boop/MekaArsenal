@@ -230,6 +230,7 @@ public abstract class ItemEnergyWeapon extends Item {
                 player.displayClientMessage(Component.translatable("msg.mekaarsenal.weapon.cartridge_loaded",
                       available.get(next).getTextComponent()), true);
             }
+            player.swing(InteractionHand.MAIN_HAND, true);
             level.playSound(null, player.blockPosition(), SoundEvents.CROSSBOW_LOADING_END.value(), SoundSource.PLAYERS, 0.7F, 1.25F);
         }
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());

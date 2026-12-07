@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import dev.nl0306.mekaarsenal.MekaArsenal;
+import dev.nl0306.mekaarsenal.MekaArsenalConfig;
 import dev.nl0306.mekaarsenal.content.weapon.AmmoCanisterItem;
 import dev.nl0306.mekaarsenal.content.weapon.GaussShotgunItem;
 import dev.nl0306.mekaarsenal.content.weapon.ItemEnergyWeapon;
@@ -208,9 +209,11 @@ public final class WeaponAnim {
             return;
         }
         LocalPlayer player = Minecraft.getInstance().player;
+        boolean usingRailgunCharge = player != null && player.isUsingItem()
+              && player.getUseItem().getItem() instanceof RailgunItem;
         boolean usingMinigun = player != null && player.isUsingItem()
               && player.getUseItem().getItem() instanceof MinigunItem;
-        if (player == null || (player.isUsingItem() && !usingMinigun)) {
+        if (player == null || (player.isUsingItem() && !usingMinigun && !usingRailgunCharge)) {
             return;
         }
         Minecraft mc = Minecraft.getInstance();
@@ -252,6 +255,12 @@ public final class WeaponAnim {
         boolean sprinting = player.isSprinting() && !aiming && !reloading && !usingMinigun;
         float sprint = sprinting ? 1.0F : 0.0F;
 
+        float charge = 0.0F;
+        if (usingRailgunCharge) {
+            int elapsed = player.getUseItem().getUseDuration(player) - player.getUseItemRemainingTicks();
+            charge = Mth.clamp(elapsed / (float) MekaArsenalConfig.RAILGUN_CHARGE_TICKS.get(), 0.0F, 1.0F);
+        }
+
         float insertPose = 0.0F;
         if (inserting) {
             float main = animMag ? MAG_INSERT_TICKS : INSERT_TICKS;
@@ -269,27 +278,34 @@ public final class WeaponAnim {
         float spinPose = usingMinigun ? 0.55F + spinSpeed * 0.012F : 0.0F;
 
         float age = now + partialTick;
+        float tremble = charge > 0.65F ? (charge - 0.65F) / 0.35F * Mth.sin(age * 2.3F) * 1.4F : 0.0F;
         float speed = (float) player.getDeltaMovement().horizontalDistance();
         float walkAmp = Math.min(1.0F, speed * 5.0F) * (1.0F - 0.8F * ads) * (1.0F - rel);
         float bobX = (Mth.sin(age * 0.55F) * 0.008F + Mth.cos(age * 0.34F) * 0.005F) * walkAmp;
         float bobY = (Mth.cos(age * 0.47F) * 0.008F) * walkAmp;
         float breathe = Mth.sin(age * 0.045F) * 0.0025F * (1.0F - ads);
 
-        float idleSway = (1.0F - 0.85F * ads) * (1.0F - rel) * (1.0F - 0.6F * insertPose);
+        float idleSway = (1.0F - 0.85F * ads) * (1.0F - rel) * (1.0F - 0.6F * insertPose)
+              * (1.0F - 0.75F * charge);
         PoseStack pose = event.getPoseStack();
         pose.translate(
-              (swayYaw * 1.6F + bobX) * idleSway + rel * 0.06F + sprint * 0.05F + insertPose * 0.10F,
+              (swayYaw * 1.6F + bobX) * idleSway + rel * 0.06F + sprint * 0.05F + insertPose * 0.10F
+                    - 0.055F * charge,
               (swayPitch * 1.6F + bobY + breathe) * idleSway - kick * 0.004F * kickMul
-                    - draw * 0.45F - rel * 0.18F - sprint * 0.10F - insertPose * 0.06F - spinPose * 0.05F,
-              kick * 0.09F * kickMul - draw * 0.2F + rel * 0.10F + sprint * 0.06F - insertPose * 0.05F);
+                    - draw * 0.45F - rel * 0.18F - sprint * 0.10F - insertPose * 0.06F - spinPose * 0.05F
+                    + 0.02F * charge,
+              kick * 0.09F * kickMul - draw * 0.2F + rel * 0.10F + sprint * 0.06F - insertPose * 0.05F
+                    + 0.11F * charge);
         pose.mulPose(Axis.XP.rotationDegrees(
               kick * 8.0F * kickMul - swayPitch * 24.0F * idleSway + draw * 30.0F
-                    - rel * 46.0F + sprint * 22.0F - insertPose * 18.0F + spinPose * 12.0F));
+                    - rel * 46.0F + sprint * 22.0F - insertPose * 18.0F + spinPose * 12.0F
+                    + charge * 7.0F + tremble));
         pose.mulPose(Axis.ZP.rotationDegrees(
               swayYaw * 26.0F * idleSway + kick * 2.0F * kickMul - rel * 24.0F + sprint * 14.0F
-                    - insertPose * 26.0F));
+                    - insertPose * 26.0F + tremble * 0.6F));
         pose.mulPose(Axis.YP.rotationDegrees(
-              -swayYaw * 14.0F * idleSway - rel * 30.0F + sprint * 18.0F - insertPose * 24.0F));
+              -swayYaw * 14.0F * idleSway - rel * 30.0F + sprint * 18.0F - insertPose * 24.0F
+                    - tremble * 0.8F));
         pose.translate(-0.26F * ads, 0.06F * ads, -0.20F * ads);
         pose.scale(1.0F + 0.12F * ads, 1.0F + 0.12F * ads, 1.0F + 0.12F * ads);
 
