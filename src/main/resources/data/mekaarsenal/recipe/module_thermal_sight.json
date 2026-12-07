@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": { "tag": "c:alloys/advanced" },
+    "R": { "tag": "c:dusts/redstone" },
+    "G": { "item": "minecraft:glowstone_dust" },
+    "C": { "tag": "c:ingots/copper" },
+    "P": { "item": "mekanism:module_base" }
+  },
+  "pattern": [
+    "ARA",
+    "CPC",
+    "AGA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekaarsenal:module_thermal_sight"
+  }
+}

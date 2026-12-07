@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": { "tag": "c:ingots/steel" },
+    "C": { "tag": "c:ingots/copper" },
+    "A": { "item": "mekanism:alloy_infused" },
+    "T": { "item": "mekanism:energy_tablet" }
+  },
+  "pattern": [
+    "ICI",
+    "TAT",
+    "ICI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekaarsenal:aa_cannon_turret"
+  }
+}

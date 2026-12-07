@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "c:ingots/osmium"
+    },
+    "T": {
+      "item": "mekanism:energy_tablet"
+    },
+    "S": {
+      "item": "mekanism:steel_casing"
+    }
+  },
+  "pattern": [
+    "ITI",
+    "TST",
+    "ITI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekaarsenal:chemical_turret"
+  }
+}

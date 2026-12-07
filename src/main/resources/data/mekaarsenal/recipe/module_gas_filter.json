@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": { "tag": "c:alloys/advanced" },
+    "C": { "tag": "c:ingots/copper" },
+    "F": { "item": "minecraft:iron_bars" },
+    "P": { "item": "mekanism:module_base" }
+  },
+  "pattern": [
+    "ACA",
+    "FPF",
+    "ACA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekaarsenal:module_gas_filter"
+  }
+}

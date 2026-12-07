@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "T": {
+      "item": "mekanism:energy_tablet"
+    },
+    "O": {
+      "tag": "c:ingots/osmium"
+    },
+    "H": {
+      "item": "mekanism:hdpe_sheet"
+    },
+    "B": {
+      "item": "mekanism:module_base"
+    }
+  },
+  "pattern": [
+    "THT",
+    "OBO",
+    "TOT"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekaarsenal:module_energy_cell_unit"
+  }
+}

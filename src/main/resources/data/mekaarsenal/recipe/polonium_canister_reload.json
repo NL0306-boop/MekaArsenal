@@ -1,0 +1,40 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "mekaarsenal:polonium_canister"
+    },
+    {
+      "item": "mekanism:pellet_polonium"
+    },
+    {
+      "item": "mekanism:pellet_polonium"
+    },
+    {
+      "item": "mekanism:pellet_polonium"
+    },
+    {
+      "item": "mekanism:pellet_polonium"
+    },
+    {
+      "item": "mekanism:pellet_polonium"
+    },
+    {
+      "item": "mekanism:pellet_polonium"
+    },
+    {
+      "item": "mekanism:pellet_polonium"
+    },
+    {
+      "item": "mekanism:pellet_polonium"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekaarsenal:polonium_canister",
+    "components": {
+      "mekaarsenal:doses": 8
+    }
+  }
+}

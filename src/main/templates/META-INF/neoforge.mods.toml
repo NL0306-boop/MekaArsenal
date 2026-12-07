@@ -32,3 +32,17 @@ Combat addon for Mekanism: energy shields, impulse modules, Absolute Resonance a
     versionRange="[10.7.15,)"
     ordering="AFTER"
     side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="mekaweapons"
+    type="optional"
+    versionRange="[1,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="jei"
+    type="optional"
+    versionRange="[19.21,)"
+    ordering="AFTER"
+    side="BOTH"

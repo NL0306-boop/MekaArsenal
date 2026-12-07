@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "S": { "tag": "c:ingots/steel" },
+    "A": { "item": "mekanism:alloy_infused" },
+    "E": { "item": "mekanism:energy_tablet" }
+  },
+  "pattern": [
+    "SAS",
+    "SES",
+    "SAS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekaarsenal:attachment_accelerator"
+  }
+}

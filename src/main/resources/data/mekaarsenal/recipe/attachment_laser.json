@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "S": { "tag": "c:ingots/steel" },
+    "R": { "item": "minecraft:redstone" },
+    "C": { "tag": "c:dusts/refined_obsidian" }
+  },
+  "pattern": [
+    " R ",
+    "CSR"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekaarsenal:attachment_laser"
+  }
+}

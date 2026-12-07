@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": { "item": "mekanism:alloy_atomic" },
+    "S": { "tag": "c:ingots/steel" },
+    "C": { "item": "mekanism:steel_casing" },
+    "G": { "item": "mekanism:ingot_refined_glowstone" },
+    "R": { "tag": "c:storage_blocks/redstone" }
+  },
+  "pattern": [
+    " G ",
+    "ACR",
+    "SAS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekaarsenal:gauss_shotgun"
+  }
+}

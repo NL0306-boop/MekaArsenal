@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "mekanism:alloy_infused"
+    },
+    "B": {
+      "item": "mekanism:hdpe_sheet"
+    },
+    "P": {
+      "item": "mekanism:module_base"
+    }
+  },
+  "pattern": [
+    "ABA",
+    "APA",
+    "AAA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekaarsenal:module_anchor_unit"
+  }
+}

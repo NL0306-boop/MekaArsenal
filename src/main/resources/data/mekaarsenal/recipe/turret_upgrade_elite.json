@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "E": { "tag": "c:alloys/elite" },
+    "B": { "item": "mekanism:hdpe_sheet" },
+    "R": { "tag": "c:dusts/redstone" },
+    "G": { "item": "minecraft:glowstone_dust" }
+  },
+  "pattern": [
+    "GEG",
+    "RBR",
+    "GEG"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekaarsenal:turret_upgrade_elite"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": { "tag": "c:alloys/advanced" },
+    "R": { "tag": "c:dusts/redstone" },
+    "C": { "tag": "c:ingots/copper" },
+    "P": { "item": "mekanism:module_base" }
+  },
+  "pattern": [
+    "ARA",
+    "CPC",
+    "AAA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekaarsenal:module_kinetic_accumulator"
+  }
+}

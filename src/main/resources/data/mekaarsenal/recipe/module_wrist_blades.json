@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "E": {
+      "item": "mekanism:energy_tablet"
+    },
+    "S": {
+      "tag": "c:ingots/steel"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    }
+  },
+  "pattern": [
+    "ESE",
+    "SDS",
+    "ESE"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekaarsenal:module_wrist_blades"
+  }
+}

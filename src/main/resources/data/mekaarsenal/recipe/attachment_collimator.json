@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "S": { "tag": "c:ingots/steel" },
+    "G": { "item": "minecraft:glass_pane" },
+    "R": { "item": "minecraft:redstone_block" }
+  },
+  "pattern": [
+    "GRG",
+    " S "
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekaarsenal:attachment_collimator"
+  }
+}

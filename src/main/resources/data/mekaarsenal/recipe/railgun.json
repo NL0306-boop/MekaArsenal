@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": { "item": "mekanism:alloy_atomic" },
+    "O": { "item": "mekanism:ingot_refined_obsidian" },
+    "P": { "item": "mekanism:pellet_antimatter" },
+    "C": { "item": "mekanism:sps_casing" },
+    "T": { "item": "mekanism:energy_tablet" },
+    "R": { "tag": "c:storage_blocks/refined_obsidian" }
+  },
+  "pattern": [
+    "AOA",
+    "PCP",
+    "RTR"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekaarsenal:railgun"
+  }
+}
