@@ -7,6 +7,7 @@ import dev.nl0306.mekaarsenal.content.ModuleArcUnit;
 import dev.nl0306.mekaarsenal.content.ModuleAnchorUnit;
 import dev.nl0306.mekaarsenal.content.ModuleBarrierUnit;
 import dev.nl0306.mekaarsenal.content.ModuleEnergyCellUnit;
+import dev.nl0306.mekaarsenal.content.ModuleGasFilter;
 import dev.nl0306.mekaarsenal.content.ModuleImpulseUnit;
 import dev.nl0306.mekaarsenal.content.ModuleKineticAccumulator;
 import dev.nl0306.mekaarsenal.content.ModulePhotonCloak;
@@ -118,6 +119,13 @@ public class MekaArsenalModules {
     public static final DeferredHolder<ModuleData<?>, ModuleData<ModuleThermalSight>> THERMAL_SIGHT =
           MODULES.register("thermal_sight", () -> new ModuleData<>(
                 ModuleDataBuilder.custom(ModuleThermalSight::new, (Holder<Item>) MekaArsenalItems.MODULE_THERMAL_SIGHT)
+                      .maxStackSize(1)
+                      .rendersHUD()
+          ));
+
+    public static final DeferredHolder<ModuleData<?>, ModuleData<ModuleGasFilter>> GAS_FILTER =
+          MODULES.register("gas_filter", () -> new ModuleData<>(
+                ModuleDataBuilder.custom(ModuleGasFilter::new, (Holder<Item>) MekaArsenalItems.MODULE_GAS_FILTER)
                       .maxStackSize(1)
                       .rendersHUD()
           ));

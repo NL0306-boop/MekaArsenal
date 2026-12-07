@@ -18,7 +18,7 @@ public final class ArmorModuleSupport {
     static {
         register(new Item[] {Items.LEATHER_HELMET, Items.CHAINMAIL_HELMET, Items.IRON_HELMET, Items.GOLDEN_HELMET,
               Items.DIAMOND_HELMET, Items.NETHERITE_HELMET, Items.TURTLE_HELMET},
-              MekaArsenalModules.THERMAL_SIGHT);
+              MekaArsenalModules.THERMAL_SIGHT, MekaArsenalModules.GAS_FILTER);
         register(new Item[] {Items.LEATHER_CHESTPLATE, Items.CHAINMAIL_CHESTPLATE, Items.IRON_CHESTPLATE, Items.GOLDEN_CHESTPLATE,
               Items.DIAMOND_CHESTPLATE, Items.NETHERITE_CHESTPLATE},
               MekaArsenalModules.BARRIER_UNIT, MekaArsenalModules.PHOTON_CLOAK,

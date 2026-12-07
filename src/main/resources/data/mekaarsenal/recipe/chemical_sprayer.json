@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": { "tag": "c:ingots/copper" },
+    "G": { "item": "mekanism:hdpe_sheet" },
+    "I": { "tag": "c:ingots/steel" },
+    "T": { "item": "mekanism:energy_tablet" }
+  },
+  "pattern": [
+    "CGC",
+    "IGI",
+    " T "
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekaarsenal:chemical_sprayer"
+  }
+}

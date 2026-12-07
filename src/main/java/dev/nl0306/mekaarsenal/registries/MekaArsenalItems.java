@@ -14,6 +14,8 @@ import dev.nl0306.mekaarsenal.content.weapon.MinigunItem;
 import dev.nl0306.mekaarsenal.content.weapon.WeaponAttachments;
 import dev.nl0306.mekaarsenal.content.weapon.PlasmaRifleItem;
 import dev.nl0306.mekaarsenal.content.weapon.RailgunItem;
+import dev.nl0306.mekaarsenal.content.weapon.AntimatterRifleItem;
+import dev.nl0306.mekaarsenal.content.weapon.ChemicalSprayerItem;
 import mekanism.common.item.ItemModule;
 import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -132,6 +134,15 @@ public class MekaArsenalItems {
 
     public static final DeferredItem<BinocularsItem> BINOCULARS = ITEMS.register("binoculars",
           () -> new BinocularsItem(new Item.Properties().stacksTo(1)));
+
+    public static final DeferredItem<ChemicalSprayerItem> CHEMICAL_SPRAYER = ITEMS.register("chemical_sprayer",
+          () -> new ChemicalSprayerItem(new Item.Properties().stacksTo(1)));
+
+    public static final DeferredItem<AntimatterRifleItem> ANTIMATTER_RIFLE = ITEMS.register("antimatter_rifle",
+          () -> new AntimatterRifleItem(new Item.Properties().stacksTo(1)));
+
+    public static final DeferredItem<ItemModule> MODULE_GAS_FILTER = ITEMS.register("module_gas_filter",
+          () -> new ItemModule(() -> MekaArsenalModules.GAS_FILTER, new Item.Properties()));
 
     public static final DeferredItem<Item> TURRET_UPGRADE_ADVANCED = ITEMS.register("turret_upgrade_advanced",
           () -> new Item(new Item.Properties()));

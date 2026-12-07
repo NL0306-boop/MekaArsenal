@@ -447,6 +447,58 @@ public class MekaArsenalConfig {
           .comment("Cooldown (ticks) between AA Cannon Turret shots.")
           .defineInRange("aaCannonTurret.cooldownTicks", 15, 1, Integer.MAX_VALUE);
 
+    public static final ModConfigSpec.LongValue SPRAYER_CAPACITY = BUILDER
+          .comment("Internal energy (FE) capacity of the Chemical Sprayer.")
+          .defineInRange("sprayer.capacity", 200000L, 0L, Long.MAX_VALUE);
+
+    public static final ModConfigSpec.LongValue SPRAYER_ENERGY_PER_SHOT = BUILDER
+          .comment("Energy (FE) consumed per Chemical Sprayer spray.")
+          .defineInRange("sprayer.energyPerShot", 800L, 0L, Long.MAX_VALUE);
+
+    public static final ModConfigSpec.IntValue SPRAYER_COOLDOWN_TICKS = BUILDER
+          .comment("Cooldown (ticks) between Chemical Sprayer sprays.")
+          .defineInRange("sprayer.cooldownTicks", 30, 1, Integer.MAX_VALUE);
+
+    public static final ModConfigSpec.DoubleValue SPRAYER_RANGE = BUILDER
+          .comment("Maximum reach (blocks) of the Chemical Sprayer gas cone.")
+          .defineInRange("sprayer.range", 9.0, 1.0, 64.0);
+
+    public static final ModConfigSpec.DoubleValue SPRAYER_DAMAGE = BUILDER
+          .comment("Damage dealt by a Chemical Sprayer spray.")
+          .defineInRange("sprayer.damage", 4.0, 0.0, 1000.0);
+
+    public static final ModConfigSpec.IntValue SPRAYER_POISON_TICKS = BUILDER
+          .comment("Duration (ticks) of the poison applied by the Chemical Sprayer.")
+          .defineInRange("sprayer.poisonTicks", 200, 0, Integer.MAX_VALUE);
+
+    public static final ModConfigSpec.LongValue ANTIMATTER_RIFLE_CAPACITY = BUILDER
+          .comment("Internal energy (FE) capacity of the Antimatter Rifle.")
+          .defineInRange("antimatterRifle.capacity", 5000000L, 0L, Long.MAX_VALUE);
+
+    public static final ModConfigSpec.LongValue ANTIMATTER_RIFLE_ENERGY_PER_SHOT = BUILDER
+          .comment("Energy (FE) consumed per Antimatter Rifle shot.")
+          .defineInRange("antimatterRifle.energyPerShot", 400000L, 0L, Long.MAX_VALUE);
+
+    public static final ModConfigSpec.IntValue ANTIMATTER_RIFLE_COOLDOWN_TICKS = BUILDER
+          .comment("Cooldown (ticks) between Antimatter Rifle shots.")
+          .defineInRange("antimatterRifle.cooldownTicks", 60, 1, Integer.MAX_VALUE);
+
+    public static final ModConfigSpec.DoubleValue ANTIMATTER_RIFLE_RANGE = BUILDER
+          .comment("Maximum range (blocks) of an Antimatter Rifle shot.")
+          .defineInRange("antimatterRifle.range", 64.0, 1.0, 256.0);
+
+    public static final ModConfigSpec.DoubleValue ANTIMATTER_RIFLE_DAMAGE = BUILDER
+          .comment("Damage dealt by an Antimatter Rifle shot.")
+          .defineInRange("antimatterRifle.damage", 40.0, 0.0, 10000.0);
+
+    public static final ModConfigSpec.DoubleValue ANTIMATTER_RIFLE_EXPLOSION = BUILDER
+          .comment("Explosion power of an Antimatter Rifle impact (blocks are never destroyed).")
+          .defineInRange("antimatterRifle.explosion", 2.0, 0.0, 10.0);
+
+    public static final ModConfigSpec.LongValue ANTIMATTER_RIFLE_MB_PER_SHOT = BUILDER
+          .comment("Antimatter (mB) consumed from the loaded cartridge per Antimatter Rifle shot.")
+          .defineInRange("antimatterRifle.mbPerShot", 1L, 1L, Long.MAX_VALUE);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private MekaArsenalConfig() {

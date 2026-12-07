@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": { "item": "mekanism:alloy_atomic" },
+    "O": { "tag": "c:ingots/refined_obsidian" },
+    "T": { "item": "mekanism:energy_tablet" },
+    "P": { "item": "mekanism:pellet_polonium" },
+    "S": { "tag": "c:ingots/steel" }
+  },
+  "pattern": [
+    "PTP",
+    "OSO",
+    "A A"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekaarsenal:antimatter_rifle"
+  }
+}
