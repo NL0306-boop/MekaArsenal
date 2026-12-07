@@ -70,6 +70,12 @@ public class MekaArsenalDataComponents {
                 .networkSynchronized(ByteBufCodecs.BOOL)
                 .build());
 
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> SLUGS =
+          DATA_COMPONENTS.register("slugs", () -> DataComponentType.<Integer>builder()
+                .persistent(Codec.INT)
+                .networkSynchronized(ByteBufCodecs.VAR_INT)
+                .build());
+
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Boolean>> BLADES_ACTIVE =
           DATA_COMPONENTS.register("blades_active", () -> DataComponentType.<Boolean>builder()
                 .persistent(Codec.BOOL)

@@ -141,7 +141,8 @@ public class ChemicalSprayerItem extends ItemEnergyWeapon {
             if (losBlocked(level, origin, target.getEyePosition(), player)) {
                 continue;
             }
-            if (ModuleGasFilter.isProtected(target) || SuitSetHelper.hasFullMekaSuit(target)) {
+            if (ModuleGasFilter.isProtected(target) || SuitSetHelper.hasFullMekaSuit(target)
+                  || dev.nl0306.mekaarsenal.content.ModuleAntimatterShield.isActive(target)) {
                 level.sendParticles(ParticleTypes.SNEEZE, target.getX(), target.getEyeY(), target.getZ(),
                       4, 0.2, 0.2, 0.2, 0.0);
                 continue;
@@ -155,7 +156,8 @@ public class ChemicalSprayerItem extends ItemEnergyWeapon {
 
         IEnergyStorage energy = stack.getCapability(Capabilities.EnergyStorage.ITEM);
         if (energy != null) {
-            energy.extractEnergy((int) Math.min(Integer.MAX_VALUE, getEnergyCost()), false);
+            energy.extractEnergy((int) Math.min(Integer.MAX_VALUE,
+                  Math.round(getEnergyCost() * energyMultiplier(stack))), false);
         }
         level.playSound(null, player.getX(), player.getY(), player.getZ(), getFireSound(),
               net.minecraft.sounds.SoundSource.PLAYERS, 1.0F, getFirePitch());

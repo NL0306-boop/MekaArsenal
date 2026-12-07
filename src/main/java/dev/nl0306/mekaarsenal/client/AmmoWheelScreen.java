@@ -75,6 +75,11 @@ public class AmmoWheelScreen extends Screen {
                       0xFFB04040, true));
             }
         } else if (weapon.getItem() instanceof dev.nl0306.mekaarsenal.content.weapon.RailgunItem) {
+            boolean slugArmed = dev.nl0306.mekaarsenal.content.weapon.RailgunItem.getSlugCount(weapon) > 0;
+            entries.add(new Entry("slug", new ItemStack(MekaArsenalItems.ANTIMATTER_SLUG.get()),
+                  Component.translatable(slugArmed ? "action.mekaarsenal.slug_unload" : "action.mekaarsenal.slug_load")
+                        .withStyle(slugArmed ? ChatFormatting.LIGHT_PURPLE : ChatFormatting.GRAY),
+                  slugArmed ? 0xFFE0B3FF : 0xFF9060C0, true));
             WeaponAttachments.Slot slot = WeaponAttachments.Slot.LONG_SCOPE;
             boolean installed = WeaponAttachments.has(weapon, slot);
             boolean owned = hasAttachment(mc, slot);

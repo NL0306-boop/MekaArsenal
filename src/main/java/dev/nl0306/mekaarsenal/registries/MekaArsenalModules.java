@@ -1,7 +1,9 @@
 package dev.nl0306.mekaarsenal.registries;
 
 import dev.nl0306.mekaarsenal.MekaArsenal;
+import dev.nl0306.mekaarsenal.content.ModuleAntimatterShield;
 import dev.nl0306.mekaarsenal.content.ModuleAmmoInjector;
+import dev.nl0306.mekaarsenal.content.ModuleEfficiencyUnit;
 import dev.nl0306.mekaarsenal.content.ModuleAmplifierUnit;
 import dev.nl0306.mekaarsenal.content.ModuleArcUnit;
 import dev.nl0306.mekaarsenal.content.ModuleAnchorUnit;
@@ -121,6 +123,19 @@ public class MekaArsenalModules {
                 ModuleDataBuilder.custom(ModuleThermalSight::new, (Holder<Item>) MekaArsenalItems.MODULE_THERMAL_SIGHT)
                       .maxStackSize(1)
                       .rendersHUD()
+          ));
+
+    public static final DeferredHolder<ModuleData<?>, ModuleData<ModuleAntimatterShield>> ANTIMATTER_SHIELD =
+          MODULES.register("antimatter_shield", () -> new ModuleData<>(
+                ModuleDataBuilder.custom(ModuleAntimatterShield::new, (Holder<Item>) MekaArsenalItems.MODULE_ANTIMATTER_SHIELD)
+                      .maxStackSize(1)
+                      .rendersHUD()
+          ));
+
+    public static final DeferredHolder<ModuleData<?>, ModuleData<ModuleEfficiencyUnit>> EFFICIENCY_UNIT =
+          MODULES.register("efficiency_unit", () -> new ModuleData<>(
+                ModuleDataBuilder.custom(ModuleEfficiencyUnit::new, (Holder<Item>) MekaArsenalItems.MODULE_EFFICIENCY_UNIT)
+                      .maxStackSize(4)
           ));
 
     public static final DeferredHolder<ModuleData<?>, ModuleData<ModuleGasFilter>> GAS_FILTER =

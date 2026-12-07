@@ -87,6 +87,10 @@ public class MekaArsenal {
             event.accept(MekaArsenalItems.MODULE_WRIST_BLADES.get());
             event.accept(MekaArsenalItems.MODULE_SHOULDER_ROCKETS.get());
             event.accept(MekaArsenalItems.MODULE_GAS_FILTER.get());
+            event.accept(MekaArsenalItems.MODULE_ANTIMATTER_SHIELD.get());
+            event.accept(MekaArsenalItems.MODULE_EFFICIENCY_UNIT.get());
+            event.accept(MekaArsenalItems.ANTIMATTER_SLUG.get());
+            event.accept(MekaArsenalItems.GAS_GRENADE.get());
             event.accept(MekaArsenalItems.POLONIUM_CANISTER.get());
             event.accept(MekaArsenalItems.YELLOWCAKE_CANISTER.get());
             event.accept(MekaArsenalItems.INCENDIARY_CANISTER.get());
@@ -101,7 +105,6 @@ public class MekaArsenal {
             event.accept(MekaArsenalItems.GAUSS_SHOTGUN.get());
             event.accept(MekaArsenalItems.MINIGUN.get());
             event.accept(MekaArsenalItems.CHEMICAL_SPRAYER.get());
-            event.accept(MekaArsenalItems.ANTIMATTER_RIFLE.get());
             event.accept(MekaArsenalItems.ATTACHMENT_OPTIC.get());
             event.accept(MekaArsenalItems.ATTACHMENT_COLLIMATOR.get());
             event.accept(MekaArsenalItems.ATTACHMENT_LASER.get());
@@ -113,7 +116,6 @@ public class MekaArsenal {
             event.accept(MekaArsenalItems.TURRET_DRONE_ITEM.get());
             event.accept(MekaArsenalItems.GRENADE_LAUNCHER.get());
             event.accept(MekaArsenalItems.CHEMICAL_SPRAYER.get());
-            event.accept(MekaArsenalItems.ANTIMATTER_RIFLE.get());
             event.accept(MekaArsenalItems.SMOKE_GRENADE_SMALL.get());
             event.accept(MekaArsenalItems.SMOKE_GRENADE_LARGE.get());
             event.accept(MekaArsenalItems.SUIT_ROCKET.get());
@@ -131,9 +133,10 @@ public class MekaArsenal {
             event.accept(MekaArsenalItems.MINIGUN.get());
             event.accept(MekaArsenalItems.GRENADE_LAUNCHER.get());
             event.accept(MekaArsenalItems.CHEMICAL_SPRAYER.get());
-            event.accept(MekaArsenalItems.ANTIMATTER_RIFLE.get());
             event.accept(MekaArsenalItems.SMOKE_GRENADE_SMALL.get());
             event.accept(MekaArsenalItems.SMOKE_GRENADE_LARGE.get());
+            event.accept(MekaArsenalItems.GAS_GRENADE.get());
+            event.accept(MekaArsenalItems.ANTIMATTER_SLUG.get());
             event.accept(MekaArsenalBlocks.FLAK_TURRET_ITEM.get());
             event.accept(MekaArsenalBlocks.AA_CANNON_TURRET_ITEM.get());
             event.accept(MekaArsenalItems.TASER.get());
@@ -142,14 +145,15 @@ public class MekaArsenal {
     }
 
     private void enqueueIMC(InterModEnqueueEvent event) {
-        MekanismIMC.addMekaSuitBodyarmorModules(MekaArsenalModules.WRIST_BLADES, MekaArsenalModules.SHOULDER_ROCKETS);
+        MekanismIMC.addMekaSuitBodyarmorModules(MekaArsenalModules.WRIST_BLADES, MekaArsenalModules.SHOULDER_ROCKETS,
+              MekaArsenalModules.ANTIMATTER_SHIELD);
         MekanismIMC.addMekaSuitHelmetModules(MekaArsenalModules.GAS_FILTER);
         registerGunModuleContainer(MekaArsenalItems.RAILGUN);
         registerGunModuleContainer(MekaArsenalItems.PLASMA_RIFLE);
         registerGunModuleContainer(MekaArsenalItems.GAUSS_SHOTGUN);
         registerGunModuleContainer(MekaArsenalItems.MINIGUN);
         registerGunModuleContainer(MekaArsenalItems.CHEMICAL_SPRAYER);
-        registerGunModuleContainer(MekaArsenalItems.ANTIMATTER_RIFLE);
+        registerGunModuleContainer(MekaArsenalItems.GRENADE_LAUNCHER);
         for (java.util.Map.Entry<Item, java.util.Set<Holder<? extends ModuleData<?>>>> entry
               : ArmorModuleSupport.table().entrySet()) {
             String method = MODID + ":add_modules_" + BuiltInRegistries.ITEM.getKey(entry.getKey()).getPath();
@@ -166,6 +170,7 @@ public class MekaArsenal {
         InterModComms.sendTo(MekanismAPI.MEKANISM_MODID, method, () -> MekaArsenalModules.ENERGY_CELL_UNIT);
         InterModComms.sendTo(MekanismAPI.MEKANISM_MODID, method, () -> MekaArsenalModules.AMPLIFIER_UNIT);
         InterModComms.sendTo(MekanismAPI.MEKANISM_MODID, method, () -> MekaArsenalModules.AMMO_INJECTOR);
+        InterModComms.sendTo(MekanismAPI.MEKANISM_MODID, method, () -> MekaArsenalModules.EFFICIENCY_UNIT);
     }
 
     private void registerCapabilities(RegisterCapabilitiesEvent event) {

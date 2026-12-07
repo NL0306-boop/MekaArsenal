@@ -88,6 +88,11 @@ public abstract class ItemEnergyWeapon extends Item {
               * MekaArsenalConfig.AMPLIFIER_UNIT_DAMAGE_PERCENT.get()) * WeaponAttachments.damageBonus(stack);
     }
 
+    protected double energyMultiplier(ItemStack stack) {
+        return 1.0 - dev.nl0306.mekaarsenal.content.ModuleEfficiencyUnit.getReduction(
+              getInstalledUnits(stack, MekaArsenalModules.EFFICIENCY_UNIT));
+    }
+
     protected float getPushFactor() {
         return 0.12F;
     }
@@ -132,7 +137,8 @@ public abstract class ItemEnergyWeapon extends Item {
         ArsenalFx.impact(level, end, direction, beamColor);
         IEnergyStorage energy = stack.getCapability(Capabilities.EnergyStorage.ITEM);
         if (energy != null) {
-            energy.extractEnergy((int) Math.min(Integer.MAX_VALUE, getEnergyCost() * costMult), false);
+            energy.extractEnergy((int) Math.min(Integer.MAX_VALUE,
+                  Math.round(getEnergyCost() * costMult * energyMultiplier(stack))), false);
         }
         level.playSound(null, player.getX(), player.getY(), player.getZ(), getFireSound(), SoundSource.PLAYERS, 1.0F, getFirePitch());
         level.playSound(null, player.getX(), player.getY(), player.getZ(), getFireSound(), SoundSource.PLAYERS, 0.4F, getFirePitch() * 0.55F);

@@ -471,33 +471,52 @@ public class MekaArsenalConfig {
           .comment("Duration (ticks) of the poison applied by the Chemical Sprayer.")
           .defineInRange("sprayer.poisonTicks", 200, 0, Integer.MAX_VALUE);
 
-    public static final ModConfigSpec.LongValue ANTIMATTER_RIFLE_CAPACITY = BUILDER
-          .comment("Internal energy (FE) capacity of the Antimatter Rifle.")
-          .defineInRange("antimatterRifle.capacity", 5000000L, 0L, Long.MAX_VALUE);
 
-    public static final ModConfigSpec.LongValue ANTIMATTER_RIFLE_ENERGY_PER_SHOT = BUILDER
-          .comment("Energy (FE) consumed per Antimatter Rifle shot.")
-          .defineInRange("antimatterRifle.energyPerShot", 400000L, 0L, Long.MAX_VALUE);
 
-    public static final ModConfigSpec.IntValue ANTIMATTER_RIFLE_COOLDOWN_TICKS = BUILDER
-          .comment("Cooldown (ticks) between Antimatter Rifle shots.")
-          .defineInRange("antimatterRifle.cooldownTicks", 60, 1, Integer.MAX_VALUE);
 
-    public static final ModConfigSpec.DoubleValue ANTIMATTER_RIFLE_RANGE = BUILDER
-          .comment("Maximum range (blocks) of an Antimatter Rifle shot.")
-          .defineInRange("antimatterRifle.range", 64.0, 1.0, 256.0);
 
-    public static final ModConfigSpec.DoubleValue ANTIMATTER_RIFLE_DAMAGE = BUILDER
-          .comment("Damage dealt by an Antimatter Rifle shot.")
-          .defineInRange("antimatterRifle.damage", 40.0, 0.0, 10000.0);
 
-    public static final ModConfigSpec.DoubleValue ANTIMATTER_RIFLE_EXPLOSION = BUILDER
-          .comment("Explosion power of an Antimatter Rifle impact (blocks are never destroyed).")
-          .defineInRange("antimatterRifle.explosion", 2.0, 0.0, 10.0);
 
-    public static final ModConfigSpec.LongValue ANTIMATTER_RIFLE_MB_PER_SHOT = BUILDER
-          .comment("Antimatter (mB) consumed from the loaded cartridge per Antimatter Rifle shot.")
-          .defineInRange("antimatterRifle.mbPerShot", 1L, 1L, Long.MAX_VALUE);
+
+    public static final ModConfigSpec.IntValue RAILGUN_SLUG_COOLDOWN_TICKS = BUILDER
+          .comment("Cooldown (ticks) after an Antimatter Slug railgun shot.")
+          .defineInRange("railgunSlug.cooldownTicks", 200, 1, Integer.MAX_VALUE);
+
+    public static final ModConfigSpec.DoubleValue RAILGUN_SLUG_EXPLOSION = BUILDER
+          .comment("Explosion power of an Antimatter Slug impact (blocks are never destroyed).")
+          .defineInRange("railgunSlug.explosion", 3.0, 0.0, 10.0);
+
+    public static final ModConfigSpec.DoubleValue RAILGUN_SLUG_ENERGY_MULT = BUILDER
+          .comment("Energy cost multiplier of an Antimatter Slug shot compared to a normal railgun shot.")
+          .defineInRange("railgunSlug.energyMultiplier", 4.0, 1.0, 100.0);
+
+    public static final ModConfigSpec.IntValue GAS_GRENADE_DURATION_TICKS = BUILDER
+          .comment("Duration (ticks) of the chlorine cloud from a Gas Grenade.")
+          .defineInRange("gasGrenade.durationTicks", 300, 20, 12000);
+
+    public static final ModConfigSpec.DoubleValue GAS_GRENADE_RADIUS = BUILDER
+          .comment("Effect radius (blocks) of the chlorine cloud.")
+          .defineInRange("gasGrenade.radius", 4.0, 1.0, 32.0);
+
+    public static final ModConfigSpec.DoubleValue GAS_GRENADE_DAMAGE = BUILDER
+          .comment("Damage dealt per second by the chlorine cloud.")
+          .defineInRange("gasGrenade.damage", 2.0, 0.0, 100.0);
+
+    public static final ModConfigSpec.IntValue GAS_GRENADE_POISON_TICKS = BUILDER
+          .comment("Duration (ticks) of the poison applied by the chlorine cloud.")
+          .defineInRange("gasGrenade.poisonTicks", 200, 0, Integer.MAX_VALUE);
+
+    public static final ModConfigSpec.DoubleValue SHIELD_RATIO = BUILDER
+          .comment("Damage absorption ratio of one Antimatter Shield module.")
+          .defineInRange("antimatterShield.ratio", 0.75, 0.0, 1.0);
+
+    public static final ModConfigSpec.LongValue SHIELD_ENERGY_PER_DAMAGE = BUILDER
+          .comment("Energy (FE) consumed per point of damage absorbed by the Antimatter Shield.")
+          .defineInRange("antimatterShield.energyPerDamage", 40L, 0L, Long.MAX_VALUE);
+
+    public static final ModConfigSpec.DoubleValue EFFICIENCY_UNIT_REDUCTION = BUILDER
+          .comment("Energy cost reduction per installed Efficiency Unit (0.1 = -10% per unit).")
+          .defineInRange("efficiencyUnit.reduction", 0.10, 0.0, 1.0);
 
     public static final ModConfigSpec SPEC = BUILDER.build();
 

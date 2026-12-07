@@ -1,6 +1,9 @@
 package dev.nl0306.mekaarsenal.content.grenade;
 
 import dev.nl0306.mekaarsenal.MekaArsenalConfig;
+import dev.nl0306.mekaarsenal.content.ModuleAntimatterShield;
+import dev.nl0306.mekaarsenal.content.ModuleGasFilter;
+import dev.nl0306.mekaarsenal.content.suit.SuitSetHelper;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalItems;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalDataComponents;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalEntities;
@@ -63,6 +66,10 @@ public class GrenadeEntity extends ThrowableItemProjectile {
         return getItem().getOrDefault(MekaArsenalDataComponents.URANIUM_ROUND.get(), false);
     }
 
+    public boolean isGas() {
+        return getItem().getItem() instanceof GasGrenadeItem;
+    }
+
     @Override
     protected void onHitEntity(EntityHitResult result) {
         if (!smoking && !stuck) {
@@ -98,6 +105,8 @@ public class GrenadeEntity extends ThrowableItemProjectile {
                     serverLevel.explode(this, getX(), getY(), getZ(), radius, Level.ExplosionInteraction.TNT);
                 }
                 smokeLeft = MekaArsenalConfig.URANIUM_ROUND_RADIATION_TICKS.get();
+            } else if (isGas()) {
+                smokeLeft = MekaArsenalConfig.GAS_GRENADE_DURATION_TICKS.get();
             } else {
                 smokeLeft = isLarge() ? LARGE_SMOKE_TICKS : SMALL_SMOKE_TICKS;
             }
@@ -145,6 +154,9 @@ public class GrenadeEntity extends ThrowableItemProjectile {
             if (isChemical()) {
                 applyChemical(serverLevel);
             }
+            if (isGas()) {
+                applyGas(serverLevel);
+            }
         }
         if (smokeLeft-- <= 0) {
             discard();
@@ -156,9 +168,10 @@ public class GrenadeEntity extends ThrowableItemProjectile {
         float colorR = isChemical() ? 0.25F : 0.75F;
         float colorG = isChemical() ? 0.9F : 0.75F;
         float colorB = isChemical() ? 0.25F : 0.75F;
-        ParticleOptions smoke = isChemical()
+        ParticleOptions smoke = isGas() ? ParticleTypes.CLOUD
+              : (isChemical()
               ? new DustParticleOptions(new Vector3f(colorR, colorG, colorB), 1.6F)
-              : ParticleTypes.CAMPFIRE_COSY_SMOKE;
+              : ParticleTypes.CAMPFIRE_COSY_SMOKE);
         if (isLarge() && sprayDir.lengthSqr() > 0.5) {
             Vec3 side = Math.abs(sprayDir.y) > 0.9 ? new Vec3(1, 0, 0) : new Vec3(0, 1, 0);
             Vec3 u = sprayDir.cross(side).normalize();
@@ -194,6 +207,24 @@ public class GrenadeEntity extends ThrowableItemProjectile {
                           pos.z + Math.sin(angle) * r, 1, 0.08, 0.08, 0.08, isChemical() ? 0.0 : 0.005);
                 }
             }
+        }
+    }
+
+    private void applyGas(ServerLevel level) {
+        if (tickCount % 20 != 0) {
+            return;
+        }
+        double radius = MekaArsenalConfig.GAS_GRENADE_RADIUS.get();
+        List<LivingEntity> targets = level.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(radius),
+              e -> e.isAlive() && e != getOwner());
+        for (LivingEntity target : targets) {
+            if (ModuleGasFilter.isProtected(target) || SuitSetHelper.hasFullMekaSuit(target)
+                  || ModuleAntimatterShield.isActive(target)) {
+                continue;
+            }
+            target.hurt(damageSources().magic(), MekaArsenalConfig.GAS_GRENADE_DAMAGE.get().floatValue());
+            target.addEffect(new MobEffectInstance(MobEffects.POISON,
+                  MekaArsenalConfig.GAS_GRENADE_POISON_TICKS.get(), 0));
         }
     }
 

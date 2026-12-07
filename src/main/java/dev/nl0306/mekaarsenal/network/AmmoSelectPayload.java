@@ -48,6 +48,21 @@ public record AmmoSelectPayload(String command) implements CustomPacketPayload {
                 }
             } catch (IllegalArgumentException ignored) {
             }
+        } else if (cmd.equals("slug")) {
+            if (dev.nl0306.mekaarsenal.content.weapon.RailgunItem.getSlugCount(weapon) > 0) {
+                changed = dev.nl0306.mekaarsenal.content.weapon.RailgunItem.unloadSlug(player, weapon);
+                if (changed) {
+                    player.displayClientMessage(Component.translatable("msg.mekaarsenal.slug.unloaded"), true);
+                }
+            } else {
+                changed = dev.nl0306.mekaarsenal.content.weapon.RailgunItem.loadSlug(player, weapon);
+                if (changed) {
+                    player.displayClientMessage(
+                          Component.translatable("msg.mekaarsenal.slug.loaded").withStyle(ChatFormatting.LIGHT_PURPLE), true);
+                } else {
+                    player.displayClientMessage(Component.translatable("msg.mekaarsenal.slug.none"), true);
+                }
+            }
         } else if (cmd.startsWith("chem:")) {
             var key = net.minecraft.resources.ResourceLocation.tryParse(cmd.substring(5));
             if (key != null) {

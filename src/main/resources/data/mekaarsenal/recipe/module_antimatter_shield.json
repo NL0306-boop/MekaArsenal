@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": { "item": "mekanism:alloy_atomic" },
+    "P": { "item": "mekanism:pellet_antimatter" },
+    "B": { "item": "mekanism:module_base" }
+  },
+  "pattern": [
+    "AAA",
+    "APA",
+    "ABA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekaarsenal:module_antimatter_shield"
+  }
+}

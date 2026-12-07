@@ -139,7 +139,7 @@ public class GrenadeLauncherItem extends ItemEnergyWeapon {
         }
         for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
             ItemStack candidate = player.getInventory().getItem(i);
-            if (candidate.getItem() instanceof SmokeGrenadeItem) {
+            if (candidate.getItem() instanceof SmokeGrenadeItem || candidate.getItem() instanceof GasGrenadeItem) {
                 ItemStack round = candidate.copyWithCount(1);
                 candidate.shrink(1);
                 return round;

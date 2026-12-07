@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": { "tag": "c:alloys/infused" },
+    "C": { "tag": "c:storage_blocks/copper" },
+    "E": { "item": "mekanism:energy_tablet" },
+    "B": { "item": "mekanism:module_base" }
+  },
+  "pattern": [
+    "AEA",
+    "CBC",
+    "AAA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekaarsenal:module_efficiency_unit"
+  }
+}
