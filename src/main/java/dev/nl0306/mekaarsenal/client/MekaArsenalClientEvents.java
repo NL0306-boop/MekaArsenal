@@ -77,16 +77,18 @@ public class MekaArsenalClientEvents {
         if (MekaArsenalClient.AIM_KEY.isDown() && !player.isUsingItem()) {
             float zoom;
             if (weapon instanceof RailgunItem) {
-                zoom = 0.35F;
+                zoom = RailgunScope.zoomFactor();
             } else if (weapon instanceof PlasmaRifleItem) {
                 zoom = 0.5F;
             } else {
                 zoom = 0.7F;
             }
-            if (WeaponAttachments.has(findWeapon(player), WeaponAttachments.Slot.OPTIC)) {
-                zoom *= 0.45F;
-            } else if (WeaponAttachments.has(findWeapon(player), WeaponAttachments.Slot.COLLIMATOR)) {
-                zoom *= 0.85F;
+            if (!(weapon instanceof RailgunItem)) {
+                if (WeaponAttachments.has(findWeapon(player), WeaponAttachments.Slot.OPTIC)) {
+                    zoom *= 0.45F;
+                } else if (WeaponAttachments.has(findWeapon(player), WeaponAttachments.Slot.COLLIMATOR)) {
+                    zoom *= 0.85F;
+                }
             }
             event.setNewFovModifier(event.getNewFovModifier() * zoom);
         }
@@ -100,12 +102,12 @@ public class MekaArsenalClientEvents {
             return;
         }
         Item held = player.getMainHandItem().getItem();
+        if (held instanceof RailgunItem) {
+            return;
+        }
         int frame;
         int divisor;
-        if (held instanceof RailgunItem) {
-            frame = 0xFFE8506A;
-            divisor = 5;
-        } else if (held instanceof PlasmaRifleItem) {
+        if (held instanceof PlasmaRifleItem) {
             frame = 0xFF00E5FF;
             divisor = 6;
         } else if (held instanceof GaussShotgunItem) {

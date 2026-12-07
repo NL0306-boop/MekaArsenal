@@ -18,6 +18,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
@@ -42,7 +43,10 @@ public final class WeaponAnim {
     private static final float REMOVE_TICKS = 12.0F;
     private static final float MAG_INSERT_TICKS = 18.0F;
     private static final float MAG_REMOVE_TICKS = 16.0F;
-    private static final float ATTACH_TICKS = 12.0F;
+    private static final float REACH_TICKS = 26.0F;
+    private static final float HAND_TAIL = 10.0F;
+    private static final Vec3 POCKET = new Vec3(0.44, -0.60, 0.16);
+    private static final Vec3 ELBOW = new Vec3(0.58, -0.26, 0.46);
 
     private static final int MODE_NONE = 0;
     private static final int MODE_INSERT = 1;
@@ -225,11 +229,13 @@ public final class WeaponAnim {
         boolean reloading = rel > 0.01F;
 
         float tAnim = animTime == Long.MIN_VALUE ? 999.0F : now - animTime;
-        boolean inserting = animMode == MODE_INSERT && tAnim < (animMag ? MAG_INSERT_TICKS : INSERT_TICKS);
-        boolean removing = animMode == MODE_REMOVE && tAnim < (animMag ? MAG_REMOVE_TICKS : REMOVE_TICKS);
+        boolean inserting = animMode == MODE_INSERT
+              && tAnim < (animMag ? MAG_INSERT_TICKS + HAND_TAIL : INSERT_TICKS + HAND_TAIL);
+        boolean removing = animMode == MODE_REMOVE
+              && tAnim < (animMag ? MAG_REMOVE_TICKS + HAND_TAIL : REMOVE_TICKS + HAND_TAIL);
         boolean ejecting = animMode == MODE_RECHARGE && tRel >= 0.0F && tRel < 10.0F && !animStack.isEmpty();
-        boolean mounting = animMode == MODE_ATTACH && tAnim < ATTACH_TICKS;
-        boolean detaching = animMode == MODE_DETACH && tAnim < ATTACH_TICKS;
+        boolean mounting = animMode == MODE_ATTACH && tAnim < REACH_TICKS;
+        boolean detaching = animMode == MODE_DETACH && tAnim < REACH_TICKS;
 
         boolean aiming = MekaArsenalClient.AIM_KEY.isDown() && !player.isSprinting() && !reloading && !inserting
               && !removing && !mounting && !detaching && !usingMinigun;
@@ -248,15 +254,15 @@ public final class WeaponAnim {
 
         float insertPose = 0.0F;
         if (inserting) {
-            float total = animMag ? MAG_INSERT_TICKS : INSERT_TICKS;
-            float x = Mth.clamp(tAnim / total, 0.0F, 1.0F);
+            float main = animMag ? MAG_INSERT_TICKS : INSERT_TICKS;
+            float x = Mth.clamp(tAnim / main, 0.0F, 1.0F);
             insertPose = Mth.sin(x * (float) Math.PI) * (1.0F - 0.4F * x);
         } else if (removing) {
-            float total = animMag ? MAG_REMOVE_TICKS : REMOVE_TICKS;
-            float x = Mth.clamp(tAnim / total, 0.0F, 1.0F);
+            float main = animMag ? MAG_REMOVE_TICKS : REMOVE_TICKS;
+            float x = Mth.clamp(tAnim / main, 0.0F, 1.0F);
             insertPose = Mth.sin(x * (float) Math.PI);
         } else if (mounting || detaching) {
-            float x = Mth.clamp(tAnim / ATTACH_TICKS, 0.0F, 1.0F);
+            float x = Mth.clamp(tAnim / REACH_TICKS, 0.0F, 1.0F);
             insertPose = Mth.sin(x * (float) Math.PI) * 0.35F;
         }
 
@@ -287,7 +293,7 @@ public final class WeaponAnim {
         pose.translate(-0.26F * ads, 0.06F * ads, -0.20F * ads);
         pose.scale(1.0F + 0.12F * ads, 1.0F + 0.12F * ads, 1.0F + 0.12F * ads);
 
-        renderCanisterAnim(event, pose, player, tAnim, inserting, removing, ejecting, tRel, mounting, detaching);
+        renderHandAnim(event, pose, player, tAnim, inserting, removing, ejecting, tRel, mounting, detaching);
 
         if (!reloading && !inserting && !removing && !mounting && !detaching) {
             renderAttachments(event, pose, player, weapon);
@@ -295,7 +301,7 @@ public final class WeaponAnim {
         }
     }
 
-    private static void renderCanisterAnim(RenderHandEvent event, PoseStack pose, LocalPlayer player,
+    private static void renderHandAnim(RenderHandEvent event, PoseStack pose, LocalPlayer player,
           float tAnim, boolean inserting, boolean removing, boolean ejecting, float tRel,
           boolean mounting, boolean detaching) {
         ItemStack stack = animStack;
@@ -305,101 +311,243 @@ public final class WeaponAnim {
         Minecraft mc = Minecraft.getInstance();
         ItemRenderer itemRenderer = mc.getItemRenderer();
 
-        if (mounting) {
-            float x = Mth.clamp(tAnim / ATTACH_TICKS, 0.0F, 1.0F);
-            float ease = x * x * (3.0F - 2.0F * x);
-            Vec3 from = new Vec3(0.10, -0.34, -0.06);
-            Vec3 to = new Vec3(0.045, 0.09, -0.155);
-            Vec3 pos = from.lerp(to, ease);
-            pose.pushPose();
-            pose.translate(pos.x, pos.y, pos.z);
-            pose.mulPose(Axis.YP.rotationDegrees(180.0F));
-            pose.mulPose(Axis.ZP.rotationDegrees(-70.0F * (1.0F - ease)));
-            pose.scale(0.38F, 0.38F, 0.38F);
-            itemRenderer.renderStatic(stack, ItemDisplayContext.FIXED, event.getPackedLight(),
-                  OverlayTexture.NO_OVERLAY, pose, event.getMultiBufferSource(), player.level(), 0);
-            pose.popPose();
-        } else if (detaching) {
-            float x = Mth.clamp(tAnim / ATTACH_TICKS, 0.0F, 1.0F);
-            float drop = x * x;
-            pose.pushPose();
-            pose.translate(0.045F + 0.06F * x, 0.09F - 0.45F * drop, -0.155F + 0.08F * x);
-            pose.mulPose(Axis.YP.rotationDegrees(180.0F + 120.0F * x));
-            pose.mulPose(Axis.ZP.rotationDegrees(90.0F * x));
-            pose.scale(0.38F, 0.38F, 0.38F);
-            itemRenderer.renderStatic(stack, ItemDisplayContext.FIXED, event.getPackedLight(),
-                  OverlayTexture.NO_OVERLAY, pose, event.getMultiBufferSource(), player.level(), 0);
-            pose.popPose();
-        } else if (inserting && animMag) {
-            float x = Mth.clamp(tAnim / MAG_INSERT_TICKS, 0.0F, 1.0F);
-            float ease = x * x * (3.0F - 2.0F * x);
-            float shown = x < 0.8F ? ease / 0.8F : 1.0F + Mth.sin((x - 0.8F) / 0.2F * (float) Math.PI) * 0.06F;
-            Vec3 from = new Vec3(0.34, -0.52, 0.10);
-            Vec3 to = new Vec3(0.115, -0.015, -0.17);
-            Vec3 pos = from.lerp(to, shown);
-            pose.pushPose();
-            pose.translate(pos.x, pos.y, pos.z);
-            pose.mulPose(Axis.YP.rotationDegrees(150.0F * (1.0F - shown)));
-            pose.mulPose(Axis.ZP.rotationDegrees(-55.0F * (1.0F - shown)));
-            pose.scale(0.55F, 0.55F, 0.55F);
-            itemRenderer.renderStatic(stack, ItemDisplayContext.FIXED, event.getPackedLight(),
-                  OverlayTexture.NO_OVERLAY, pose, event.getMultiBufferSource(), player.level(), 0);
-            pose.popPose();
-        } else if (removing && animMag) {
-            float x = Mth.clamp(tAnim / MAG_REMOVE_TICKS, 0.0F, 1.0F);
-            float drop = x * x;
-            pose.pushPose();
-            pose.translate(0.115F + 0.16F * x, -0.015F - 0.50F * drop, -0.17F + 0.22F * x);
-            pose.mulPose(Axis.YP.rotationDegrees(60.0F * x));
-            pose.mulPose(Axis.ZP.rotationDegrees(-45.0F * x));
-            pose.scale(0.55F, 0.55F, 0.55F);
-            itemRenderer.renderStatic(stack, ItemDisplayContext.FIXED, event.getPackedLight(),
-                  OverlayTexture.NO_OVERLAY, pose, event.getMultiBufferSource(), player.level(), 0);
-            pose.popPose();
+        Vec3 handPos = null;
+        Vec3 itemPos = null;
+        float itemScale = 0.45F;
+        float itemYaw = 180.0F;
+        float itemTilt = 0.0F;
+
+        if (mounting || detaching) {
+            Vec3 mount = mountPointOf(stack);
+            float scale = mountScaleOf(stack);
+            float x = Mth.clamp(tAnim / REACH_TICKS, 0.0F, 1.0F);
+            if (mounting) {
+                if (x < 0.22F) {
+                    handPos = lerpV(POCKET, POCKET.add(0.02, -0.04, 0.05), smooth(x / 0.22F));
+                } else if (x < 0.70F) {
+                    float e = smooth((x - 0.22F) / 0.48F);
+                    float lift = Mth.sin(e * (float) Math.PI) * 0.10F;
+                    Vec3 p = lerpV(POCKET, mount.add(0.0, 0.015, 0.0), e).add(0.0, lift, 0.0);
+                    handPos = p;
+                    itemPos = p.add(0.0, -0.03, -0.085);
+                    itemScale = scale;
+                    itemYaw = 180.0F + Mth.sin(e * (float) Math.PI) * 25.0F;
+                    itemTilt = -16.0F + 16.0F * e;
+                } else {
+                    float e = smooth((x - 0.70F) / 0.30F);
+                    handPos = lerpV(mount.add(0.0, 0.015, 0.0), POCKET, e);
+                    itemPos = mount;
+                    itemScale = scale;
+                }
+            } else {
+                if (x < 0.28F) {
+                    handPos = lerpV(POCKET, mount, smooth(x / 0.28F));
+                    itemPos = mount;
+                    itemScale = scale;
+                } else if (x < 0.34F) {
+                    float e = smooth((x - 0.28F) / 0.06F);
+                    Vec3 p = mount.add(0.0, 0.035 * e, 0.05 * e);
+                    handPos = p;
+                    itemPos = p.add(0.0, -0.03, -0.085);
+                    itemScale = scale;
+                    itemYaw = 180.0F - 20.0F * e;
+                    itemTilt = 14.0F * e;
+                } else {
+                    float e = smooth((x - 0.34F) / 0.66F);
+                    handPos = lerpV(mount.add(0.0, 0.035, 0.05), POCKET, e);
+                    float hide = Mth.clamp((e - 0.82F) / 0.18F, 0.0F, 1.0F);
+                    if (hide < 0.98F) {
+                        itemPos = handPos.add(0.0, -0.03 + 0.05 * hide, -0.085 + 0.07 * hide);
+                        itemScale = scale * (1.0F - 0.55F * hide);
+                        itemYaw = 180.0F + 55.0F * e;
+                        itemTilt = 14.0F - 34.0F * e;
+                    }
+                }
+            }
         } else if (inserting) {
-            float x = Mth.clamp(tAnim / INSERT_TICKS, 0.0F, 1.0F);
+            float main = animMag ? MAG_INSERT_TICKS : INSERT_TICKS;
+            float x = Mth.clamp(tAnim / main, 0.0F, 1.0F);
             float ease = x * x * (3.0F - 2.0F * x);
-            float shown = x < 0.72F ? ease / 0.72F : 1.0F;
-            Vec3 from = new Vec3(0.40, -0.46, 0.06);
-            Vec3 to = new Vec3(0.16, -0.05, -0.20);
-            Vec3 pos = from.lerp(to, shown);
-            pose.pushPose();
-            pose.translate(pos.x, pos.y, pos.z);
-            pose.mulPose(Axis.YP.rotationDegrees(180.0F + 140.0F * (1.0F - shown)));
-            pose.mulPose(Axis.ZP.rotationDegrees(60.0F * (1.0F - shown) + Mth.sin(shown * 3.14F) * 20.0F));
-            pose.scale(0.5F, 0.5F, 0.5F);
-            itemRenderer.renderStatic(stack, ItemDisplayContext.FIXED, event.getPackedLight(),
-                  OverlayTexture.NO_OVERLAY, pose, event.getMultiBufferSource(), player.level(), 0);
-            pose.popPose();
+            if (animMag) {
+                float shown = x < 0.8F ? ease / 0.8F : 1.0F + Mth.sin((x - 0.8F) / 0.2F * (float) Math.PI) * 0.06F;
+                itemPos = new Vec3(0.34, -0.52, 0.10).lerp(new Vec3(0.115, -0.015, -0.17), shown);
+                itemYaw = 150.0F * (1.0F - shown);
+                itemTilt = -55.0F * (1.0F - shown);
+                itemScale = 0.55F;
+            } else {
+                float shown = x < 0.72F ? ease / 0.72F : 1.0F;
+                itemPos = new Vec3(0.40, -0.46, 0.06).lerp(new Vec3(0.16, -0.05, -0.20), shown);
+                itemYaw = 180.0F + 140.0F * (1.0F - shown);
+                itemTilt = 60.0F * (1.0F - shown) + Mth.sin(shown * 3.14F) * 20.0F;
+                itemScale = 0.5F;
+            }
+            if (tAnim <= main) {
+                handPos = itemPos.add(0.07, -0.085, 0.105);
+            } else {
+                float tail = smooth((tAnim - main) / HAND_TAIL);
+                handPos = lerpV(itemPos.add(0.07, -0.085, 0.105), POCKET, tail);
+            }
         } else if (removing) {
-            float x = Mth.clamp(tAnim / REMOVE_TICKS, 0.0F, 1.0F);
-            float shown = x * x;
-            Vec3 from = new Vec3(0.16, -0.05, -0.20);
-            Vec3 to = new Vec3(0.42, -0.5, 0.10);
-            Vec3 pos = from.lerp(to, shown);
-            pose.pushPose();
-            pose.translate(pos.x, pos.y, pos.z);
-            pose.mulPose(Axis.YP.rotationDegrees(40.0F + 200.0F * shown));
-            pose.mulPose(Axis.ZP.rotationDegrees(-50.0F * shown));
-            pose.scale(0.5F, 0.5F, 0.5F);
-            itemRenderer.renderStatic(stack, ItemDisplayContext.FIXED, event.getPackedLight(),
-                  OverlayTexture.NO_OVERLAY, pose, event.getMultiBufferSource(), player.level(), 0);
-            pose.popPose();
+            float total = (animMag ? MAG_REMOVE_TICKS : REMOVE_TICKS) + HAND_TAIL;
+            float x = Mth.clamp(tAnim / total, 0.0F, 1.0F);
+            Vec3 from = animMag ? new Vec3(0.115, -0.015, -0.17) : new Vec3(0.16, -0.05, -0.20);
+            itemScale = animMag ? 0.55F : 0.5F;
+            if (x < 0.30F) {
+                handPos = lerpV(POCKET, from.add(0.06, -0.09, 0.10), smooth(x / 0.30F));
+                itemPos = from;
+                itemYaw = animMag ? 0.0F : 40.0F;
+                itemTilt = animMag ? 0.0F : -50.0F;
+            } else {
+                float e = smooth((x - 0.30F) / 0.70F);
+                handPos = lerpV(from.add(0.06, -0.09, 0.10), POCKET, e);
+                float hide = Mth.clamp((e - 0.80F) / 0.20F, 0.0F, 1.0F);
+                if (hide < 0.98F) {
+                    itemPos = handPos.add(0.0, -0.02 + 0.06 * hide, -0.07 + 0.08 * hide);
+                    itemScale *= 1.0F - 0.55F * hide;
+                    itemYaw = animMag ? 90.0F * e : 40.0F + 160.0F * e;
+                    itemTilt = animMag ? -45.0F * e : -50.0F * e;
+                }
+            }
         } else if (ejecting) {
             float x = Mth.clamp(tRel / 10.0F, 0.0F, 1.0F);
+            itemPos = new Vec3(0.24 + 0.20 * x, -0.10 - 0.42 * x * x, -0.16 + 0.10 * x);
+            itemYaw = 90.0F * x;
+            itemTilt = 160.0F * x;
+            itemScale = 0.45F;
+        }
+
+        if (handPos != null) {
+            renderForearm(event, player, handPos);
+        }
+        if (itemPos != null) {
             pose.pushPose();
-            pose.translate(0.24F + 0.20F * x, -0.10F - 0.42F * x * x, -0.16F + 0.10F * x);
-            pose.mulPose(Axis.ZP.rotationDegrees(160.0F * x));
-            pose.mulPose(Axis.YP.rotationDegrees(90.0F * x));
-            pose.scale(0.45F, 0.45F, 0.45F);
+            pose.translate(itemPos.x, itemPos.y, itemPos.z);
+            pose.mulPose(Axis.YP.rotationDegrees(itemYaw));
+            pose.mulPose(Axis.ZP.rotationDegrees(itemTilt));
+            pose.scale(itemScale, itemScale, itemScale);
             itemRenderer.renderStatic(stack, ItemDisplayContext.FIXED, event.getPackedLight(),
                   OverlayTexture.NO_OVERLAY, pose, event.getMultiBufferSource(), player.level(), 0);
             pose.popPose();
         }
     }
 
+    private static Vec3 mountPointOf(ItemStack stack) {
+        Item item = stack.getItem();
+        if (item == MekaArsenalItems.ATTACHMENT_OPTIC.get()) {
+            return new Vec3(0.005, 0.13, -0.22);
+        }
+        if (item == MekaArsenalItems.ATTACHMENT_LASER.get()) {
+            return new Vec3(0.02, -0.055, -0.24);
+        }
+        if (item == MekaArsenalItems.ATTACHMENT_ACCELERATOR.get()) {
+            return new Vec3(0.03, -0.035, -0.12);
+        }
+        return new Vec3(0.045, 0.09, -0.155);
+    }
+
+    private static float mountScaleOf(ItemStack stack) {
+        Item item = stack.getItem();
+        if (item == MekaArsenalItems.ATTACHMENT_OPTIC.get()) {
+            return 0.55F;
+        }
+        if (item == MekaArsenalItems.ATTACHMENT_LASER.get()) {
+            return 0.4F;
+        }
+        if (item == MekaArsenalItems.ATTACHMENT_ACCELERATOR.get()) {
+            return 0.45F;
+        }
+        return 0.38F;
+    }
+
+    private static void renderForearm(RenderHandEvent event, LocalPlayer player, Vec3 handPos) {
+        Minecraft mc = Minecraft.getInstance();
+        ResourceLocation tex = mc.getSkinManager().getInsecureSkin(player.getGameProfile()).texture();
+        Vec3 back = ELBOW.subtract(handPos);
+        double dist = back.length();
+        if (dist < 1.0E-4) {
+            return;
+        }
+        back = back.scale(1.0 / dist);
+        Vec3 u = back.cross(new Vec3(0.0, 1.0, 0.0));
+        if (u.lengthSqr() < 1.0E-4) {
+            u = new Vec3(1.0, 0.0, 0.0);
+        }
+        u = u.normalize();
+        Vec3 v = back.cross(u).normalize();
+        float h = 0.125F;
+        float len = (float) Math.min(dist * 1.15F, 0.78F);
+        Vec3 wrist = handPos;
+        Vec3 elbow = handPos.add(back.scale(len));
+
+        VertexConsumer buf = event.getMultiBufferSource().getBuffer(RenderType.entityCutoutNoCull(tex));
+        PoseStack.Pose entry = event.getPoseStack().last();
+        int light = event.getPackedLight();
+        Vec3 negBack = back.scale(-1.0);
+
+        face(buf, entry,
+              wrist.add(u.scale(-h)).add(v.scale(-h)),
+              wrist.add(u.scale(h)).add(v.scale(-h)),
+              wrist.add(u.scale(h)).add(v.scale(h)),
+              wrist.add(u.scale(-h)).add(v.scale(h)),
+              negBack, 48, 20, 52, 24, light);
+        face(buf, entry,
+              elbow.add(u.scale(-h)).add(v.scale(-h)),
+              elbow.add(u.scale(h)).add(v.scale(-h)),
+              elbow.add(u.scale(h)).add(v.scale(h)),
+              elbow.add(u.scale(-h)).add(v.scale(h)),
+              back, 44, 16, 48, 20, light);
+        sideFace(buf, entry, elbow, wrist, u, v, h, 1, 0, 52, 20, 56, 32, light);
+        sideFace(buf, entry, elbow, wrist, u, v, h, -1, 0, 40, 20, 44, 32, light);
+        sideFace(buf, entry, elbow, wrist, u, v, h, 0, 1, 48, 20, 52, 32, light);
+        sideFace(buf, entry, elbow, wrist, u, v, h, 0, -1, 44, 20, 48, 32, light);
+    }
+
+    private static void sideFace(VertexConsumer buf, PoseStack.Pose entry,
+          Vec3 elbow, Vec3 wrist, Vec3 u, Vec3 v, float h,
+          int sU, int sV, float tu0, float tv0, float tu1, float tv1, int light) {
+        Vec3 offset = u.scale(h * sU).add(v.scale(h * sV));
+        Vec3 normal = sU != 0 ? u.scale(sU) : v.scale(sV);
+        Vec3 tangent = sU != 0 ? v : u;
+        Vec3 e0 = elbow.add(offset).add(tangent.scale(-h));
+        Vec3 e1 = elbow.add(offset).add(tangent.scale(h));
+        Vec3 w1 = wrist.add(offset).add(tangent.scale(h));
+        Vec3 w0 = wrist.add(offset).add(tangent.scale(-h));
+        face(buf, entry, e0, e1, w1, w0, normal, tu0, tv0, tu1, tv1, light);
+    }
+
+    private static void face(VertexConsumer buf, PoseStack.Pose entry,
+          Vec3 a, Vec3 b, Vec3 c, Vec3 d, Vec3 normal,
+          float u0, float v0, float u1, float v1, int light) {
+        vertex(buf, entry, a, u0, v0, normal, light);
+        vertex(buf, entry, b, u1, v0, normal, light);
+        vertex(buf, entry, c, u1, v1, normal, light);
+        vertex(buf, entry, d, u0, v1, normal, light);
+    }
+
+    private static void vertex(VertexConsumer buf, PoseStack.Pose entry, Vec3 p,
+          float u, float v, Vec3 n, int light) {
+        buf.addVertex(entry, (float) p.x, (float) p.y, (float) p.z)
+              .setColor(255, 255, 255, 255)
+              .setUv(u / 64.0F, v / 64.0F)
+              .setOverlay(OverlayTexture.NO_OVERLAY)
+              .setLight(light)
+              .setNormal(entry, (float) n.x, (float) n.y, (float) n.z);
+    }
+
+    private static float smooth(float x) {
+        x = Mth.clamp(x, 0.0F, 1.0F);
+        return x * x * (3.0F - 2.0F * x);
+    }
+
+    private static Vec3 lerpV(Vec3 a, Vec3 b, float t) {
+        return new Vec3(Mth.lerp(t, a.x, b.x), Mth.lerp(t, a.y, b.y), Mth.lerp(t, a.z, b.z));
+    }
+
     private static void renderAttachments(RenderHandEvent event, PoseStack pose, LocalPlayer player,
           ItemEnergyWeapon weapon) {
+        if (weapon instanceof RailgunItem) {
+            return;
+        }
         Minecraft mc = Minecraft.getInstance();
         ItemRenderer itemRenderer = mc.getItemRenderer();
         if (WeaponAttachments.has(event.getItemStack(), WeaponAttachments.Slot.COLLIMATOR)) {

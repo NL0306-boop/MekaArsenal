@@ -134,6 +134,7 @@
   "screen.mekaarsenal.ammo_wheel": "Колесо боеприпасов",
   "screen.mekaarsenal.attach_wheel": "Слоты навесного оборудования",
   "screen.mekaarsenal.wheel_hint": "[Tab] Навесное оборудование",
+  "screen.mekaarsenal.railgun_no_attach": "Рельсотрон — чистая снайперская винтовка, обвесы не устанавливаются",
   "action.mekaarsenal.unload": "Разрядить",
   "action.mekaarsenal.attach": "Установить",
   "action.mekaarsenal.detach": "Снять",

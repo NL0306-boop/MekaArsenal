@@ -30,6 +30,7 @@ public record AttachmentSelectPayload(int slot) implements CustomPacketPayload {
     public static void handle(AttachmentSelectPayload payload, ServerPlayer player) {
         ItemStack weapon = player.getMainHandItem();
         if (!(weapon.getItem() instanceof ItemEnergyWeapon)
+              || weapon.getItem() instanceof dev.nl0306.mekaarsenal.content.weapon.RailgunItem
               || payload.slot() < 0 || payload.slot() >= WeaponAttachments.Slot.values().length) {
             return;
         }

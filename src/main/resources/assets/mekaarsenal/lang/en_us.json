@@ -134,6 +134,7 @@
   "screen.mekaarsenal.ammo_wheel": "Ammo Wheel",
   "screen.mekaarsenal.attach_wheel": "Attachment Slots",
   "screen.mekaarsenal.wheel_hint": "[Tab] Attachments",
+  "screen.mekaarsenal.railgun_no_attach": "Railgun — pure sniper rifle, no attachments",
   "action.mekaarsenal.unload": "Unload",
   "action.mekaarsenal.attach": "Install",
   "action.mekaarsenal.detach": "Remove",
