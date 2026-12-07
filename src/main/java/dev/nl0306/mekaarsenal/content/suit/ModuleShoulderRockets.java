@@ -12,6 +12,7 @@ import mekanism.api.energy.IEnergyContainer;
 import mekanism.api.gear.ICustomModule;
 import mekanism.api.gear.IModule;
 import mekanism.api.gear.IModuleContainer;
+import mekanism.api.gear.IModuleHelper;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
@@ -24,7 +25,20 @@ import net.minecraft.world.phys.Vec3;
 
 public class ModuleShoulderRockets implements ICustomModule<ModuleShoulderRockets> {
 
+    public static final int DEFAULT_ROCKET_COLOR = 0xFFFFB300;
+    private static final net.minecraft.resources.ResourceLocation ROCKET_COLOR =
+          dev.nl0306.mekaarsenal.MekaArsenal.id("rocket_color");
+
     private static final Map<UUID, Long> COOLDOWNS = new HashMap<>();
+
+    public static int getRocketColor(ItemStack armor) {
+        IModule<ModuleShoulderRockets> module = IModuleHelper.INSTANCE.getIfEnabled(armor,
+              dev.nl0306.mekaarsenal.registries.MekaArsenalModules.SHOULDER_ROCKETS);
+        if (module == null) {
+            return DEFAULT_ROCKET_COLOR;
+        }
+        return module.<Integer>getConfigOrThrow(ROCKET_COLOR).get();
+    }
 
     public ModuleShoulderRockets(IModule<ModuleShoulderRockets> module) {
     }
@@ -64,14 +78,23 @@ public class ModuleShoulderRockets implements ICustomModule<ModuleShoulderRocket
         Vec3 up = player.getUpVector(1.0F);
         double yawRad = Math.toRadians(player.getYRot());
         Vec3 right = new Vec3(-Math.cos(yawRad), 0.0, -Math.sin(yawRad));
+        int tint = getRocketColor(armor);
+        Vec3 back = player.getViewVector(1.0F).scale(-1.0);
+        back = new Vec3(back.x, 0.0, back.z);
+        if (back.lengthSqr() < 1.0E-4) {
+            back = new Vec3(0.0, 0.0, -1.0);
+        } else {
+            back = back.normalize();
+        }
         double[] sides = shoulderSides(salvoSize);
         for (double side : sides) {
             HomingRocketEntity rocket = new HomingRocketEntity(level, player, rocketItem, target);
-            Vec3 shoulder = base.add(right.scale(side)).add(up.scale(0.35));
-            rocket.setPos(shoulder.x, shoulder.y, shoulder.z);
-            Vec3 deployDir = up.add(right.scale(side * 0.4)).normalize();
+            Vec3 pod = base.add(back.scale(0.28)).add(right.scale(side * 0.35)).add(0.0, 0.15, 0.0);
+            rocket.setPos(pod.x, pod.y, pod.z);
+            Vec3 deployDir = new Vec3(right.x * side * 0.25, 1.0, right.z * side * 0.25).normalize();
             rocket.configureExplosion(radius, true);
             rocket.setDeployPhase(deployDir);
+            rocket.setColor(tint);
             level.addFreshEntity(rocket);
         }
         level.playSound(null, player.blockPosition(), MekaArsenalSounds.ROCKET_LAUNCH.get(), SoundSource.PLAYERS, 1.0F, 1.0F);

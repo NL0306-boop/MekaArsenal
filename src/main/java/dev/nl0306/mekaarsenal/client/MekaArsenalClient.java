@@ -89,6 +89,15 @@ public class MekaArsenalClient {
     }
 
     @SubscribeEvent
+    public static void onAddLayers(EntityRenderersEvent.AddLayers event) {
+        for (net.minecraft.client.resources.PlayerSkin.Model skin : event.getSkins()) {
+            if (event.getSkin(skin) instanceof net.minecraft.client.renderer.entity.player.PlayerRenderer playerRenderer) {
+                playerRenderer.addLayer(new EnergyBladeLayer(playerRenderer));
+            }
+        }
+    }
+
+    @SubscribeEvent
     public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(MekaArsenalEntities.TURRET_DRONE.get(), TurretDroneRenderer::new);
         event.registerEntityRenderer(MekaArsenalEntities.GRENADE.get(),

@@ -17,6 +17,7 @@ import dev.nl0306.mekaarsenal.content.suit.ModuleWristBlades;
 import mekanism.api.MekanismAPI;
 import mekanism.api.gear.ModuleData;
 import mekanism.api.gear.ModuleData.ModuleDataBuilder;
+import mekanism.api.gear.config.ModuleColorConfig;
 import mekanism.api.gear.config.ModuleEnumConfig;
 import net.minecraft.core.Holder;
 import net.minecraft.world.item.Item;
@@ -35,6 +36,8 @@ public class MekaArsenalModules {
                 ModuleDataBuilder.custom(ModuleWristBlades::new, (Holder<Item>) MekaArsenalItems.MODULE_WRIST_BLADES)
                       .maxStackSize(1)
                       .rendersHUD()
+                      .addConfig(ModuleColorConfig.argb(MekaArsenal.id("blade_color"), ModuleWristBlades.DEFAULT_BLADE_COLOR),
+                            ModuleColorConfig.ARGB_CODEC, ModuleColorConfig.ARGB_STREAM_CODEC)
           ));
 
     public static final DeferredHolder<ModuleData<?>, ModuleData<ModuleShoulderRockets>> SHOULDER_ROCKETS =
@@ -42,6 +45,8 @@ public class MekaArsenalModules {
                 ModuleDataBuilder.custom(ModuleShoulderRockets::new, (Holder<Item>) MekaArsenalItems.MODULE_SHOULDER_ROCKETS)
                       .maxStackSize(1)
                       .rendersHUD()
+                      .addConfig(ModuleColorConfig.argb(MekaArsenal.id("rocket_color"), ModuleShoulderRockets.DEFAULT_ROCKET_COLOR),
+                            ModuleColorConfig.ARGB_CODEC, ModuleColorConfig.ARGB_STREAM_CODEC)
           ));
 
     public static final DeferredHolder<ModuleData<?>, ModuleData<ModuleBarrierUnit>> BARRIER_UNIT =

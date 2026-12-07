@@ -1,12 +1,15 @@
 package dev.nl0306.mekaarsenal.content.grenade;
 
 import dev.nl0306.mekaarsenal.MekaArsenalConfig;
+import dev.nl0306.mekaarsenal.content.suit.SuitSetHelper;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalEntities;
 import dev.nl0306.mekaarsenal.registries.MekaArsenalItems;
 import java.util.UUID;
+import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
@@ -32,6 +35,7 @@ public class HomingRocketEntity extends ThrowableItemProjectile {
     private Vec3 deployDir = new Vec3(0.0, 1.0, 0.0);
     private float explosionRadius = -1.0F;
     private boolean breakBlocks = true;
+    private int colorRgb = 0xFFFFB300;
 
     public HomingRocketEntity(EntityType<? extends HomingRocketEntity> type, Level level) {
         super(type, level);
@@ -66,6 +70,10 @@ public class HomingRocketEntity extends ThrowableItemProjectile {
     public void configureExplosion(float radius, boolean breakBlocks) {
         this.explosionRadius = radius;
         this.breakBlocks = breakBlocks;
+    }
+
+    public void setColor(int rgb) {
+        this.colorRgb = rgb;
     }
 
     public boolean isDeploying() {
@@ -108,6 +116,12 @@ public class HomingRocketEntity extends ThrowableItemProjectile {
             speed = 0.8 + Math.min(1.2, boost * 0.035);
             moveDir = flyDir;
         }
+        if (tickCount % 20 == 0 && target instanceof ServerPlayer watcher && watcher.isAlive()
+              && SuitSetHelper.hasFullMekaSuit(watcher)) {
+            watcher.displayClientMessage(net.minecraft.network.chat.Component
+                  .translatable("msg.mekaarsenal.rocket_warning").withStyle(net.minecraft.ChatFormatting.RED), true);
+            watcher.playNotifySound(SoundEvents.NOTE_BLOCK_PLING.value(), SoundSource.PLAYERS, 0.8F, 1.9F);
+        }
         setDeltaMovement(moveDir.scale(speed));
         Vec3 next = position().add(getDeltaMovement());
         if (!isDeploying()) {
@@ -123,7 +137,12 @@ public class HomingRocketEntity extends ThrowableItemProjectile {
         }
         setPos(next.x, next.y, next.z);
         if (!isDeploying()) {
-            level.sendParticles(ParticleTypes.FLAME, getX(), getY(), getZ(), 2, 0.05, 0.05, 0.05, 0.0);
+            float r = ((colorRgb >> 16) & 0xFF) / 255.0F;
+            float g = ((colorRgb >> 8) & 0xFF) / 255.0F;
+            float b = (colorRgb & 0xFF) / 255.0F;
+            level.sendParticles(new DustParticleOptions(new org.joml.Vector3f(r, g, b), 0.8F),
+                  getX(), getY(), getZ(), 2, 0.04, 0.04, 0.04, 0.0);
+            level.sendParticles(ParticleTypes.FLAME, getX(), getY(), getZ(), 1, 0.04, 0.04, 0.04, 0.0);
             level.sendParticles(ParticleTypes.SMOKE, getX(), getY(), getZ(), 1, 0.05, 0.05, 0.05, 0.005);
             if (tickCount % 5 == 0) {
                 level.playSound(null, blockPosition(), SoundEvents.FIREWORK_ROCKET_BLAST, SoundSource.PLAYERS, 0.35F, 1.6F);
@@ -186,6 +205,7 @@ public class HomingRocketEntity extends ThrowableItemProjectile {
         }
         tag.putFloat("explosionRadius", explosionRadius);
         tag.putBoolean("breakBlocks", breakBlocks);
+        tag.putInt("trailColor", colorRgb);
     }
 
     @Override
@@ -196,6 +216,7 @@ public class HomingRocketEntity extends ThrowableItemProjectile {
         }
         explosionRadius = tag.getFloat("explosionRadius");
         breakBlocks = !tag.contains("breakBlocks") || tag.getBoolean("breakBlocks");
+        colorRgb = tag.contains("trailColor") ? tag.getInt("trailColor") : 0xFFFFB300;
         setNoGravity(true);
     }
 

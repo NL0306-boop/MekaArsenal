@@ -10,6 +10,7 @@ import mekanism.api.energy.IEnergyContainer;
 import mekanism.api.gear.ICustomModule;
 import mekanism.api.gear.IModule;
 import mekanism.api.gear.IModuleContainer;
+import mekanism.api.gear.IModuleHelper;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -19,7 +20,19 @@ import net.minecraft.world.item.ItemStack;
 
 public class ModuleWristBlades implements ICustomModule<ModuleWristBlades> {
 
+    public static final int DEFAULT_BLADE_COLOR = 0xFF3FA9F5;
+    private static final net.minecraft.resources.ResourceLocation BLADE_COLOR =
+          dev.nl0306.mekaarsenal.MekaArsenal.id("blade_color");
+
     private static final Map<UUID, Long> HINT_COOLDOWNS = new HashMap<>();
+
+    public static int getBladeColor(ItemStack armor) {
+        IModule<ModuleWristBlades> module = IModuleHelper.INSTANCE.getIfEnabled(armor, dev.nl0306.mekaarsenal.registries.MekaArsenalModules.WRIST_BLADES);
+        if (module == null) {
+            return DEFAULT_BLADE_COLOR;
+        }
+        return module.<Integer>getConfigOrThrow(BLADE_COLOR).get();
+    }
 
     public ModuleWristBlades(IModule<ModuleWristBlades> module) {
     }

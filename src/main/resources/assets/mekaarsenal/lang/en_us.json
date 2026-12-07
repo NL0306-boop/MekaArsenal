@@ -191,5 +191,8 @@
   "subtitle.mekaarsenal.flak_fire": "Flak turret fires",
   "subtitle.mekaarsenal.rocket_launch": "Rockets launch",
   "msg.mekaarsenal.suit.need_full_set": "Full MekaSuit set is required for this action",
-  "msg.mekaarsenal.rockets.no_ammo": "No guided rockets in inventory"
+  "msg.mekaarsenal.rockets.no_ammo": "No guided rockets in inventory",
+  "module.mekaarsenal.blade_color": "Blade Color",
+  "module.mekaarsenal.rocket_color": "Rocket Color",
+  "msg.mekaarsenal.rocket_warning": "⚠ INCOMING ROCKET"
 }

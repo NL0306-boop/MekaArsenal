@@ -191,5 +191,8 @@
   "subtitle.mekaarsenal.flak_fire": "Выстрел зенитной турели",
   "subtitle.mekaarsenal.rocket_launch": "Запуск ракет",
   "msg.mekaarsenal.suit.need_full_set": "Для этого действия требуется полный комплект MekaSuit",
-  "msg.mekaarsenal.rockets.no_ammo": "В инвентаре нет управляемых ракет"
+  "msg.mekaarsenal.rockets.no_ammo": "В инвентаре нет управляемых ракет",
+  "module.mekaarsenal.blade_color": "Цвет клинков",
+  "module.mekaarsenal.rocket_color": "Цвет ракет",
+  "msg.mekaarsenal.rocket_warning": "⚠ В ВАС ЛЕТИТ РАКЕТА"
 }
