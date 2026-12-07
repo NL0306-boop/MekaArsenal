@@ -85,6 +85,8 @@ public class MekaArsenalClientEvents {
             }
             if (WeaponAttachments.has(findWeapon(player), WeaponAttachments.Slot.OPTIC)) {
                 zoom *= 0.45F;
+            } else if (WeaponAttachments.has(findWeapon(player), WeaponAttachments.Slot.COLLIMATOR)) {
+                zoom *= 0.85F;
             }
             event.setNewFovModifier(event.getNewFovModifier() * zoom);
         }

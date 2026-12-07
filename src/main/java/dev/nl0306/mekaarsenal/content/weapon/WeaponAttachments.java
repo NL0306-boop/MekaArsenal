@@ -13,6 +13,7 @@ public final class WeaponAttachments {
 
     public enum Slot {
         OPTIC("optic"),
+        COLLIMATOR("collimator"),
         LASER("laser"),
         ACCELERATOR("accelerator");
 
@@ -56,6 +57,7 @@ public final class WeaponAttachments {
     public static Item itemOf(Slot slot) {
         return switch (slot) {
             case OPTIC -> MekaArsenalItems.ATTACHMENT_OPTIC.get();
+            case COLLIMATOR -> MekaArsenalItems.ATTACHMENT_COLLIMATOR.get();
             case LASER -> MekaArsenalItems.ATTACHMENT_LASER.get();
             case ACCELERATOR -> MekaArsenalItems.ATTACHMENT_ACCELERATOR.get();
         };

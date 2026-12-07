@@ -194,5 +194,8 @@
   "msg.mekaarsenal.rockets.no_ammo": "В инвентаре нет управляемых ракет",
   "module.mekaarsenal.blade_color": "Цвет клинков",
   "module.mekaarsenal.rocket_color": "Цвет ракет",
-  "msg.mekaarsenal.rocket_warning": "⚠ В ВАС ЛЕТИТ РАКЕТА"
+  "msg.mekaarsenal.rocket_warning": "⚠ В ВАС ЛЕТИТ РАКЕТА",
+  "item.mekaarsenal.attachment_collimator": "Коллиматорный прицел",
+  "attachment.mekaarsenal.collimator": "Коллиматорный прицел",
+  "tooltip.mekaarsenal.attachment.collimator.desc": "Компактный рефлексный прицел: лёгкое приближение и чёткая красная точка, без оверлея оптики"
 }

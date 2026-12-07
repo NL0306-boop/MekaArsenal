@@ -194,5 +194,8 @@
   "msg.mekaarsenal.rockets.no_ammo": "No guided rockets in inventory",
   "module.mekaarsenal.blade_color": "Blade Color",
   "module.mekaarsenal.rocket_color": "Rocket Color",
-  "msg.mekaarsenal.rocket_warning": "⚠ INCOMING ROCKET"
+  "msg.mekaarsenal.rocket_warning": "⚠ INCOMING ROCKET",
+  "item.mekaarsenal.attachment_collimator": "Collimator Sight",
+  "attachment.mekaarsenal.collimator": "Collimator Sight",
+  "tooltip.mekaarsenal.attachment.collimator.desc": "Compact reflex sight: slight zoom and a clear red dot, no scope overlay"
 }

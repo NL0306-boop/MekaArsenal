@@ -113,6 +113,9 @@ public class MekaArsenalItems {
     public static final DeferredItem<AttachmentItem> ATTACHMENT_OPTIC = ITEMS.register("attachment_optic",
           () -> new AttachmentItem(WeaponAttachments.Slot.OPTIC, new Item.Properties()));
 
+    public static final DeferredItem<AttachmentItem> ATTACHMENT_COLLIMATOR = ITEMS.register("attachment_collimator",
+          () -> new AttachmentItem(WeaponAttachments.Slot.COLLIMATOR, new Item.Properties()));
+
     public static final DeferredItem<AttachmentItem> ATTACHMENT_LASER = ITEMS.register("attachment_laser",
           () -> new AttachmentItem(WeaponAttachments.Slot.LASER, new Item.Properties()));
 
