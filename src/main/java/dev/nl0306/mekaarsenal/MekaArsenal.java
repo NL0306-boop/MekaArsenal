@@ -115,7 +115,6 @@ public class MekaArsenal {
             event.accept(MekaArsenalItems.TURRET_UPGRADE_ATOMIC.get());
             event.accept(MekaArsenalItems.TURRET_DRONE_ITEM.get());
             event.accept(MekaArsenalItems.GRENADE_LAUNCHER.get());
-            event.accept(MekaArsenalItems.CHEMICAL_SPRAYER.get());
             event.accept(MekaArsenalItems.SMOKE_GRENADE_SMALL.get());
             event.accept(MekaArsenalItems.SMOKE_GRENADE_LARGE.get());
             event.accept(MekaArsenalItems.SUIT_ROCKET.get());
