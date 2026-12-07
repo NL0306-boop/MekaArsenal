@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import dev.nl0306.mekaarsenal.MekaArsenal;
 import dev.nl0306.mekaarsenal.content.ModulePhotonCloak;
 import dev.nl0306.mekaarsenal.content.weapon.AmmoCanisterItem;
+import dev.nl0306.mekaarsenal.content.weapon.BinocularsItem;
 import dev.nl0306.mekaarsenal.content.weapon.WeaponAttachments;
 import dev.nl0306.mekaarsenal.content.weapon.ItemEnergyWeapon;
 import dev.nl0306.mekaarsenal.content.weapon.GaussShotgunItem;
@@ -35,6 +36,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.common.util.TriState;
 import net.neoforged.neoforge.client.event.ComputeFovModifierEvent;
+import net.neoforged.neoforge.client.event.InputEvent;
 import net.neoforged.neoforge.client.event.RenderGuiEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.client.event.RenderLivingEvent;
@@ -71,6 +73,10 @@ public class MekaArsenalClientEvents {
     @SubscribeEvent
     public static void onComputeFov(ComputeFovModifierEvent event) {
         Player player = event.getPlayer();
+        if (player.isUsingItem() && player.getUseItem().getItem() instanceof BinocularsItem) {
+            event.setNewFovModifier(event.getNewFovModifier() * BinocularsItem.zoomFactor());
+            return;
+        }
         if (!(findWeapon(player).getItem() instanceof ItemEnergyWeapon weapon)) {
             return;
         }
@@ -98,7 +104,13 @@ public class MekaArsenalClientEvents {
     public static void onScopeOverlay(RenderGuiEvent.Post event) {
         Minecraft mc = Minecraft.getInstance();
         Player player = mc.player;
-        if (player == null || mc.options.hideGui || mc.screen != null || player.isUsingItem()) {
+        if (player == null || mc.options.hideGui || mc.screen != null) {
+            return;
+        }
+        if (player.isUsingItem()) {
+            if (player.getUseItem().getItem() instanceof BinocularsItem) {
+                renderBinoculars(event.getGuiGraphics());
+            }
             return;
         }
         Item held = player.getMainHandItem().getItem();
@@ -177,6 +189,64 @@ public class MekaArsenalClientEvents {
         if (!loaded.isEmpty() && loaded.getAmount() > 0) {
             String chem = String.format("%,d mB", loaded.getAmount());
             gfx.drawString(mc.font, chem, cx + 45 - mc.font.width(chem), boxY + 2, 0xFF000000 | loaded.getChemical().getTint(), false);
+        }
+    }
+
+    private static void renderBinoculars(GuiGraphics gfx) {
+        int w = gfx.guiWidth();
+        int h = gfx.guiHeight();
+        int cx = w / 2;
+        int cy = h / 2;
+        int r = (int) (Math.min(w, h) * 0.32);
+        int offset = (int) (w * 0.18);
+        int ax = cx - offset;
+        int bx = cx + offset;
+        int mask = 0xE9000000;
+
+        for (int y = 0; y < h; y++) {
+            int dy = y - cy;
+            if (Math.abs(dy) >= r) {
+                gfx.fill(0, y, w, y + 1, mask);
+                continue;
+            }
+            int span = (int) Math.ceil(Math.sqrt((double) r * r - (double) dy * dy));
+            int a0 = Math.max(0, ax - span);
+            int a1 = Math.min(w, ax + span);
+            int b0 = Math.max(0, bx - span);
+            int b1 = Math.min(w, bx + span);
+            int leftEdge = Math.min(a0, b0);
+            int rightEdge = Math.max(a1, b1);
+            if (leftEdge > 0) {
+                gfx.fill(0, y, leftEdge, y + 1, mask);
+            }
+            if (rightEdge < w) {
+                gfx.fill(rightEdge, y, w, y + 1, mask);
+            }
+            if (b0 > a1) {
+                gfx.fill(a1, y, b0, y + 1, mask);
+            }
+        }
+
+        int frame = 0xFF67E8F9;
+        drawRing(gfx, ax, cy, r, frame);
+        drawRing(gfx, bx, cy, r, frame);
+        gfx.fill(cx - 1, cy - 1, cx + 1, cy + 1, 0xFFFF4040);
+        String zoom = "\u00d7" + (int) BinocularsItem.ZOOM_STEPS[BinocularsItem.zoomIndex()];
+        gfx.drawCenteredString(mc().font, zoom, cx, cy + r + 8, frame);
+    }
+
+    private static Minecraft mc() {
+        return Minecraft.getInstance();
+    }
+
+    @SubscribeEvent
+    public static void onBinocularsScroll(InputEvent.MouseScrollingEvent event) {
+        Player player = Minecraft.getInstance().player;
+        if (player != null && player.isUsingItem()
+              && player.getUseItem().getItem() instanceof BinocularsItem
+              && event.getScrollDeltaY() != 0) {
+            BinocularsItem.cycleZoom(event.getScrollDeltaY() > 0 ? 1 : -1);
+            event.setCanceled(true);
         }
     }
 

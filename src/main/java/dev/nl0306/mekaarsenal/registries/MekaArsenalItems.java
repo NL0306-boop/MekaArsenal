@@ -6,6 +6,8 @@ import dev.nl0306.mekaarsenal.content.grenade.GrenadeLauncherItem;
 import dev.nl0306.mekaarsenal.content.grenade.SmokeGrenadeItem;
 import dev.nl0306.mekaarsenal.content.weapon.AmmoCanisterItem;
 import dev.nl0306.mekaarsenal.content.weapon.AttachmentItem;
+import dev.nl0306.mekaarsenal.content.weapon.BinocularsItem;
+import dev.nl0306.mekaarsenal.content.weapon.TaserItem;
 import dev.nl0306.mekaarsenal.content.weapon.ChemicalCartridgeItem;
 import dev.nl0306.mekaarsenal.content.weapon.GaussShotgunItem;
 import dev.nl0306.mekaarsenal.content.weapon.MinigunItem;
@@ -121,6 +123,15 @@ public class MekaArsenalItems {
 
     public static final DeferredItem<AttachmentItem> ATTACHMENT_ACCELERATOR = ITEMS.register("attachment_accelerator",
           () -> new AttachmentItem(WeaponAttachments.Slot.ACCELERATOR, new Item.Properties()));
+
+    public static final DeferredItem<AttachmentItem> ATTACHMENT_LONG_SCOPE = ITEMS.register("attachment_long_scope",
+          () -> new AttachmentItem(WeaponAttachments.Slot.LONG_SCOPE, new Item.Properties()));
+
+    public static final DeferredItem<TaserItem> TASER = ITEMS.register("taser",
+          () -> new TaserItem(new Item.Properties().stacksTo(1)));
+
+    public static final DeferredItem<BinocularsItem> BINOCULARS = ITEMS.register("binoculars",
+          () -> new BinocularsItem(new Item.Properties().stacksTo(1)));
 
     public static final DeferredItem<Item> TURRET_UPGRADE_ADVANCED = ITEMS.register("turret_upgrade_advanced",
           () -> new Item(new Item.Properties()));

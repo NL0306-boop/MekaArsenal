@@ -198,5 +198,12 @@
   "msg.mekaarsenal.rocket_warning": "⚠ В ВАС ЛЕТИТ РАКЕТА",
   "item.mekaarsenal.attachment_collimator": "Коллиматорный прицел",
   "attachment.mekaarsenal.collimator": "Коллиматорный прицел",
-  "tooltip.mekaarsenal.attachment.collimator.desc": "Компактный рефлексный прицел: лёгкое приближение и чёткая красная точка, без оверлея оптики"
+  "tooltip.mekaarsenal.attachment.collimator.desc": "Компактный рефлексный прицел: лёгкое приближение и чёткая красная точка, без оверлея оптики",
+  "item.mekaarsenal.taser": "Электрошокер",
+  "item.mekaarsenal.binoculars": "Бинокль",
+  "item.mekaarsenal.attachment_long_scope": "Дальнобойная оптика",
+  "attachment.mekaarsenal.long_scope": "Дальнобойная оптика",
+  "tooltip.mekaarsenal.attachment.long_scope.desc": "Экстремальное приближение x16 для рельсотрона, тепловизор до 128 м и догенерация мира в прицеле",
+  "block.mekaarsenal.aa_cannon_turret": "Турель ПВО-пушка",
+  "description.mekaarsenal.aa_cannon_turret": "Зенитная турель с пушкой: стреляет кинетическими снарядами прямой наводкой по снарядам, дронам и летающим сущностям."
 }

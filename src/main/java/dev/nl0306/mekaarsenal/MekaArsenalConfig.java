@@ -407,6 +407,46 @@ public class MekaArsenalConfig {
           .comment("Explosion power of an Explosive Canister dose (blocks are never destroyed).")
           .defineInRange("ammoInjector.explosivePower", 1.5, 0.0, 10.0);
 
+    public static final ModConfigSpec.DoubleValue TASER_DAMAGE = BUILDER
+          .comment("Damage dealt by a Taser shot.")
+          .defineInRange("taser.damage", 2.0, 0.0, 1000.0);
+
+    public static final ModConfigSpec.DoubleValue TASER_RANGE = BUILDER
+          .comment("Maximum range (blocks) of a Taser shot.")
+          .defineInRange("taser.range", 7.0, 1.0, 64.0);
+
+    public static final ModConfigSpec.IntValue TASER_COOLDOWN_TICKS = BUILDER
+          .comment("Cooldown (ticks) between Taser shots.")
+          .defineInRange("taser.cooldownTicks", 80, 1, Integer.MAX_VALUE);
+
+    public static final ModConfigSpec.IntValue TASER_STUN_TICKS = BUILDER
+          .comment("Duration (ticks) a player is knocked down by a Taser hit.")
+          .defineInRange("taser.stunTicks", 60, 0, Integer.MAX_VALUE);
+
+    public static final ModConfigSpec.BooleanValue SHOW_BARRIER_VISUAL = BUILDER
+          .comment("Render the energy shield visual around players with an enabled Barrier Unit (can be disabled for performance).")
+          .define("barrier.showVisual", true);
+
+    public static final ModConfigSpec.DoubleValue AA_CANNON_TURRET_RANGE = BUILDER
+          .comment("Target search range of the AA Cannon Turret.")
+          .defineInRange("aaCannonTurret.range", 48.0, 4.0, 128.0);
+
+    public static final ModConfigSpec.DoubleValue AA_CANNON_TURRET_DAMAGE = BUILDER
+          .comment("Damage dealt by an AA Cannon Turret shot.")
+          .defineInRange("aaCannonTurret.damage", 6.0, 0.0, 10000.0);
+
+    public static final ModConfigSpec.LongValue AA_CANNON_TURRET_ENERGY_PER_SHOT = BUILDER
+          .comment("Energy (FE) consumed per AA Cannon Turret shot.")
+          .defineInRange("aaCannonTurret.energyPerShot", 1200L, 0L, Long.MAX_VALUE);
+
+    public static final ModConfigSpec.LongValue AA_CANNON_TURRET_CAPACITY = BUILDER
+          .comment("Internal energy (FE) capacity of the AA Cannon Turret.")
+          .defineInRange("aaCannonTurret.capacity", 200000L, 0L, Long.MAX_VALUE);
+
+    public static final ModConfigSpec.IntValue AA_CANNON_TURRET_COOLDOWN_TICKS = BUILDER
+          .comment("Cooldown (ticks) between AA Cannon Turret shots.")
+          .defineInRange("aaCannonTurret.cooldownTicks", 15, 1, Integer.MAX_VALUE);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private MekaArsenalConfig() {

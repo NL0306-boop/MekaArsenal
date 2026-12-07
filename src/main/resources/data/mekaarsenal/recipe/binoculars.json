@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "G": { "item": "minecraft:glass_pane" },
+    "S": { "tag": "c:ingots/steel" },
+    "R": { "item": "minecraft:redstone" }
+  },
+  "pattern": [
+    "GSG",
+    "S S",
+    " R "
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekaarsenal:binoculars"
+  }
+}

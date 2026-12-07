@@ -1,6 +1,7 @@
 package dev.nl0306.mekaarsenal.registries;
 
 import dev.nl0306.mekaarsenal.MekaArsenal;
+import dev.nl0306.mekaarsenal.content.turret.AACannonTurretBlockEntity;
 import dev.nl0306.mekaarsenal.content.turret.ChemicalTurretBlockEntity;
 import dev.nl0306.mekaarsenal.content.turret.FlakTurretBlockEntity;
 import dev.nl0306.mekaarsenal.content.turret.LaserTurretBlockEntity;
@@ -32,4 +33,9 @@ public class MekaArsenalBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FlakTurretBlockEntity>> FLAK_TURRET =
           BLOCK_ENTITIES.register("flak_turret",
                 () -> BlockEntityType.Builder.of(FlakTurretBlockEntity::new, MekaArsenalBlocks.FLAK_TURRET.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AACannonTurretBlockEntity>> AA_CANNON_TURRET =
+          BLOCK_ENTITIES.register("aa_cannon_turret",
+                () -> BlockEntityType.Builder.of(AACannonTurretBlockEntity::new, MekaArsenalBlocks.AA_CANNON_TURRET.get())
+                      .build(null));
 }

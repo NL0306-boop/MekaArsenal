@@ -75,9 +75,12 @@ public class AmmoWheelScreen extends Screen {
                       0xFFB04040, true));
             }
         } else if (weapon.getItem() instanceof dev.nl0306.mekaarsenal.content.weapon.RailgunItem) {
-            entries.add(new Entry("noop", ItemStack.EMPTY,
-                  Component.translatable("screen.mekaarsenal.railgun_no_attach").withStyle(ChatFormatting.GRAY),
-                  0xFF555555, false));
+            WeaponAttachments.Slot slot = WeaponAttachments.Slot.LONG_SCOPE;
+            boolean installed = WeaponAttachments.has(weapon, slot);
+            boolean owned = hasAttachment(mc, slot);
+            entries.add(new Entry("attach:" + slot.ordinal(), WeaponAttachments.icon(slot),
+                  slot.displayName().copy().withStyle(installed ? ChatFormatting.GREEN : ChatFormatting.GRAY),
+                  installed ? 0xFF30D070 : (owned ? 0xFF00A8C8 : 0xFF555555), true));
         } else {
             for (WeaponAttachments.Slot slot : WeaponAttachments.Slot.values()) {
                 boolean installed = WeaponAttachments.has(weapon, slot);

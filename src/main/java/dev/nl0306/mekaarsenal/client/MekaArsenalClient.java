@@ -93,6 +93,7 @@ public class MekaArsenalClient {
         for (net.minecraft.client.resources.PlayerSkin.Model skin : event.getSkins()) {
             if (event.getSkin(skin) instanceof net.minecraft.client.renderer.entity.player.PlayerRenderer playerRenderer) {
                 playerRenderer.addLayer(new EnergyBladeLayer(playerRenderer));
+                playerRenderer.addLayer(new EnergyShieldLayer(playerRenderer));
             }
         }
     }
@@ -108,6 +109,7 @@ public class MekaArsenalClient {
         event.registerBlockEntityRenderer(MekaArsenalBlockEntities.CHEMICAL_TURRET.get(), TurretHeadRenderer::new);
         event.registerBlockEntityRenderer(MekaArsenalBlockEntities.RESONANCE_TURRET.get(), TurretHeadRenderer::new);
         event.registerBlockEntityRenderer(MekaArsenalBlockEntities.FLAK_TURRET.get(), TurretHeadRenderer::new);
+        event.registerBlockEntityRenderer(MekaArsenalBlockEntities.AA_CANNON_TURRET.get(), TurretHeadRenderer::new);
     }
 
     @SubscribeEvent

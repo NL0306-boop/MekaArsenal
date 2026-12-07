@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "mekaarsenal:item/attachment_long_scope"
+  }
+}

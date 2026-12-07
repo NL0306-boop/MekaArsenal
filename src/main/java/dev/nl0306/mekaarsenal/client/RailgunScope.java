@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import dev.nl0306.mekaarsenal.MekaArsenal;
 import dev.nl0306.mekaarsenal.content.weapon.RailgunItem;
+import dev.nl0306.mekaarsenal.content.weapon.WeaponAttachments;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
@@ -30,11 +31,19 @@ import org.lwjgl.opengl.GL11;
 @EventBusSubscriber(modid = MekaArsenal.MODID, value = Dist.CLIENT)
 public final class RailgunScope {
 
-    public static final float[] ZOOM_STEPS = {2.0F, 4.0F, 8.0F};
-    public static final double THERMAL_RANGE = 64.0;
+    private static final float[] BASE_ZOOM_STEPS = {2.0F, 4.0F, 8.0F};
+    private static final float[] LONG_ZOOM_STEPS = {2.0F, 4.0F, 8.0F, 16.0F};
+    private static final double BASE_THERMAL_RANGE = 64.0;
+    private static final double LONG_THERMAL_RANGE = 128.0;
     private static final int LOCK_HOLD_TICKS = 25;
+    private static final int VIEW_DISTANCE_BOOST = 10;
+    private static final int MAX_VIEW_DISTANCE = 32;
+    private static final int BOOST_HOLD_TICKS = 40;
 
     private static int zoomIndex;
+    private static int baseClientDistance = -1;
+    private static int baseViewDistance = -1;
+    private static long restoreAt = Long.MAX_VALUE;
     private static LivingEntity lockTarget;
     private static long lockTime = Long.MIN_VALUE;
     private static boolean proneActive;
@@ -71,8 +80,23 @@ public final class RailgunScope {
               && player.getMainHandItem().getItem() instanceof RailgunItem;
     }
 
+    public static boolean hasLongScope(LocalPlayer player) {
+        return player != null
+              && WeaponAttachments.has(player.getMainHandItem(), WeaponAttachments.Slot.LONG_SCOPE);
+    }
+
+    private static float[] steps(LocalPlayer player) {
+        return hasLongScope(player) ? LONG_ZOOM_STEPS : BASE_ZOOM_STEPS;
+    }
+
+    public static double thermalRange(LocalPlayer player) {
+        return hasLongScope(player) ? LONG_THERMAL_RANGE : BASE_THERMAL_RANGE;
+    }
+
     public static float zoomFactor() {
-        return 1.0F / ZOOM_STEPS[zoomIndex];
+        Minecraft mc = Minecraft.getInstance();
+        float[] current = steps(mc.player);
+        return 1.0F / current[Math.min(zoomIndex, current.length - 1)];
     }
 
     public static LivingEntity lockedTarget() {
@@ -87,7 +111,7 @@ public final class RailgunScope {
             return;
         }
         int dir = event.getScrollDeltaY() > 0 ? 1 : -1;
-        zoomIndex = Math.floorMod(zoomIndex + dir, ZOOM_STEPS.length);
+        zoomIndex = Math.floorMod(zoomIndex + dir, steps(player).length);
         event.setCanceled(true);
     }
 
@@ -95,10 +119,17 @@ public final class RailgunScope {
     public static void onClientTick(ClientTickEvent.Post event) {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
-        if (player == null || mc.level == null) {
+        if (mc.level == null) {
+            restoreViewDistance(mc);
+            return;
+        }
+        if (player == null) {
             return;
         }
         boolean aiming = isAiming(player);
+        boolean deepZoom = aiming && hasLongScope(player)
+              && zoomIndex >= BASE_ZOOM_STEPS.length - 1;
+        updateViewDistanceBoost(mc, deepZoom);
 
         if (aiming) {
             Entity picked = mc.crosshairPickEntity;
@@ -110,8 +141,9 @@ public final class RailgunScope {
         }
         if (lockTarget != null) {
             long age = mc.level.getGameTime() - lockTime;
+            double thermal = thermalRange(player);
             if (age > LOCK_HOLD_TICKS || !lockTarget.isAlive() || lockTarget.isRemoved()
-                  || lockTarget.distanceToSqr(player) > THERMAL_RANGE * THERMAL_RANGE) {
+                  || lockTarget.distanceToSqr(player) > thermal * thermal) {
                 lockTarget = null;
                 lockTime = Long.MIN_VALUE;
             }
@@ -150,6 +182,7 @@ public final class RailgunScope {
         if (player == null || !isAiming(player)) {
             return;
         }
+        double thermal = thermalRange(player);
         Vec3 camera = event.getCamera().getPosition();
         PoseStack poseStack = event.getPoseStack();
         poseStack.pushPose();
@@ -161,10 +194,10 @@ public final class RailgunScope {
                 continue;
             }
             double dist = living.distanceTo(player);
-            if (dist > THERMAL_RANGE) {
+            if (dist > thermal) {
                 continue;
             }
-            float heat = Mth.clamp(1.15F - (float) (dist / THERMAL_RANGE), 0.15F, 1.0F);
+            float heat = Mth.clamp(1.15F - (float) (dist / thermal), 0.15F, 1.0F);
             AABB box = living.getBoundingBox().inflate(0.06);
             float r = 0.55F + 0.45F * heat;
             float g = 0.10F + 0.35F * heat * heat;
@@ -211,7 +244,8 @@ public final class RailgunScope {
         gfx.fill(cx, cy - 16, cx + 1, cy + 16, 0xFF67E8F9);
         gfx.fill(cx - 1, cy - 1, cx + 2, cy + 2, 0xFFFF4040);
 
-        gfx.drawCenteredString(mc.font, "\u00d7" + (int) ZOOM_STEPS[zoomIndex], cx + off + 12, cy - 5, 0xFF67E8F9);
+        float[] current = steps(player);
+        gfx.drawCenteredString(mc.font, "\u00d7" + (int) current[Math.min(zoomIndex, current.length - 1)], cx + off + 12, cy - 5, 0xFF67E8F9);
         gfx.drawCenteredString(mc.font, "THERMAL", cx, cy + off + 10, 0xFFFF7A4D);
 
         if (player.isUsingItem()) {
@@ -236,6 +270,47 @@ public final class RailgunScope {
             gfx.drawCenteredString(mc.font, "\u25c6 " + name, cx, ty, 0xFFFF7A4D);
             gfx.drawCenteredString(mc.font, dist + "m  +\u00b0" + heat + "C", cx, ty + 11, 0xFFFFB08A);
         }
+    }
+
+    private static void updateViewDistanceBoost(Minecraft mc, boolean wantBoost) {
+        if (mc.level == null) {
+            restoreViewDistance(mc);
+            return;
+        }
+        if (wantBoost) {
+            if (baseClientDistance < 0) {
+                baseClientDistance = mc.options.renderDistance().get();
+                baseViewDistance = mc.getSingleplayerServer() != null
+                      ? mc.getSingleplayerServer().getPlayerList().getViewDistance() : -1;
+            }
+            int target = Math.min(MAX_VIEW_DISTANCE, baseClientDistance + VIEW_DISTANCE_BOOST);
+            if (mc.options.renderDistance().get() != target) {
+                mc.options.renderDistance().set(target);
+            }
+            var server = mc.getSingleplayerServer();
+            if (server != null && baseViewDistance > 0
+                  && server.getPlayerList().getViewDistance() != target) {
+                server.getPlayerList().setViewDistance(target);
+            }
+            restoreAt = mc.level.getGameTime() + BOOST_HOLD_TICKS;
+        } else if (baseClientDistance >= 0 && mc.level.getGameTime() >= restoreAt) {
+            restoreViewDistance(mc);
+        }
+    }
+
+    private static void restoreViewDistance(Minecraft mc) {
+        if (baseClientDistance < 0) {
+            return;
+        }
+        mc.options.renderDistance().set(baseClientDistance);
+        var server = mc.getSingleplayerServer();
+        if (server != null && baseViewDistance > 0
+              && server.getPlayerList().getViewDistance() != baseViewDistance) {
+            server.getPlayerList().setViewDistance(baseViewDistance);
+        }
+        baseClientDistance = -1;
+        baseViewDistance = -1;
+        restoreAt = Long.MAX_VALUE;
     }
 
     private static void renderLineBox(PoseStack pose, VertexConsumer buffer, AABB box,

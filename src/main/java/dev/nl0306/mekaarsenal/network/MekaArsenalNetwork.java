@@ -22,6 +22,12 @@ public final class MekaArsenalNetwork {
         PayloadRegistrar registrar = event.registrar("1");
         registrar.playToClient(BeamPayload.TYPE, BeamPayload.STREAM_CODEC, (payload, context) ->
               context.enqueueWork(() -> dev.nl0306.mekaarsenal.client.BeamRenderer.addBeam(payload)));
+        registrar.playToClient(StunPayload.TYPE, StunPayload.STREAM_CODEC, (payload, context) ->
+              context.enqueueWork(() -> {
+                  if (context.player() instanceof net.minecraft.client.player.LocalPlayer player) {
+                      StunPayload.handle(payload, player);
+                  }
+              }));
         registrar.playToServer(AmmoSelectPayload.TYPE, AmmoSelectPayload.STREAM_CODEC,
               (payload, context) -> context.enqueueWork(() -> {
                   if (context.player() instanceof ServerPlayer serverPlayer) {

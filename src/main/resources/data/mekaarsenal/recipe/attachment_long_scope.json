@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "S": { "tag": "c:ingots/steel" },
+    "G": { "item": "mekanism:ingot_refined_glowstone" },
+    "P": { "item": "minecraft:spyglass" },
+    "A": { "item": "mekanism:alloy_infused" }
+  },
+  "pattern": [
+    " P ",
+    "ASA",
+    " G "
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekaarsenal:attachment_long_scope"
+  }
+}

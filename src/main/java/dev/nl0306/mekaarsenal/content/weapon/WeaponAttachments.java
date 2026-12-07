@@ -15,7 +15,8 @@ public final class WeaponAttachments {
         OPTIC("optic"),
         COLLIMATOR("collimator"),
         LASER("laser"),
-        ACCELERATOR("accelerator");
+        ACCELERATOR("accelerator"),
+        LONG_SCOPE("long_scope");
 
         public final String id;
 
@@ -60,6 +61,7 @@ public final class WeaponAttachments {
             case COLLIMATOR -> MekaArsenalItems.ATTACHMENT_COLLIMATOR.get();
             case LASER -> MekaArsenalItems.ATTACHMENT_LASER.get();
             case ACCELERATOR -> MekaArsenalItems.ATTACHMENT_ACCELERATOR.get();
+            case LONG_SCOPE -> MekaArsenalItems.ATTACHMENT_LONG_SCOPE.get();
         };
     }
 

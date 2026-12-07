@@ -198,5 +198,12 @@
   "msg.mekaarsenal.rocket_warning": "⚠ INCOMING ROCKET",
   "item.mekaarsenal.attachment_collimator": "Collimator Sight",
   "attachment.mekaarsenal.collimator": "Collimator Sight",
-  "tooltip.mekaarsenal.attachment.collimator.desc": "Compact reflex sight: slight zoom and a clear red dot, no scope overlay"
+  "tooltip.mekaarsenal.attachment.collimator.desc": "Compact reflex sight: slight zoom and a clear red dot, no scope overlay",
+  "item.mekaarsenal.taser": "Electro Taser",
+  "item.mekaarsenal.binoculars": "Binoculars",
+  "item.mekaarsenal.attachment_long_scope": "Long-Range Scope",
+  "attachment.mekaarsenal.long_scope": "Long-Range Scope",
+  "tooltip.mekaarsenal.attachment.long_scope.desc": "Extreme x16 zoom for the Railgun with thermal range extended to 128 m and on-the-fly chunk generation",
+  "block.mekaarsenal.aa_cannon_turret": "AA Cannon Turret",
+  "description.mekaarsenal.aa_cannon_turret": "Anti-air cannon turret: direct-fire flak cannon that shoots down projectiles, drones and airborne entities with fast kinetic rounds."
 }

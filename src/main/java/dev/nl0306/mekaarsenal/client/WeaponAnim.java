@@ -546,6 +546,17 @@ public final class WeaponAnim {
     private static void renderAttachments(RenderHandEvent event, PoseStack pose, LocalPlayer player,
           ItemEnergyWeapon weapon) {
         if (weapon instanceof RailgunItem) {
+            if (WeaponAttachments.has(event.getItemStack(), WeaponAttachments.Slot.LONG_SCOPE)) {
+                Minecraft mcLong = Minecraft.getInstance();
+                pose.pushPose();
+                pose.translate(0.005F, 0.13F, -0.22F);
+                pose.mulPose(Axis.YP.rotationDegrees(180.0F));
+                pose.scale(0.55F, 0.55F, 0.55F);
+                mcLong.getItemRenderer().renderStatic(WeaponAttachments.icon(WeaponAttachments.Slot.LONG_SCOPE),
+                      ItemDisplayContext.FIXED, event.getPackedLight(), OverlayTexture.NO_OVERLAY, pose,
+                      event.getMultiBufferSource(), player.level(), 0);
+                pose.popPose();
+            }
             return;
         }
         Minecraft mc = Minecraft.getInstance();

@@ -100,8 +100,10 @@ public class MekaArsenal {
             event.accept(MekaArsenalItems.GAUSS_SHOTGUN.get());
             event.accept(MekaArsenalItems.MINIGUN.get());
             event.accept(MekaArsenalItems.ATTACHMENT_OPTIC.get());
+            event.accept(MekaArsenalItems.ATTACHMENT_COLLIMATOR.get());
             event.accept(MekaArsenalItems.ATTACHMENT_LASER.get());
             event.accept(MekaArsenalItems.ATTACHMENT_ACCELERATOR.get());
+            event.accept(MekaArsenalItems.ATTACHMENT_LONG_SCOPE.get());
             event.accept(MekaArsenalItems.TURRET_UPGRADE_ADVANCED.get());
             event.accept(MekaArsenalItems.TURRET_UPGRADE_ELITE.get());
             event.accept(MekaArsenalItems.TURRET_UPGRADE_ATOMIC.get());
@@ -111,6 +113,9 @@ public class MekaArsenal {
             event.accept(MekaArsenalItems.SMOKE_GRENADE_LARGE.get());
             event.accept(MekaArsenalItems.SUIT_ROCKET.get());
             event.accept(MekaArsenalBlocks.FLAK_TURRET_ITEM.get());
+            event.accept(MekaArsenalBlocks.AA_CANNON_TURRET_ITEM.get());
+            event.accept(MekaArsenalItems.TASER.get());
+            event.accept(MekaArsenalItems.BINOCULARS.get());
         } else if (event.getTabKey() == CreativeModeTabs.COMBAT) {
             event.accept(MekaArsenalBlocks.LASER_TURRET_ITEM.get());
             event.accept(MekaArsenalBlocks.CHEMICAL_TURRET_ITEM.get());
@@ -123,6 +128,9 @@ public class MekaArsenal {
             event.accept(MekaArsenalItems.SMOKE_GRENADE_SMALL.get());
             event.accept(MekaArsenalItems.SMOKE_GRENADE_LARGE.get());
             event.accept(MekaArsenalBlocks.FLAK_TURRET_ITEM.get());
+            event.accept(MekaArsenalBlocks.AA_CANNON_TURRET_ITEM.get());
+            event.accept(MekaArsenalItems.TASER.get());
+            event.accept(MekaArsenalItems.BINOCULARS.get());
         }
     }
 
